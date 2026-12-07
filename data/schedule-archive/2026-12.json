@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T15:52:43+09:00",
+  "updated_at": "2026-12-07T18:59:22+09:00",
   "failed_sources": [],
   "events": [
     {
@@ -47,7 +47,10 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1795737207609.png"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "재정경제기획위원회",
+        "특별위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -71,7 +74,9 @@
       "attendees": [],
       "url": "",
       "attachments": [],
-      "related_committees": [],
+      "related_committees": [
+        "문화체육관광위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -121,7 +126,9 @@
       "attendees": [],
       "url": "",
       "attachments": [],
-      "related_committees": [],
+      "related_committees": [
+        "외교통일위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -173,7 +180,9 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1795740041896.png"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "보건복지위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -197,7 +206,10 @@
       "attendees": [],
       "url": "",
       "attachments": [],
-      "related_committees": [],
+      "related_committees": [
+        "국방위원회",
+        "성평등가족위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -482,7 +494,9 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1795998713501.jpg"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "문화체육관광위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -508,7 +522,17 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796000262116.jpg"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "국토교통위원회",
+        "농림축산식품해양수산위원회",
+        "국회운영위원회",
+        "외교통일위원회",
+        "정무위원회",
+        "성평등가족위원회",
+        "행정안전위원회",
+        "법제사법위원회",
+        "특별위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -534,7 +558,10 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796000933664.jpg"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "보건복지위원회",
+        "특별위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -560,7 +587,11 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1795246476505.jpg"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "국회운영위원회",
+        "농림축산식품해양수산위원회",
+        "예산결산특별위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -584,7 +615,9 @@
       "attendees": [],
       "url": "",
       "attachments": [],
-      "related_committees": [],
+      "related_committees": [
+        "산업통상자원중소벤처기업위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -610,7 +643,11 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1795566042249.png"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "행정안전위원회",
+        "재정경제기획위원회",
+        "특별위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -634,7 +671,10 @@
       "attendees": [],
       "url": "",
       "attachments": [],
-      "related_committees": [],
+      "related_committees": [
+        "법제사법위원회",
+        "특별위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -687,7 +727,9 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1795741205752.jpg"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "법제사법위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -711,7 +753,14 @@
       "attendees": [],
       "url": "",
       "attachments": [],
-      "related_committees": [],
+      "related_committees": [
+        "외교통일위원회",
+        "정보위원회",
+        "예산결산특별위원회",
+        "기후에너지환경노동위원회",
+        "행정안전위원회",
+        "국토교통위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -735,7 +784,9 @@
       "attendees": [],
       "url": "",
       "attachments": [],
-      "related_committees": [],
+      "related_committees": [
+        "외교통일위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -759,7 +810,11 @@
       "attendees": [],
       "url": "",
       "attachments": [],
-      "related_committees": [],
+      "related_committees": [
+        "과학기술정보방송통신위원회",
+        "국회운영위원회",
+        "성평등가족위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -783,7 +838,12 @@
       "attendees": [],
       "url": "",
       "attachments": [],
-      "related_committees": [],
+      "related_committees": [
+        "법제사법위원회",
+        "특별위원회",
+        "국회운영위원회",
+        "성평등가족위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -807,7 +867,9 @@
       "attendees": [],
       "url": "",
       "attachments": [],
-      "related_committees": [],
+      "related_committees": [
+        "과학기술정보방송통신위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -833,7 +895,18 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796083633197.jpg"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "보건복지위원회",
+        "예산결산특별위원회",
+        "기후에너지환경노동위원회",
+        "농림축산식품해양수산위원회",
+        "재정경제기획위원회",
+        "특별위원회",
+        "정무위원회",
+        "문화체육관광위원회",
+        "산업통상자원중소벤처기업위원회",
+        "외교통일위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -859,7 +932,12 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796112098202.jpg"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "보건복지위원회",
+        "성평등가족위원회",
+        "국회운영위원회",
+        "예산결산특별위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -883,7 +961,10 @@
       "attendees": [],
       "url": "",
       "attachments": [],
-      "related_committees": [],
+      "related_committees": [
+        "국회운영위원회",
+        "외교통일위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -907,7 +988,11 @@
       "attendees": [],
       "url": "",
       "attachments": [],
-      "related_committees": [],
+      "related_committees": [
+        "기후에너지환경노동위원회",
+        "예산결산특별위원회",
+        "특별위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -986,7 +1071,13 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1795612070221.jpg"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "산업통상자원중소벤처기업위원회",
+        "재정경제기획위원회",
+        "예산결산특별위원회",
+        "과학기술정보방송통신위원회",
+        "국회운영위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -1012,7 +1103,10 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796113092199.jpg"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "정무위원회",
+        "특별위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -1038,7 +1132,12 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1795249036530.jpg"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "보건복지위원회",
+        "국회운영위원회",
+        "특별위원회",
+        "예산결산특별위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -1064,7 +1163,10 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1795565173139.png"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "국방위원회",
+        "특별위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -1090,7 +1192,10 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1795739834728.png"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "산업통상자원중소벤처기업위원회",
+        "특별위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -1114,7 +1219,11 @@
       "attendees": [],
       "url": "",
       "attachments": [],
-      "related_committees": [],
+      "related_committees": [
+        "국회운영위원회",
+        "산업통상자원중소벤처기업위원회",
+        "특별위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -1166,7 +1275,11 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1795498164079.jpg"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "교육위원회",
+        "예산결산특별위원회",
+        "특별위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -1190,7 +1303,11 @@
       "attendees": [],
       "url": "",
       "attachments": [],
-      "related_committees": [],
+      "related_committees": [
+        "과학기술정보방송통신위원회",
+        "국회운영위원회",
+        "성평등가족위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -1214,7 +1331,9 @@
       "attendees": [],
       "url": "",
       "attachments": [],
-      "related_committees": [],
+      "related_committees": [
+        "외교통일위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -1238,7 +1357,9 @@
       "attendees": [],
       "url": "",
       "attachments": [],
-      "related_committees": [],
+      "related_committees": [
+        "문화체육관광위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -1344,7 +1465,9 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1795743454589.jpg"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "농림축산식품해양수산위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -1426,7 +1549,10 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796113282625.png"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "농림축산식품해양수산위원회",
+        "국회운영위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -1843,7 +1969,9 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1795497583857.jpg"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "행정안전위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -1869,7 +1997,9 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1795482915096.jpg"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "외교통일위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -1895,7 +2025,19 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1795611846921.jpg"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "국토교통위원회",
+        "성평등가족위원회",
+        "예산결산특별위원회",
+        "국회운영위원회",
+        "행정안전위원회",
+        "재정경제기획위원회",
+        "특별위원회",
+        "산업통상자원중소벤처기업위원회",
+        "과학기술정보방송통신위원회",
+        "정무위원회",
+        "법제사법위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -1921,7 +2063,12 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796000408889.jpg"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "정무위원회",
+        "국회운영위원회",
+        "행정안전위원회",
+        "국토교통위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -1947,7 +2094,10 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1795609911571.jpg"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "국회운영위원회",
+        "법제사법위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -1973,7 +2123,9 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1795497926886.jpg"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "국토교통위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -1999,7 +2151,10 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1795999518774.jpg"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "산업통상자원중소벤처기업위원회",
+        "특별위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -2023,7 +2178,14 @@
       "attendees": [],
       "url": "",
       "attachments": [],
-      "related_committees": [],
+      "related_committees": [
+        "정무위원회",
+        "예산결산특별위원회",
+        "특별위원회",
+        "성평등가족위원회",
+        "행정안전위원회",
+        "보건복지위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -2188,7 +2350,13 @@
       "attendees": [],
       "url": "",
       "attachments": [],
-      "related_committees": [],
+      "related_committees": [
+        "행정안전위원회",
+        "특별위원회",
+        "국회운영위원회",
+        "예산결산특별위원회",
+        "성평등가족위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -2212,7 +2380,10 @@
       "attendees": [],
       "url": "",
       "attachments": [],
-      "related_committees": [],
+      "related_committees": [
+        "과학기술정보방송통신위원회",
+        "정보위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -2262,7 +2433,10 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1795138194751.png"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "보건복지위원회",
+        "예산결산특별위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -2286,7 +2460,10 @@
       "attendees": [],
       "url": "",
       "attachments": [],
-      "related_committees": [],
+      "related_committees": [
+        "보건복지위원회",
+        "특별위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -2310,7 +2487,10 @@
       "attendees": [],
       "url": "",
       "attachments": [],
-      "related_committees": [],
+      "related_committees": [
+        "성평등가족위원회",
+        "행정안전위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -2334,7 +2514,14 @@
       "attendees": [],
       "url": "",
       "attachments": [],
-      "related_committees": [],
+      "related_committees": [
+        "정보위원회",
+        "행정안전위원회",
+        "기후에너지환경노동위원회",
+        "과학기술정보방송통신위원회",
+        "예산결산특별위원회",
+        "교육위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -2382,7 +2569,9 @@
       "attendees": [],
       "url": "",
       "attachments": [],
-      "related_committees": [],
+      "related_committees": [
+        "과학기술정보방송통신위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -2408,7 +2597,10 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1795566502057.jpg"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "농림축산식품해양수산위원회",
+        "국회운영위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -2434,7 +2626,12 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1795736358656.png"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "국방위원회",
+        "정보위원회",
+        "교육위원회",
+        "과학기술정보방송통신위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -2460,7 +2657,11 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796114582128.jpg"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "국방위원회",
+        "정보위원회",
+        "정무위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -2486,7 +2687,16 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796111229718.jpg"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "보건복지위원회",
+        "특별위원회",
+        "국토교통위원회",
+        "국회운영위원회",
+        "기후에너지환경노동위원회",
+        "예산결산특별위원회",
+        "법제사법위원회",
+        "성평등가족위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -2512,7 +2722,12 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796113580409.jpg"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "정무위원회",
+        "예산결산특별위원회",
+        "특별위원회",
+        "기후에너지환경노동위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -2536,7 +2751,9 @@
       "attendees": [],
       "url": "",
       "attachments": [],
-      "related_committees": [],
+      "related_committees": [
+        "외교통일위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -2562,7 +2779,9 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796110275605.jpg"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "기후에너지환경노동위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -2586,7 +2805,9 @@
       "attendees": [],
       "url": "",
       "attachments": [],
-      "related_committees": [],
+      "related_committees": [
+        "정무위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -2610,7 +2831,10 @@
       "attendees": [],
       "url": "",
       "attachments": [],
-      "related_committees": [],
+      "related_committees": [
+        "산업통상자원중소벤처기업위원회",
+        "특별위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -2663,7 +2887,9 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1795609769941.jpg"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "국토교통위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -2687,7 +2913,9 @@
       "attendees": [],
       "url": "",
       "attachments": [],
-      "related_committees": [],
+      "related_committees": [
+        "기후에너지환경노동위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -2713,7 +2941,11 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796112354566.jpg"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "정무위원회",
+        "보건복지위원회",
+        "성평등가족위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -2793,7 +3025,13 @@
       "attendees": [],
       "url": "",
       "attachments": [],
-      "related_committees": [],
+      "related_committees": [
+        "법제사법위원회",
+        "교육위원회",
+        "정무위원회",
+        "국토교통위원회",
+        "특별위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -2952,7 +3190,11 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796115372581.jpg"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "국토교통위원회",
+        "성평등가족위원회",
+        "예산결산특별위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -2976,7 +3218,9 @@
       "attendees": [],
       "url": "",
       "attachments": [],
-      "related_committees": [],
+      "related_committees": [
+        "법제사법위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -3076,7 +3320,11 @@
       "attendees": [],
       "url": "",
       "attachments": [],
-      "related_committees": [],
+      "related_committees": [
+        "정무위원회",
+        "예산결산특별위원회",
+        "특별위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -3530,7 +3778,12 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796001236581.jpg"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "행정안전위원회",
+        "특별위원회",
+        "성평등가족위원회",
+        "법제사법위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -3556,7 +3809,10 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1795611303391.jpg"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "국토교통위원회",
+        "국회운영위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -3582,7 +3838,10 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796112607539.jpg"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "국방위원회",
+        "성평등가족위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -3608,7 +3867,11 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796109032737.png"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "국회운영위원회",
+        "산업통상자원중소벤처기업위원회",
+        "특별위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -3632,7 +3895,11 @@
       "attendees": [],
       "url": "",
       "attachments": [],
-      "related_committees": [],
+      "related_committees": [
+        "정무위원회",
+        "산업통상자원중소벤처기업위원회",
+        "국토교통위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -3656,7 +3923,9 @@
       "attendees": [],
       "url": "",
       "attachments": [],
-      "related_committees": [],
+      "related_committees": [
+        "재정경제기획위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -3680,7 +3949,11 @@
       "attendees": [],
       "url": "",
       "attachments": [],
-      "related_committees": [],
+      "related_committees": [
+        "과학기술정보방송통신위원회",
+        "국회운영위원회",
+        "성평등가족위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -3704,7 +3977,9 @@
       "attendees": [],
       "url": "",
       "attachments": [],
-      "related_committees": [],
+      "related_committees": [
+        "외교통일위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -3728,7 +4003,9 @@
       "attendees": [],
       "url": "",
       "attachments": [],
-      "related_committees": [],
+      "related_committees": [
+        "외교통일위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -3778,7 +4055,10 @@
       "attendees": [],
       "url": "",
       "attachments": [],
-      "related_committees": [],
+      "related_committees": [
+        "법제사법위원회",
+        "특별위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -3802,7 +4082,10 @@
       "attendees": [],
       "url": "",
       "attachments": [],
-      "related_committees": [],
+      "related_committees": [
+        "국회운영위원회",
+        "외교통일위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -3826,7 +4109,9 @@
       "attendees": [],
       "url": "",
       "attachments": [],
-      "related_committees": [],
+      "related_committees": [
+        "과학기술정보방송통신위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -3929,7 +4214,9 @@
       "attendees": [],
       "url": "",
       "attachments": [],
-      "related_committees": [],
+      "related_committees": [
+        "과학기술정보방송통신위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -3955,7 +4242,9 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1795611179554.png"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "보건복지위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -3979,7 +4268,15 @@
       "attendees": [],
       "url": "",
       "attachments": [],
-      "related_committees": [],
+      "related_committees": [
+        "기후에너지환경노동위원회",
+        "예산결산특별위원회",
+        "특별위원회",
+        "국회운영위원회",
+        "외교통일위원회",
+        "행정안전위원회",
+        "정무위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -4005,7 +4302,9 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1795611087254.jpg"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "기후에너지환경노동위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -4029,7 +4328,16 @@
       "attendees": [],
       "url": "",
       "attachments": [],
-      "related_committees": [],
+      "related_committees": [
+        "국방위원회",
+        "정보위원회",
+        "법제사법위원회",
+        "산업통상자원중소벤처기업위원회",
+        "성평등가족위원회",
+        "특별위원회",
+        "국토교통위원회",
+        "국회운영위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -4077,7 +4385,11 @@
       "attendees": [],
       "url": "",
       "attachments": [],
-      "related_committees": [],
+      "related_committees": [
+        "기후에너지환경노동위원회",
+        "예산결산특별위원회",
+        "특별위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -4103,7 +4415,12 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796260539666.jpg"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "재정경제기획위원회",
+        "산업통상자원중소벤처기업위원회",
+        "기후에너지환경노동위원회",
+        "성평등가족위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -4129,7 +4446,20 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796256204284.jpg"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "보건복지위원회",
+        "예산결산특별위원회",
+        "과학기술정보방송통신위원회",
+        "국방위원회",
+        "재정경제기획위원회",
+        "산업통상자원중소벤처기업위원회",
+        "문화체육관광위원회",
+        "법제사법위원회",
+        "성평등가족위원회",
+        "기후에너지환경노동위원회",
+        "특별위원회",
+        "행정안전위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -4155,7 +4485,9 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796110911230.jpg"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "국토교통위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -4181,7 +4513,13 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1795742494283.jpg"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "국토교통위원회",
+        "재정경제기획위원회",
+        "과학기술정보방송통신위원회",
+        "성평등가족위원회",
+        "예산결산특별위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -4205,7 +4543,15 @@
       "attendees": [],
       "url": "",
       "attachments": [],
-      "related_committees": [],
+      "related_committees": [
+        "재정경제기획위원회",
+        "예산결산특별위원회",
+        "보건복지위원회",
+        "국토교통위원회",
+        "산업통상자원중소벤처기업위원회",
+        "기후에너지환경노동위원회",
+        "문화체육관광위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -4231,7 +4577,13 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1795248169239.jpg"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "행정안전위원회",
+        "보건복지위원회",
+        "특별위원회",
+        "국토교통위원회",
+        "예산결산특별위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -4281,7 +4633,11 @@
       "attendees": [],
       "url": "",
       "attachments": [],
-      "related_committees": [],
+      "related_committees": [
+        "국회운영위원회",
+        "법제사법위원회",
+        "예산결산특별위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -4329,7 +4685,9 @@
       "attendees": [],
       "url": "",
       "attachments": [],
-      "related_committees": [],
+      "related_committees": [
+        "보건복지위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -4380,7 +4738,9 @@
       "attendees": [],
       "url": "",
       "attachments": [],
-      "related_committees": [],
+      "related_committees": [
+        "보건복지위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -4584,7 +4944,10 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796107873194.png"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "산업통상자원중소벤처기업위원회",
+        "예산결산특별위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -4663,7 +5026,12 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1795609288935.jpg"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "교육위원회",
+        "기후에너지환경노동위원회",
+        "성평등가족위원회",
+        "예산결산특별위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -4689,7 +5057,13 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796261051802.png"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "산업통상자원중소벤처기업위원회",
+        "예산결산특별위원회",
+        "성평등가족위원회",
+        "정보위원회",
+        "과학기술정보방송통신위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -4742,7 +5116,11 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796083883247.png"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "국회운영위원회",
+        "법제사법위원회",
+        "예산결산특별위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -4768,7 +5146,10 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796347517246.jpg"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "정무위원회",
+        "특별위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -4794,7 +5175,10 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796001069082.png"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "기후에너지환경노동위원회",
+        "재정경제기획위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -4820,7 +5204,11 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1795998332304.jpg"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "국토교통위원회",
+        "국회운영위원회",
+        "특별위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -4872,7 +5260,10 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796115189127.png"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "보건복지위원회",
+        "산업통상자원중소벤처기업위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -4896,7 +5287,13 @@
       "attendees": [],
       "url": "",
       "attachments": [],
-      "related_committees": [],
+      "related_committees": [
+        "보건복지위원회",
+        "국회운영위원회",
+        "행정안전위원회",
+        "교육위원회",
+        "예산결산특별위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -4920,7 +5317,11 @@
       "attendees": [],
       "url": "",
       "attachments": [],
-      "related_committees": [],
+      "related_committees": [
+        "국회운영위원회",
+        "산업통상자원중소벤처기업위원회",
+        "특별위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -4946,7 +5347,11 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1795741599346.jpg"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "과학기술정보방송통신위원회",
+        "국회운영위원회",
+        "성평등가족위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -4972,7 +5377,11 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796115286437.jpg"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "과학기술정보방송통신위원회",
+        "국회운영위원회",
+        "성평등가족위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -4998,7 +5407,9 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1795569009557.jpg"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "과학기술정보방송통신위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -5024,7 +5435,13 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796547856359.jpg"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "산업통상자원중소벤처기업위원회",
+        "특별위원회",
+        "기후에너지환경노동위원회",
+        "예산결산특별위원회",
+        "정무위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -5050,7 +5467,11 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796000555652.jpg"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "보건복지위원회",
+        "특별위원회",
+        "국회운영위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -5076,7 +5497,10 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1795998948782.jpg"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "기후에너지환경노동위원회",
+        "예산결산특별위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -5102,7 +5526,22 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1795743204913.jpg"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "국회운영위원회",
+        "보건복지위원회",
+        "행정안전위원회",
+        "정무위원회",
+        "특별위원회",
+        "국토교통위원회",
+        "국방위원회",
+        "정보위원회",
+        "문화체육관광위원회",
+        "외교통일위원회",
+        "성평등가족위원회",
+        "농림축산식품해양수산위원회",
+        "예산결산특별위원회",
+        "기후에너지환경노동위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -5128,7 +5567,11 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796109146683.jpg"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "국토교통위원회",
+        "산업통상자원중소벤처기업위원회",
+        "국회운영위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -5154,7 +5597,15 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1795610509326.jpg"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "보건복지위원회",
+        "특별위원회",
+        "성평등가족위원회",
+        "국회운영위원회",
+        "행정안전위원회",
+        "예산결산특별위원회",
+        "법제사법위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -5180,7 +5631,13 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796115438940.jpg"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "법제사법위원회",
+        "정무위원회",
+        "국토교통위원회",
+        "특별위원회",
+        "문화체육관광위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -5228,7 +5685,10 @@
       "attendees": [],
       "url": "",
       "attachments": [],
-      "related_committees": [],
+      "related_committees": [
+        "법제사법위원회",
+        "특별위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -5254,7 +5714,9 @@
       "attachments": [
         "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796347634445.jpg"
       ],
-      "related_committees": [],
+      "related_committees": [
+        "산업통상자원중소벤처기업위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -5278,7 +5740,9 @@
       "attendees": [],
       "url": "",
       "attachments": [],
-      "related_committees": [],
+      "related_committees": [
+        "외교통일위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
@@ -5302,7 +5766,9 @@
       "attendees": [],
       "url": "",
       "attachments": [],
-      "related_committees": [],
+      "related_committees": [
+        "과학기술정보방송통신위원회"
+      ],
       "status": "예정",
       "changes": [],
       "changed_at": "",
