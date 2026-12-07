@@ -1,0 +1,20 @@
+# 인증키와 환경설정
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# 로그
+logs/
+*.log
+
+# macOS
+.DS_Store
+
+# 수집 결과 (Git에 올릴지는 자동 실행 방식을 정할 때 결정)
+data/
