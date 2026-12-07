@@ -1,0 +1,67 @@
+# 매일 오전 6시(한국 시간)에 이번 주 정치 이슈를 새로 만들어 data/issues.json 에 저장합니다.
+# 위치: politics-web/.github/workflows/issues.yml
+#
+# 사람이 한 번 해 둘 일: GitHub 저장소 Settings > Secrets and variables > Actions 에서
+#   OPENAI_API_KEY 라는 이름으로 키를 등록하세요. (키는 코드나 이 파일에 절대 쓰지 마세요)
+#
+# 시각 메모: GitHub은 시간을 세계 표준시(UTC)로 읽어요. 한국 오전 6시 = 전날 UTC 21시라서 '0 21 * * *'.
+# 바쁜 시간대에는 GitHub이 몇 분~수십 분 늦게 시작할 수 있어요.
+
+name: 이슈 예상 (매일 06:00 KST)
+
+on:
+  schedule:
+    - cron: "0 21 * * *"
+  workflow_dispatch:        # Actions 탭에서 'Run workflow' 버튼으로 직접 돌릴 수도 있어요
+
+permissions:
+  contents: write           # data/issues.json 을 저장소에 올리려면 필요해요
+
+concurrency:
+  group: issues-json
+  cancel-in-progress: false
+
+jobs:
+  make-issues:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 이슈 만들기
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python issues/make_issues.py
+
+      # 검수 메모는 저장소(공개)에 올리지 않고, Actions 실행 화면에서 내려받게 보관해요.
+      - name: 검수 메모 보관
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: review-notes
+          path: |
+            issues/review_notes.txt
+            issues/last_ai_output.json
+          if-no-files-found: ignore
+          retention-days: 14
+
+      # issues.json 이 바뀐 때만 저장해요. 팀원의 schedule.json 작업과 겹치면 최신본을 받아 다시 시도해요.
+      - name: 저장소에 올리기
+        run: |
+          if git diff --quiet -- data/issues.json; then
+            echo "issues.json 이 바뀌지 않아 올리지 않아요."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/issues.json
+          git commit -m "이슈 예상 자동 갱신"
+          for i in 1 2 3; do
+            git pull --rebase origin ${{ github.ref_name }} && git push && exit 0
+            sleep 5
+          done
+          echo "올리기에 3번 실패했어요." && exit 1
