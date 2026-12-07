@@ -95,6 +95,7 @@ def run(store: Store, client: AssemblyClient, sources, start: date, run_type: st
     if any(s.id == "political_schedule" for s in sources) and per_source.get("political_schedule", {}).get("ok"):
         per_source["political_schedule"] = _download_party(store, per_source["political_schedule"])
     store.rebuild_events(touched)
+    _fetch_members(store, client)
 
     if recheck:
         # 5-4 결정: 앞으로의 일정이 사라졌으면 몇 분 뒤 그 API만 다시 받아 확인합니다.
@@ -147,6 +148,16 @@ def _fetch_all(store: Store, client: AssemblyClient, sources, start: date, touch
               f"{saved['before']}건 → {saved['after']}건 (요청 {client.request_count - before}회{note})")
 
 
+def _fetch_members(store: Store, client: AssemblyClient) -> None:
+    """의원 정보를 받습니다 (요청 1회). 실패하면 지난번 파일을 그대로 쓰고, 실행은 실패로 보지 않습니다."""
+    from .members import fetch
+    try:
+        count = fetch(client, store.root / "members.json")
+        print(f"  [의원 정보] {count}명")
+    except (AssemblyApiError, ValueError) as error:
+        print(f"  [의원 정보] 받기 실패, 지난번 정보를 씁니다: {error}")
+
+
 def _download_party(store: Store, info: dict) -> dict:
     """주요정치일정 공지의 첨부 엑셀 중 아직 받지 않은 것을 받습니다."""
     from .party import attachment_urls, download_missing
@@ -173,7 +184,12 @@ def run_export(data_dir: Path, out_dir: Path, manual_dir: Path | None = None) ->
     now = datetime.now(KST)
     from .party import load_all
     party = load_all(data_dir / "party")
-    result = export(events_dir, status, out_dir, now.date(), now.isoformat(timespec="seconds"), party, manual_dir)
+    from .members import load as load_members
+    members = load_members(data_dir / "members.json")
+    if not members:
+        print("[주의] 의원 정보(members.json)가 없어 related_committees는 지난번 값을 그대로 둡니다.")
+    result = export(events_dir, status, out_dir, now.date(), now.isoformat(timespec="seconds"), party, manual_dir,
+                    members)
     print(f"내보내기: 전체 {result['events']}건, 지금 일정 {result['current']}건, 지난 일정 {result['months']}개월")
     t = result["tracked"]
     if t.get("first_run"):

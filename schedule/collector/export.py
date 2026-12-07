@@ -11,8 +11,7 @@
 
 관리자 수정(schedule/manual/edits.json)은 manual.py가 추적 전에 적용합니다.
 
-아직 하지 않는 것 (FORMAT.md에는 정해져 있음)
-- related_committees (의원 정보 API)
+세미나·기자회견의 related_committees는 members.py가 의원 정보로 채웁니다.
 """
 
 from __future__ import annotations
@@ -22,7 +21,7 @@ import re
 from datetime import date, timedelta
 from pathlib import Path
 
-from . import manual
+from . import manual, members as member_info
 from .tracking import align_ids, missing_types, track
 
 # 같은 시각일 때 보여줄 종류 순서 (FORMAT.md "정렬")
@@ -166,11 +165,13 @@ def recheck_sources(events_dir: Path, out_dir: Path, today: date, extra_events: 
 
 
 def export(events_dir: Path, status: dict, out_dir: Path, today: date, now: str,
-           extra_events: list[dict] | None = None, manual_dir: Path | None = None) -> dict:
+           extra_events: list[dict] | None = None, manual_dir: Path | None = None,
+           members: list[dict] | None = None) -> dict:
     """정리본 전체를 읽어 최종 파일을 씁니다. 내용이 바뀐 파일만 다시 씁니다.
 
     extra_events: 이미 최종 형식인 일정 (정당 주요일정)
     manual_dir: schedule/manual 폴더 (관리자 수정). 없으면 관리자 수정을 적용하지 않습니다.
+    members: 의원 정보 (members.py). 없으면 related_committees는 지난번 값을 그대로 둡니다.
     """
     failed = failed_sources(status)
     previous = load_previous(out_dir)
@@ -183,7 +184,10 @@ def export(events_dir: Path, status: dict, out_dir: Path, today: date, now: str,
         edits, problems = manual.load(manual_dir / "edits.json", state)
         alerts += manual.format_alert(problems, state)
     # 같은 일정 알아보기는 관리자 값을 국회 값으로 되돌린 지난번 파일로 합니다.
-    current = align_ids(manual.revert_for_matching(previous, state), current)
+    reverted = manual.revert_for_matching(previous, state)
+    current = align_ids(reverted, current)
+    current_start = (today - timedelta(days=CURRENT_PAST_DAYS)).isoformat()
+    member_info.fill(current, members or [], reverted, current_start)
     current, edit_alerts = manual.apply(current, edits, state)
     alerts += edit_alerts
     hidden = manual.hidden_ids(edits)
@@ -193,7 +197,6 @@ def export(events_dir: Path, status: dict, out_dir: Path, today: date, now: str,
     events, tracked = track(previous, current, today, now, held_types={f["type"] for f in failed})
     events.sort(key=sort_key)
 
-    current_start = (today - timedelta(days=CURRENT_PAST_DAYS)).isoformat()
     today_text = today.isoformat()
 
     written = []
