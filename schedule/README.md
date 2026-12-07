@@ -89,7 +89,7 @@ viewer/
 tests/           테스트 (fixtures/에 실제 응답 샘플)
 docs/
   api-reference.md   국회 API 참고사항 (필드, 주의점, 수집 여부와 이유)
-  data-format.md     수집 결과 파일 형식 (화면 담당자용)
+  data-format.md     수집기 내부 중간 파일 형식 (화면이 읽는 형식은 ../FORMAT.md)
 ```
 
 ## 데이터 흐름
