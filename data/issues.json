@@ -1,42 +1,113 @@
 {
   "week": "2026-12-07 ~ 2026-12-13",
-  "generated_at": "2026-12-07T08:00:00+09:00",
+  "generated_at": "2026-12-07T14:41:46+09:00",
   "label": "AI 예측",
   "issues": [
     {
       "rank": 1,
-      "title": "[가짜] ○○법 개정안 본회의 표결",
-      "summary": "가짜 데이터입니다. 9일 본회의에 ○○법 개정안이 상정될 예정이라 여야 공방이 예상됩니다. 화면 모양을 확인하기 위한 예시 문장입니다.",
-      "related_events": ["2026-12-09 본회의"],
-      "sources": [{ "title": "[가짜] ○○법 개정안, 9일 본회의 상정 전망", "url": "https://example.com/news/1" }]
+      "title": "한준호 행안부 장관 후보자 학력·인종차별 논란",
+      "summary": "한준호 후보자의 학력 누락과 과거 발언에 대한 논란이 확산 중이며, 여야가 각각 엄호와 사퇴 촉구 입장을 강하게 내놓아 이번 주 인사청문회에서 쟁점이 될 전망이다. 특히 후보자의 외신 발언 사과와 야권의 고발 조치가 정치권 내 긴장감을 높이고 있다.",
+      "related_events": [
+        "2026-12-11 과학기술정보방송통신위원회"
+      ],
+      "sources": [
+        {
+          "title": "‘조희대 탄핵 발의’ 서두르는 여당, 법원들은 연쇄 회의",
+          "url": "https://www.womennews.co.kr/news/articleView.html?idxno=285366"
+        },
+        {
+          "title": "의혹 나흘 만에 공개사과한 한준호…사퇴 압박에도 청문회 '정면돌파'",
+          "url": "https://www.newsis.com/view/NISX20261207_0003898562"
+        },
+        {
+          "title": "‘거짓말 의혹’ 한준호 엄호하는 與…김민석 “잘못은 사과, 의혹은 소명”",
+          "url": "https://www.sisajournal.com/news/articleView.html?idxno=396566"
+        }
+      ]
     },
     {
       "rank": 2,
-      "title": "[가짜] ○○ 후보자 인사청문회",
-      "summary": "가짜 데이터입니다. 11일 인사청문회에서 후보자의 자질 검증이 이뤄질 예정입니다.",
-      "related_events": ["2026-12-11 과학기술정보방송통신위원회"],
-      "sources": [{ "title": "[가짜] ○○ 후보자 청문회 11일 열려", "url": "https://example.com/news/2" }]
+      "title": "이재명 대통령 청와대 관저 복귀 및 정치적 파장",
+      "summary": "이재명 대통령과 부부가 12월 초 청와대 관저로 복귀함에 따라 행정 및 정치적 변화가 주목된다. 여야는 관저 이전과 관련해 예산 집행 및 상징성에 대해 다양한 해석을 내놓고 있으며, 대통령의 ‘직주일치’ 발언이 향후 국정운영에 미칠 영향도 관심사다.",
+      "related_events": [],
+      "sources": [
+        {
+          "title": "李대통령, 빗속 '靑 관저' 첫출근…靑 \"정비·이사비용 51억\"",
+          "url": "https://www.segye.com/newsView/20261207507959"
+        },
+        {
+          "title": "이재명 대통령, 靑관저서 첫 출근… 1672일만 복귀",
+          "url": "https://www.newscj.com/news/articleView.html?idxno=3455320"
+        },
+        {
+          "title": "이 대통령, 靑관저서 첫 출근…靑 \"관저 정비·이사에 총 51억\"(종합)",
+          "url": "https://www.newsis.com/view/NISX20261207_0003898520"
+        }
+      ]
     },
     {
       "rank": 3,
-      "title": "[가짜] ○○제도 개선 공청회",
-      "summary": "가짜 데이터입니다. 8일 보건복지위원회 공청회에서 제도 개선 방향을 두고 전문가 의견이 엇갈릴 전망입니다.",
-      "related_events": ["2026-12-08 보건복지위원회"],
-      "sources": [{ "title": "[가짜] 보건복지위, 8일 공청회 개최", "url": "https://example.com/news/3" }]
+      "title": "국가보안법 폐지 논란 및 강금실 입장 재확인",
+      "summary": "강금실 전 장관이 국가보안법 폐지 반대 입장을 재차 강조하면서 안보·법률 논쟁이 심화할 전망이다. 여야는 이 문제와 관련해 각기 다른 해석과 전략을 준비 중이며, 관련 법안 발의·논의 움직임도 예상된다.",
+      "related_events": [
+        "2026-12-08 법제사법위원회"
+      ],
+      "sources": [
+        {
+          "title": "북핵 위협 때문에 국가보안법 필요하다는 강금실, 궤변에 가까운 까닭은",
+          "url": "https://www.pressian.com/pages/articles/2026120711053759507&ref=rss"
+        },
+        {
+          "title": "강금실 “국보법 폐지, 안보지형상 현명한 선택 아냐”",
+          "url": "https://www.donga.com/news/Politics/article/all/20261207/135152183/2"
+        },
+        {
+          "title": "강금실, 국보법 폐지 반대입장…\"안보지형상 현명한 선택 아냐\"",
+          "url": "https://www.segye.com/newsView/20261206509907"
+        }
+      ]
     },
     {
       "rank": 4,
-      "title": "[가짜] 내년도 예산 집행 계획 점검",
-      "summary": "가짜 데이터입니다. 예산안 처리 뒤 상임위별로 집행 계획 점검이 이어질 예정입니다.",
-      "related_events": ["2026-12-09 국토교통위원회"],
-      "sources": [{ "title": "[가짜] 상임위, 예산 집행 점검 착수", "url": "https://example.com/news/4" }]
+      "title": "한미 연합지휘구조 및 전작권 전환 협의 동향",
+      "summary": "전작권 전환 후 연합사 해체 가능성과 새로운 지휘체계 협의가 진행 중으로, 국방부는 미측과 세부 사항을 조율하는 중이다. 이 사안은 한미 군사동맹 및 안보 정책에 영향을 줄 전망이다.",
+      "related_events": [],
+      "sources": [
+        {
+          "title": "국방부, 전작권 전환 후 특정 지휘구조 확정 보도에 \"사실 아냐\"",
+          "url": "https://www.newsis.com/view/NISX20261207_0003898648"
+        },
+        {
+          "title": "국방부 “전작권 전환 후 특정 연합지휘구조 미확정… 연합사 해체 사실 아냐”",
+          "url": "https://www.newscj.com/news/articleView.html?idxno=3455317"
+        },
+        {
+          "title": "‘2028년말 전작권 전환’ 완료?...국방부 “미측과 협의 중”",
+          "url": "http://www.tongilnews.com/news/articleView.html?idxno=218481"
+        }
+      ]
     },
     {
       "rank": 5,
-      "title": "[가짜] 정당 지도부 신년 정책 발표 예고",
-      "summary": "가짜 데이터입니다. 관련 국회 일정이 없는 이슈의 예시라 related_events가 빈 목록입니다.",
-      "related_events": [],
-      "sources": [{ "title": "[가짜] 각 당, 연말 정책 발표 준비", "url": "https://example.com/news/5" }]
+      "title": "법원장 탄핵 및 사법부 내 갈등 심화",
+      "summary": "조희대 대법원장 탄핵 추진과 관련한 법원장들의 단호한 반발이 지속돼 사법부와 입법부 간 갈등이 깊어지고 있다. 여야 간 이견이 첨예해지면서 국회 내 법제사법위 심의 과정이 중요한 분수령이 될 전망이다.",
+      "related_events": [
+        "2026-12-08 법제사법위원회"
+      ],
+      "sources": [
+        {
+          "title": "법원장회의도 반성없이 “사법독립 위협 용인안돼…부당 탄핵 단호 반대”",
+          "url": "https://www.mediatoday.co.kr/news/articleView.html?idxno=338937"
+        },
+        {
+          "title": "법원장회의 연 날… 與 강경파 “법관 징계 강화, 법원행정처 폐지”",
+          "url": "https://www.chosun.com/politics/assembly/2026/12/05/KV6UIHK7AVA5TELBA54YXKPFE4/"
+        },
+        {
+          "title": "전용기 민주당 최고위원 “조희대 탄핵소추안 기각? 헌법재판소 문 닫아야”",
+          "url": "https://www.khan.co.kr/article/202612041121001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=politic_news"
+        }
+      ]
     }
   ]
 }
