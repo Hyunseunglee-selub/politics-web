@@ -33,6 +33,7 @@ on:
 
 permissions:
   contents: write           # data/schedule.json 을 저장소에 올리려면 필요해요
+  issues: write             # 관리자 수정 관련 알림을 GitHub 이슈로 올리려면 필요해요
 
 concurrency:
   group: schedule-json
@@ -79,6 +80,21 @@ jobs:
       - name: 화면용 파일 만들기
         run: python -m collector export --out ../data
 
+      # 관리자 수정(edits.json) 형식 오류, 국회가 관리자 값을 바꾼 경우를 이슈로 알려요.
+      - name: 알림 올리기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          path = Path("data/alerts.json")
+          alerts = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+          for alert in alerts:
+              subprocess.run(["gh", "issue", "create", "--title", alert["title"], "--body", alert["body"]], check=False)
+          print(f"알림 {len(alerts)}건")
+          PY
+
       - name: 수집기 작업 폴더 저장하기 (캐시)
         if: always()
         uses: actions/cache/save@v4
@@ -90,7 +106,7 @@ jobs:
       - name: 저장소에 올리기
         working-directory: .
         run: |
-          git add data/schedule.json data/schedule-archive
+          git add data/schedule.json data/schedule-archive schedule/manual/state.json schedule/manual/id-list.csv
           if git diff --cached --quiet; then
             echo "바뀐 일정이 없어 올리지 않아요."
             exit 0

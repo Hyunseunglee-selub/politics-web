@@ -104,3 +104,10 @@ docs/
 - 국회 API 인증키는 `.env` 파일이나 환경변수 `ASSEMBLY_API_KEY`에만 둡니다. `.env`는 Git에 올라가지 않습니다.
 - 인증키를 코드, 문서, 채팅, 이슈, PR에 적지 않습니다.
 - 오류 메시지와 로그에는 인증키가 나오지 않게 되어 있습니다. 코드를 고칠 때도 요청 주소 전체를 출력하지 마세요.
+
+## 주의: 이 컴퓨터에서 `export`로 저장소의 `data/`를 직접 만들지 마세요
+
+`data/schedule.json`과 `data/schedule-archive/`는 GitHub Actions(`.github/workflows/schedule.yml`)가 10분마다 만듭니다.
+이 컴퓨터의 수집 데이터는 자동 갱신보다 오래됐을 수 있어서, 여기서 `--out ../data`로 내보내면
+그사이 새로 생긴 일정을 "취소"로 잘못 판단할 수 있습니다. 시험할 때는 `--out`에 임시 폴더를 쓰세요.
+

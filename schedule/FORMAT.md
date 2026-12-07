@@ -213,11 +213,14 @@
 }
 ```
 
-- **수정**: `set`에 적은 항목만 바뀝니다.
+- **수정**: `set`에 적은 항목만 바뀝니다. 쓸 수 있는 항목은 `date`, `start_time`, `end_time`, `time_text`, `type`, `subtype`, `title`, `committee`, `special_committee`, `location`, `host`, `url`, `agenda`, `attendees`, `attachments`, `related_committees`, `status`입니다.
+  - `status`는 `"취소"`만 쓸 수 있습니다. 그 묶음을 지우면 원래 상태로 돌아갑니다.
+  - `id`, `origin`, `changes`, `changed_at`, `added_at`은 고칠 수 없습니다.
 - **숨김**: `"hide": true`인 일정은 `schedule.json`에서 아예 빠집니다.
-- **추가**: `origin`이 `"직접"`이 됩니다. 자동 취소 판단은 하지 않습니다.
+- **추가**: `key`, `date`, `type`, `title`은 꼭 적습니다. `origin`이 `"직접"`이 되고 `id`는 `manual-`로 시작합니다. 자동 취소 판단은 하지 않고, 묶음을 지우면 일정도 없어집니다.
 - 일정은 `id`로 가리킵니다. `id`는 홈페이지에 표시하지 않습니다. 관리자는 `data/schedule.json` 또는 자동으로 만들어지는 `schedule/manual/id-list.csv`(날짜, 종류, 제목, id)에서 찾습니다.
 - 파일 형식이 틀리면 이전에 맞던 내용을 그대로 쓰고, GitHub 이슈로 알립니다.
+- `schedule/manual/state.json`은 자동 갱신이 관리하는 기록입니다(고칠 당시 국회 값, 마지막으로 맞았던 edits.json 등). 사람이 고치지 않습니다.
 - **"변경" 표시**: 관리자가 날짜·시각·`time_text`·장소를 고치면 "변경"으로 표시합니다. 빈 값을 처음 채운 경우와 제목 등 나머지 항목은 표시하지 않습니다.
 - **국회 값과 부딪힐 때**: 관리자가 고친 뒤 국회 값이 그대로면 관리자 값을 보여줍니다. 국회가 그 항목을 새로 바꾸면 국회 값을 보여주고 GitHub 이슈로 알립니다. 숨김과 관리자가 넣은 `취소`는 관리자가 지울 때까지 유지됩니다.
 

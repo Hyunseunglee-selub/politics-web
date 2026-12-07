@@ -45,6 +45,7 @@ def main(argv: list[str] | None = None) -> int:
 
     export = sub.add_parser("export", help="화면이 읽는 최종 파일 만들기 (FORMAT.md 형식)")
     export.add_argument("--out", default="../data", help="내보낼 폴더 (기본: 저장소 맨 위 data)")
+    export.add_argument("--manual-dir", default="manual", help="관리자 수정 폴더 (기본: schedule/manual)")
     sub.add_parser("sources", help="수집 대상 API 목록")
 
     view = sub.add_parser("view", help="수집 결과를 브라우저 화면으로 확인")
@@ -62,7 +63,7 @@ def main(argv: list[str] | None = None) -> int:
         from .viewer import serve
         return serve(Path(args.data_dir), args.port, open_browser=not args.no_browser)
     if args.command == "export":
-        return run_export(Path(args.data_dir), Path(args.out))
+        return run_export(Path(args.data_dir), Path(args.out), Path(args.manual_dir))
     if args.command == "rebuild":
         result = store.rebuild_events()
         print(f"정리본 다시 만들기 완료: {result['months']}개월, 정리 실패 행 {result['problems']}건")
@@ -100,7 +101,8 @@ def run(store: Store, client: AssemblyClient, sources, start: date, run_type: st
         from .export import recheck_sources
         from .party import load_all
         out_dir, wait = recheck
-        ids = recheck_sources(store.root / "events", out_dir, datetime.now(KST).date(), load_all(store.root / "party"))
+        ids = recheck_sources(store.root / "events", out_dir, datetime.now(KST).date(), load_all(store.root / "party"),
+                              Path("manual"))
         again = [s for s in sources if s.id in ids and per_source.get(s.id, {}).get("ok")]
         if again:
             print(f"앞으로의 일정이 사라진 API {len(again)}개: {wait}초 뒤 다시 확인합니다.")
@@ -159,7 +161,7 @@ def _download_party(store: Store, info: dict) -> dict:
     return info
 
 
-def run_export(data_dir: Path, out_dir: Path) -> int:
+def run_export(data_dir: Path, out_dir: Path, manual_dir: Path | None = None) -> int:
     from .export import export
     import json
     events_dir = data_dir / "events"
@@ -171,7 +173,7 @@ def run_export(data_dir: Path, out_dir: Path) -> int:
     now = datetime.now(KST)
     from .party import load_all
     party = load_all(data_dir / "party")
-    result = export(events_dir, status, out_dir, now.date(), now.isoformat(timespec="seconds"), party)
+    result = export(events_dir, status, out_dir, now.date(), now.isoformat(timespec="seconds"), party, manual_dir)
     print(f"내보내기: 전체 {result['events']}건, 지금 일정 {result['current']}건, 지난 일정 {result['months']}개월")
     t = result["tracked"]
     if t.get("first_run"):
@@ -179,6 +181,15 @@ def run_export(data_dir: Path, out_dir: Path) -> int:
     else:
         print(f"추적: 변경 {t['changed']}건, 취소 {t['cancelled']}건, 되살림 {t['restored']}건, 새 일정 {t['added']}건"
               + (f", 취소 판단 미룸: {', '.join(t['held'])}" if t["held"] else ""))
+    if result["edit_problems"]:
+        print(f"[주의] edits.json 형식 오류 {len(result['edit_problems'])}건 → 마지막으로 맞았던 내용을 씁니다.")
+        for problem in result["edit_problems"][:10]:
+            print(f"  - {problem}")
+    # 알림은 자동 갱신(GitHub Actions)이 이 파일을 읽어 GitHub 이슈로 올립니다.
+    import json as _json
+    (data_dir / "alerts.json").write_text(_json.dumps(result["alerts"], ensure_ascii=False, indent=1), encoding="utf-8")
+    if result["alerts"]:
+        print(f"알림 {len(result['alerts'])}건: " + " / ".join(a["title"] for a in result["alerts"][:3]))
     print(f"바뀐 파일 {len(result['written'])}개" + (f": {', '.join(result['written'][:5])}"
           + (" …" if len(result['written']) > 5 else "") if result['written'] else " (내용 변화 없음)"))
     return 0

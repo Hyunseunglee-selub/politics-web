@@ -57,6 +57,8 @@ def track(previous: list[dict], current: list[dict], today: date, now: str,
     held = _held_types(previous, missing, today_text, held_types)
     summary["held"] = sorted(held)
     for old in missing:
+        if old.get("origin") == "직접":
+            continue  # 관리자가 edits.json에서 지운 일정은 그냥 없앱니다.
         if (old["date"] < today_text or old["status"] == "취소" or old["type"] in NO_CANCEL_TYPES
                 or old["type"] in held):
             result.append(old)  # 지난 일정, 이미 취소, 판단하지 않는 종류 → 지난번 그대로
@@ -71,6 +73,14 @@ def track(previous: list[dict], current: list[dict], today: date, now: str,
             seen.add(e["id"])
             unique.append(e)
     return unique, summary
+
+
+def align_ids(previous: list[dict], current: list[dict]) -> list[dict]:
+    """같은 일정으로 알아본 새 일정에 지난번 id를 붙입니다 (관리자 수정을 id로 적용하기 전에 씀)."""
+    if not previous:
+        return current
+    pairs = _match(previous, current)
+    return [dict(e, id=pairs[e["id"]]["id"]) if e["id"] in pairs else e for e in current]
 
 
 def missing_types(previous: list[dict], current: list[dict], today: date) -> set[str]:
@@ -148,7 +158,12 @@ def _carry_over(old: dict, new: dict, now: str) -> tuple[dict, str | None]:
     changed_at = old.get("changed_at") or ""
     kind = None
 
-    if status == "취소":
+    if new.get("status") == "취소":
+        # 관리자가 edits.json에서 "취소"로 고친 일정 (자동 수집 일정은 항상 "예정"으로 들어옴)
+        if status != "취소":
+            changes.append({"field": "status", "before": status, "after": "취소", "at": now})
+            status, changed_at, kind = "취소", now, "cancelled"
+    elif status == "취소":
         status = "변경" if any(c["field"] != "status" for c in changes) else "예정"
         changes.append({"field": "status", "before": "취소", "after": status, "at": now})
         changed_at, kind = now, "restored"
@@ -166,7 +181,8 @@ def _carry_over(old: dict, new: dict, now: str) -> tuple[dict, str | None]:
         changes.append({"field": field, "before": before, "after": after, "at": now})
         real_change = True
     if real_change:
-        status, changed_at = "변경", now
+        status = "취소" if status == "취소" else "변경"
+        changed_at = now
         kind = kind or "changed"
 
     merged.update(status=status, changes=changes, changed_at=changed_at)
