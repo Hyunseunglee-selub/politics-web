@@ -26,6 +26,13 @@
     .time { display: inline-block; min-width: 92px; color: #345; font-weight: 600; }
     .err { color: #b00020; font-size: 13px; }
     .sub { color: #667; font-size: 12px; }
+    .cancel { opacity: .5; text-decoration: line-through; }
+    .st { background: #fde8e8; color: #9b1c1c; }
+    .st-change { background: #fff3cd; color: #7a5a00; }
+    .warn { background: #fff3cd; color: #7a5a00; font-size: 12px; padding: 6px 8px; border-radius: 6px; margin-bottom: 8px; }
+    details { font-size: 12px; margin-top: 2px; }
+    details li { margin: 1px 0; }
+    .opt { font-size: 13px; margin-bottom: 8px; display: block; }
   </style>
 </head>
 <body>
@@ -42,6 +49,8 @@
     <section>
       <h2>국회 일정</h2>
       <div class="meta" id="schedule-meta"></div>
+      <div class="warn" id="failed" style="display:none"></div>
+      <label class="opt"><input type="checkbox" id="show-past"> 지난 일정도 보기</label>
       <div class="filters" id="filters"></div>
       <div id="schedule"></div>
     </section>
@@ -56,7 +65,10 @@ var SCHEDULE_URL = BASE + "schedule.json";
 var ISSUES_URL = BASE + "issues.json";
 
 var DAY_NAMES = ["일", "월", "화", "수", "목", "금", "토"];
-var TYPES = ["본회의", "위원회", "의장단", "국회행사", "기자회견"];
+// 일정 종류 표시 순서. 같은 시각이면 이 순서로 정렬해요. (옛 형식의 의장단, 국회행사도 읽어요)
+var TYPE_ORDER = ["본회의", "위원회", "국회의장", "국회부의장", "정당 주요일정", "기자회견", "세미나", "의장단", "국회행사"];
+var TYPE_LABEL = { "세미나": "토론회" };   // 화면에 보여 줄 이름
+function typeLabel(t) { return TYPE_LABEL[t] || t; }
 
 function el(tag, text, cls) {
   var e = document.createElement(tag);
@@ -117,54 +129,109 @@ function renderIssues(data) {
 
 // ---------- 일정 ----------
 var allEvents = [];
+var activeTypes = {};
 
-// 새 형식(start_time/time_text)과 옛 형식(time/time_note)을 모두 읽어요.
-function timeOf(ev) { return ev.start_time !== undefined ? ev.start_time : (ev.time || ""); }
-function noteOf(ev) { return ev.time_text !== undefined ? ev.time_text : (ev.time_note || ""); }
+// 새 형식(start_time/time_text/location/url)과 옛 형식(time/time_note/place/link)을 모두 읽어요.
+function startOf(ev) { return ev.start_time || ev.time || ""; }
+function textOf(ev) { return ev.time_text || ev.time_note || ""; }
+function whereOf(ev) { return ev.location || ev.place || ""; }
+function urlOf(ev) { return safeUrl(ev.url || ev.link || ""); }
 
-function selectedTypes() {
-  var on = [];
-  document.querySelectorAll("#filters input").forEach(function (c) { if (c.checked) on.push(c.value); });
-  return on;
+// 화면 시간 표시: 시작~끝, 시작만, 국회가 준 시간 글, 시간 미정 순으로 고릅니다.
+function timeLabel(ev) {
+  var s = startOf(ev);
+  if (s && ev.end_time) return s + "~" + ev.end_time;
+  return s || textOf(ev) || "시간 미정";
+}
+
+function todayKst() {
+  return new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" });   // YYYY-MM-DD
+}
+
+function typeRank(t) {
+  var i = TYPE_ORDER.indexOf(t);
+  return i === -1 ? 99 : i;
+}
+
+function sortEvents(list) {
+  list.sort(function (a, b) {
+    if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+    var sa = startOf(a) || "99:99", sb = startOf(b) || "99:99";   // 시각 없는 일정은 그날 맨 뒤
+    if (sa !== sb) return sa < sb ? -1 : 1;
+    if (typeRank(a.type) !== typeRank(b.type)) return typeRank(a.type) - typeRank(b.type);
+    return (a.title || "").localeCompare(b.title || "", "ko");
+  });
+}
+
+function recentlyChanged(ev) {   // 최근 3일 안에 바뀐 일정만 '변경' 표시를 눈에 띄게 해요
+  if (ev.status !== "변경" || !ev.changed_at) return false;
+  return Date.now() - new Date(ev.changed_at).getTime() < 3 * 86400000;
+}
+
+function renderEvent(ev) {
+  var row = el("div", undefined, "event");
+  if (ev.status === "취소") row.className += " cancel";
+  row.appendChild(el("span", timeLabel(ev), "time"));
+  row.appendChild(el("span", typeLabel(ev.type), "tag"));
+  if (ev.subtype) row.appendChild(el("span", ev.subtype, "tag"));
+  if (ev.status === "취소") row.appendChild(el("span", "취소", "tag st"));
+  if (recentlyChanged(ev)) row.appendChild(el("span", "변경", "tag st-change"));
+  var name = ev.committee === "특별위원회" && ev.special_committee ? ev.special_committee : ev.committee;
+  var text = (name ? name + " · " : "") + (ev.title || "");
+  var url = urlOf(ev);
+  if (url) {
+    var a = el("a", text);
+    a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer";
+    row.appendChild(a);
+  } else {
+    row.appendChild(document.createTextNode(text));
+  }
+  var extra = [whereOf(ev), ev.host].filter(Boolean).join(" / ");
+  if (extra) row.appendChild(el("div", extra, "sub"));
+  if ((ev.attendees || []).length) row.appendChild(el("div", "참석: " + ev.attendees.join(", "), "sub"));
+  var ag = ev.agenda || [];
+  if (ag.length) {   // 안건은 접어 두고, 누르면 펼쳐져요 (안건이 수백 건인 회의도 있어요)
+    var det = document.createElement("details");
+    det.appendChild(el("summary", "안건 " + ag.length + "건"));
+    var ul = el("ul");
+    ag.forEach(function (x) { ul.appendChild(el("li", x)); });
+    det.appendChild(ul);
+    row.appendChild(det);
+  }
+  return row;
 }
 
 function renderSchedule() {
-  var on = selectedTypes();
+  var showPast = document.getElementById("show-past").checked;
+  var today = todayKst();
   var box = document.getElementById("schedule");
   box.textContent = "";
-  var lastDate = "";
-  var shown = 0;
+  var lastDate = "", shown = 0;
   allEvents.forEach(function (ev) {
-    if (on.indexOf(ev.type) === -1) return;
+    if (!activeTypes[ev.type]) return;
+    if (!showPast && ev.date < today) return;
     shown++;
     if (ev.date !== lastDate) {
       var d = new Date(ev.date + "T00:00:00");
       box.appendChild(el("div", ev.date + " (" + DAY_NAMES[d.getDay()] + ")", "day"));
       lastDate = ev.date;
     }
-    var row = el("div", undefined, "event");
-    var when = timeOf(ev) || noteOf(ev) || "시간 미정";
-    row.appendChild(el("span", when, "time"));
-    row.appendChild(el("span", ev.type, "tag"));
-    var name = ev.committee ? ev.committee + " · " : "";
-    row.appendChild(document.createTextNode(name + ev.title));
-    var extra = [ev.place, ev.host].filter(Boolean).join(" / ");
-    if (timeOf(ev) && noteOf(ev)) extra = [noteOf(ev), extra].filter(Boolean).join(" / ");
-    if (extra) row.appendChild(el("div", extra, "sub"));
-    box.appendChild(row);
+    box.appendChild(renderEvent(ev));
   });
   if (!shown) box.appendChild(el("div", "표시할 일정이 없어요.", "sub"));
 }
 
-function setupFilters() {
+function setupFilters(types) {
   var f = document.getElementById("filters");
-  TYPES.forEach(function (t) {
+  f.textContent = "";
+  types.forEach(function (t) {
+    activeTypes[t] = true;
     var label = el("label");
     var c = document.createElement("input");
     c.type = "checkbox"; c.value = t; c.checked = true;
-    c.addEventListener("change", renderSchedule);
+    c.addEventListener("change", function () { activeTypes[t] = c.checked; renderSchedule(); });
     label.appendChild(c);
-    label.appendChild(document.createTextNode(" " + t));
+    label.appendChild(document.createTextNode(" " + typeLabel(t)));
     f.appendChild(label);
   });
 }
@@ -175,16 +242,39 @@ function showError(id, msg) {
   box.appendChild(el("div", msg, "err"));
 }
 
-setupFilters();
+function showFailed(list) {
+  var box = document.getElementById("failed");
+  if (!(list || []).length) { box.style.display = "none"; return; }
+  box.style.display = "block";
+  box.textContent = list.map(function (f) {
+    return typeLabel(f.type) + " 일정은 " + (f.last_success ? fmtKst(f.last_success) + " 이후 " : "") + "갱신되지 않았습니다";
+  }).join(" / ");
+}
+
+document.getElementById("show-past").addEventListener("change", renderSchedule);
 
 getJson(ISSUES_URL).then(renderIssues).catch(function (e) {
   showError("issues", "이슈를 불러오지 못했어요 (" + e.message + ")");
 });
 
 getJson(SCHEDULE_URL).then(function (data) {
+  // 같은 id가 두 번 있으면 한 번만 씁니다 (지난 일정 파일과 겹칠 때 대비)
+  var seen = {};
+  allEvents = (data.events || []).filter(function (ev) {
+    if (!ev.id) return true;
+    if (seen[ev.id]) return false;
+    seen[ev.id] = true;
+    return true;
+  });
+  sortEvents(allEvents);
+  var present = {};
+  allEvents.forEach(function (ev) { present[ev.type] = true; });
+  var types = TYPE_ORDER.filter(function (t) { return present[t]; });
+  Object.keys(present).forEach(function (t) { if (types.indexOf(t) === -1) types.push(t); });
+  setupFilters(types);
   document.getElementById("schedule-meta").textContent =
-    (data.source || "") + " · 갱신 " + fmtKst(data.updated_at) + " · " + (data.events || []).length + "건";
-  allEvents = data.events || [];
+    "갱신 " + fmtKst(data.updated_at) + " · " + allEvents.length + "건";
+  showFailed(data.failed_sources);
   renderSchedule();
 }).catch(function (e) {
   showError("schedule", "일정을 불러오지 못했어요 (" + e.message + ")");

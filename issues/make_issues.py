@@ -51,7 +51,8 @@ MAX_SOURCES = 3          # 이슈당 근거 기사 수
 MAX_FEED_AGE_HOURS = 36  # 피드는 하루 한 번쯤 갱신돼요. 이보다 오래됐으면 멈춥니다.
 MAX_ISSUE_AGE_DAYS = 3   # 근거 기사 중 하나라도 최근 이 며칠 안이어야 합니다
 SCHEDULE_TYPES = {"본회의", "위원회"}   # AI에게 보여 줄 일정 종류 (기자회견·행사는 너무 많아서 뺐어요)
-MAX_EVENTS = 150         # AI에게 보여 줄 최대 일정 수
+MAX_EVENTS = 300         # AI에게 보여 줄 최대 일정 수
+MAX_AGENDA = 4           # 일정 하나당 AI에게 보여 줄 안건 수 (안건이 600건인 일정도 있어서 줄여요)
 MODEL = os.environ.get("OPENAI_MODEL", "gpt-4.1-mini")
 
 HERE = Path(__file__).resolve().parent          # issues 폴더
@@ -184,7 +185,10 @@ def load_schedule(start, end):
     except (json.JSONDecodeError, UnicodeDecodeError) as e:
         return [], ["[주의] schedule.json 을 읽지 못했어요({}). 일정 연결 없이 만듭니다.".format(e)]
     notes.append("국회 일정 파일 갱신 시각: {}".format(data.get("updated_at", "알 수 없음")))
-    events = []
+    for fs in data.get("failed_sources") or []:   # 새 형식: 수집에 실패한 일정 종류
+        notes.append("[주의] 일정 수집 실패 중인 종류: {} (마지막 성공 {})".format(
+            fs.get("type", "?"), fs.get("last_success", "알 수 없음")))
+    events, seen_ids = [], set()
     for ev in data.get("events") or []:
         try:
             d = datetime.strptime(str(ev.get("date", "")), "%Y-%m-%d")
@@ -192,14 +196,24 @@ def load_schedule(start, end):
             continue
         if not (start <= d <= end) or ev.get("type") not in SCHEDULE_TYPES:
             continue
+        if ev.get("status") == "취소":             # 취소된 일정은 이슈 근거로 쓰지 않아요
+            continue
+        if ev.get("id") and ev["id"] in seen_ids:  # 같은 일정이 두 파일에 있으면 한 번만
+            continue
+        seen_ids.add(ev.get("id"))
         events.append(ev)
+    # 날짜 → 시작 시각 순으로 정리해요. (시각이 없으면 그날 맨 뒤)
+    events.sort(key=lambda e: (e["date"], e.get("start_time") or e.get("time") or "99:99"))
     if len(events) > MAX_EVENTS:
         notes.append("[주의] 일정이 {}건이라 앞의 {}건만 AI에게 보냈어요.".format(len(events), MAX_EVENTS))
         events = events[:MAX_EVENTS]
     for i, ev in enumerate(events, start=1):
-        ev["id"] = "E{}".format(i)
+        ev["id_"] = "E{}".format(i)   # 새 형식의 id(고유값)와 겹치지 않게 id_ 로 둡니다
         # issues.json 약속: "YYYY-MM-DD 위원회이름" 또는 "YYYY-MM-DD type"
-        ev["label"] = "{} {}".format(ev["date"], ev.get("committee") or ev.get("type"))
+        name = ev.get("committee") or ev.get("type")
+        if name == "특별위원회" and ev.get("special_committee"):
+            name = ev["special_committee"]           # 한시적 특위는 실제 이름으로
+        ev["label"] = "{} {}".format(ev["date"], name)
     notes.append("AI에게 보여 준 이번 주 국회 일정(본회의·위원회): {}건".format(len(events)))
     return events, notes
 
@@ -208,12 +222,24 @@ def event_lines(events):
     lines = []
     for ev in events:
         d = datetime.strptime(ev["date"], "%Y-%m-%d")
-        when = ev.get("time") or ev.get("time_note") or "시간 미정"
+        # 새 형식은 start_time / end_time / time_text, 옛 형식은 time / time_note 입니다. 둘 다 읽어요.
+        start_t = ev.get("start_time") or ev.get("time") or ""
+        if start_t and ev.get("end_time"):
+            when = "{}~{}".format(start_t, ev["end_time"])
+        else:
+            when = start_t or ev.get("time_text") or ev.get("time_note") or "시간 미정"
         name = ev.get("committee") or ev.get("type")
-        agenda = ", ".join(ev.get("agenda") or [])
-        lines.append("[{}] {} {} {} | {}{}".format(
-            ev["id"], fmt_day(d), when, name, ev.get("title", ""),
-            " | 안건: " + agenda if agenda else ""))
+        if name == "특별위원회" and ev.get("special_committee"):
+            name = ev["special_committee"]
+        sub = ev.get("subtype") or ""
+        agenda = ev.get("agenda") or []
+        agenda_text = ", ".join(agenda[:MAX_AGENDA])
+        if len(agenda) > MAX_AGENDA:
+            agenda_text += " 외 {}건".format(len(agenda) - MAX_AGENDA)
+        status = " (시간·장소 변경됨)" if ev.get("status") == "변경" else ""
+        lines.append("[{}] {} {} {}{} | {}{}{}".format(
+            ev["id_"], fmt_day(d), when, name, " " + sub if sub else "", ev.get("title", ""),
+            status, " | 안건: " + agenda_text if agenda_text else ""))
     return "\n".join(lines) if lines else "(이번 주 국회 일정 정보 없음)"
 
 
@@ -311,7 +337,7 @@ def valid_sources(raw, n):
 
 def valid_events(raw, events):
     """AI가 준 일정 번호 중 실제로 있는 번호만 남깁니다. 없는 번호는 따로 돌려줘서 메모에 남겨요."""
-    by_id = {ev["id"]: ev for ev in events}
+    by_id = {ev["id_"]: ev for ev in events}
     good, bad = [], []
     for x in raw or []:
         key = str(x).strip().upper()
