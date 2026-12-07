@@ -3,9 +3,194 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>국회 일정 & 이번 주 정치 이슈</title>
+  <title>국회 일정 &amp; 이번 주 정치 이슈</title>
+  <style>
+    body { font-family: system-ui, "Malgun Gothic", sans-serif; margin: 0; background: #f5f6f8; color: #1b1f24; }
+    header { background: #1f3a5f; color: #fff; padding: 16px 20px; }
+    header h1 { margin: 0; font-size: 20px; }
+    header p { margin: 4px 0 0; font-size: 13px; opacity: .85; }
+    main { max-width: 1100px; margin: 0 auto; padding: 16px; display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 800px) { main { grid-template-columns: 1fr; } }
+    section { background: #fff; border-radius: 8px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+    h2 { margin: 0 0 4px; font-size: 17px; }
+    .meta { font-size: 12px; color: #667; margin-bottom: 12px; }
+    .tag { display: inline-block; font-size: 11px; background: #e8eef7; color: #1f3a5f; border-radius: 10px; padding: 1px 8px; margin-right: 4px; }
+    .issue { border-top: 1px solid #eee; padding: 12px 0; }
+    .issue h3 { margin: 0 0 6px; font-size: 15px; }
+    .issue p { margin: 0 0 6px; font-size: 14px; line-height: 1.5; }
+    .issue ul { margin: 4px 0 0; padding-left: 18px; font-size: 12px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .filters label { font-size: 13px; cursor: pointer; }
+    .day { margin-top: 12px; font-weight: 700; font-size: 14px; border-bottom: 2px solid #1f3a5f; padding-bottom: 2px; }
+    .event { padding: 6px 0; border-bottom: 1px solid #f0f0f0; font-size: 13px; line-height: 1.45; }
+    .time { display: inline-block; min-width: 92px; color: #345; font-weight: 600; }
+    .err { color: #b00020; font-size: 13px; }
+    .sub { color: #667; font-size: 12px; }
+  </style>
 </head>
 <body>
-  <h1>국회 일정 &amp; 이번 주 정치 이슈 - 준비 중</h1>
+  <header>
+    <h1>국회 일정 &amp; 이번 주 정치 이슈</h1>
+    <p id="top-note">불러오는 중...</p>
+  </header>
+  <main>
+    <section>
+      <h2>이번 주 예상 정치 이슈 <span class="tag" id="issues-label"></span></h2>
+      <div class="meta" id="issues-meta"></div>
+      <div id="issues"></div>
+    </section>
+    <section>
+      <h2>국회 일정</h2>
+      <div class="meta" id="schedule-meta"></div>
+      <div class="filters" id="filters"></div>
+      <div id="schedule"></div>
+    </section>
+  </main>
+
+<script>
+// 데이터 주소는 여기 두 줄만 고치면 됩니다.
+// GitHub에서 직접 읽으므로 데이터가 바뀌어도 Vercel을 다시 배포하지 않아도 돼요.
+// (GitHub 쪽 저장 방식 때문에 최대 5분 늦게 보일 수 있어요.)
+var BASE = "https://raw.githubusercontent.com/Hyunseunglee-selub/politics-web/main/data/";
+var SCHEDULE_URL = BASE + "schedule.json";
+var ISSUES_URL = BASE + "issues.json";
+
+var DAY_NAMES = ["일", "월", "화", "수", "목", "금", "토"];
+var TYPES = ["본회의", "위원회", "의장단", "국회행사", "기자회견"];
+
+function el(tag, text, cls) {
+  var e = document.createElement(tag);
+  if (text !== undefined) e.textContent = text;   // textContent: 데이터 안의 글자가 코드로 실행되지 않게 해요
+  if (cls) e.className = cls;
+  return e;
+}
+
+function safeUrl(u) {
+  return /^https?:\/\//i.test(u || "") ? u : "";
+}
+
+function getJson(url) {
+  return fetch(url).then(function (r) {
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return r.json();
+  });
+}
+
+function fmtKst(iso) {
+  var d = new Date(iso);
+  if (isNaN(d)) return iso || "";
+  return d.toLocaleString("ko-KR", { timeZone: "Asia/Seoul", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" });
+}
+
+// ---------- 이슈 ----------
+function renderIssues(data) {
+  document.getElementById("issues-label").textContent = data.label || "";
+  document.getElementById("issues-meta").textContent = "대상 주간 " + (data.week || "") + " · 생성 " + fmtKst(data.generated_at);
+  var box = document.getElementById("issues");
+  box.textContent = "";
+  (data.issues || []).forEach(function (it) {
+    var d = el("div", undefined, "issue");
+    d.appendChild(el("h3", it.rank + ". " + it.title));
+    d.appendChild(el("p", it.summary));
+    if ((it.related_events || []).length) {
+      var p = el("div");
+      it.related_events.forEach(function (ev) { p.appendChild(el("span", ev, "tag")); });
+      d.appendChild(p);
+    }
+    var ul = el("ul");
+    (it.sources || []).forEach(function (s) {
+      var li = el("li");
+      var url = safeUrl(s.url);
+      if (url) {
+        var a = el("a", s.title);
+        a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer";
+        li.appendChild(a);
+      } else {
+        li.textContent = s.title;
+      }
+      ul.appendChild(li);
+    });
+    d.appendChild(ul);
+    box.appendChild(d);
+  });
+}
+
+// ---------- 일정 ----------
+var allEvents = [];
+
+// 새 형식(start_time/time_text)과 옛 형식(time/time_note)을 모두 읽어요.
+function timeOf(ev) { return ev.start_time !== undefined ? ev.start_time : (ev.time || ""); }
+function noteOf(ev) { return ev.time_text !== undefined ? ev.time_text : (ev.time_note || ""); }
+
+function selectedTypes() {
+  var on = [];
+  document.querySelectorAll("#filters input").forEach(function (c) { if (c.checked) on.push(c.value); });
+  return on;
+}
+
+function renderSchedule() {
+  var on = selectedTypes();
+  var box = document.getElementById("schedule");
+  box.textContent = "";
+  var lastDate = "";
+  var shown = 0;
+  allEvents.forEach(function (ev) {
+    if (on.indexOf(ev.type) === -1) return;
+    shown++;
+    if (ev.date !== lastDate) {
+      var d = new Date(ev.date + "T00:00:00");
+      box.appendChild(el("div", ev.date + " (" + DAY_NAMES[d.getDay()] + ")", "day"));
+      lastDate = ev.date;
+    }
+    var row = el("div", undefined, "event");
+    var when = timeOf(ev) || noteOf(ev) || "시간 미정";
+    row.appendChild(el("span", when, "time"));
+    row.appendChild(el("span", ev.type, "tag"));
+    var name = ev.committee ? ev.committee + " · " : "";
+    row.appendChild(document.createTextNode(name + ev.title));
+    var extra = [ev.place, ev.host].filter(Boolean).join(" / ");
+    if (timeOf(ev) && noteOf(ev)) extra = [noteOf(ev), extra].filter(Boolean).join(" / ");
+    if (extra) row.appendChild(el("div", extra, "sub"));
+    box.appendChild(row);
+  });
+  if (!shown) box.appendChild(el("div", "표시할 일정이 없어요.", "sub"));
+}
+
+function setupFilters() {
+  var f = document.getElementById("filters");
+  TYPES.forEach(function (t) {
+    var label = el("label");
+    var c = document.createElement("input");
+    c.type = "checkbox"; c.value = t; c.checked = true;
+    c.addEventListener("change", renderSchedule);
+    label.appendChild(c);
+    label.appendChild(document.createTextNode(" " + t));
+    f.appendChild(label);
+  });
+}
+
+function showError(id, msg) {
+  var box = document.getElementById(id);
+  box.textContent = "";
+  box.appendChild(el("div", msg, "err"));
+}
+
+setupFilters();
+
+getJson(ISSUES_URL).then(renderIssues).catch(function (e) {
+  showError("issues", "이슈를 불러오지 못했어요 (" + e.message + ")");
+});
+
+getJson(SCHEDULE_URL).then(function (data) {
+  document.getElementById("schedule-meta").textContent =
+    (data.source || "") + " · 갱신 " + fmtKst(data.updated_at) + " · " + (data.events || []).length + "건";
+  allEvents = data.events || [];
+  renderSchedule();
+}).catch(function (e) {
+  showError("schedule", "일정을 불러오지 못했어요 (" + e.message + ")");
+});
+
+document.getElementById("top-note").textContent = "AI가 예상한 이슈와 열린국회정보 일정을 한 화면에서 봅니다.";
+</script>
 </body>
 </html>
