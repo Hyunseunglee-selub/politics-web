@@ -100,6 +100,9 @@ def run(store: Store, client: AssemblyClient, sources, start: date, run_type: st
         print(f"  [성공] {source.name}: {result.cover[0]}~{saved['end']} "
               f"{saved['before']}건 → {saved['after']}건 (요청 {client.request_count - before}회{note})")
 
+    if any(s.id == "political_schedule" for s in sources) and per_source.get("political_schedule", {}).get("ok"):
+        per_source["political_schedule"] = _download_party(store, per_source["political_schedule"])
+
     rebuilt = store.rebuild_events(touched)
     failures = [sid for sid, info in per_source.items() if not info["ok"]]
     store.update_status({
@@ -117,6 +120,20 @@ def run(store: Store, client: AssemblyClient, sources, start: date, run_type: st
     return 1 if failures else 0
 
 
+def _download_party(store: Store, info: dict) -> dict:
+    """주요정치일정 공지의 첨부 엑셀 중 아직 받지 않은 것을 받습니다."""
+    from .party import attachment_urls, download_missing
+    rows = []
+    for month in sorted(store.raw_months()):
+        rows.extend(store.load_raw("political_schedule", month))
+    result = download_missing(attachment_urls(rows), store.root / "party")
+    print(f"  [정당 주요일정] 첨부파일 새로 받음 {len(result['downloaded'])}개, 실패 {len(result['failed'])}개")
+    if result["failed"]:
+        days = ", ".join(f["date"] for f in result["failed"][:5])
+        return {"ok": False, "error": f"첨부파일 받기 실패 {len(result['failed'])}개 ({days})"}
+    return info
+
+
 def run_export(data_dir: Path, out_dir: Path) -> int:
     from .export import export
     import json
@@ -127,7 +144,9 @@ def run_export(data_dir: Path, out_dir: Path) -> int:
     status_path = data_dir / "status.json"
     status = json.loads(status_path.read_text(encoding="utf-8")) if status_path.exists() else {}
     now = datetime.now(KST)
-    result = export(events_dir, status, out_dir, now.date(), now.isoformat(timespec="seconds"))
+    from .party import load_all
+    party = load_all(data_dir / "party")
+    result = export(events_dir, status, out_dir, now.date(), now.isoformat(timespec="seconds"), party)
     print(f"내보내기: 전체 {result['events']}건, 지금 일정 {result['current']}건, 지난 일정 {result['months']}개월")
     print(f"바뀐 파일 {len(result['written'])}개" + (f": {', '.join(result['written'][:5])}"
           + (" …" if len(result['written']) > 5 else "") if result['written'] else " (내용 변화 없음)"))

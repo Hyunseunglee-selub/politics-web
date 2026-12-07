@@ -5,8 +5,9 @@
     data/schedule.json                    지금 일정: 14일 전부터 앞으로의 일정 전부
     data/schedule-archive/YYYY-MM.json    지난 일정: 한 달에 한 파일
 
-첫 버전에서 아직 하지 않는 것 (FORMAT.md에는 정해져 있음)
-- 정당 주요일정 (주요정치일정 첨부파일 읽기)
+정당 주요일정은 party.py가 받아둔 첨부파일(data/party/)에서 읽어 함께 넣습니다.
+
+아직 하지 않는 것 (FORMAT.md에는 정해져 있음)
 - 변경·취소·새 일정 추적 (status는 모두 "예정", changes는 [], added_at은 "")
 - 관리자 수정 파일(schedule/manual/edits.json) 적용
 - related_committees (의원 정보 API)
@@ -29,6 +30,7 @@ SOURCE_TYPES = {
     "speaker": ["국회의장"],
     "seminar": ["세미나"],
     "all_schedule": ["기자회견", "국회부의장"],
+    "political_schedule": ["정당 주요일정"],
 }
 _ALL_SCHEDULE_KINDS = {"기자회견": "기자회견", "의장단(부의장)": "국회부의장"}
 
@@ -110,14 +112,22 @@ def sort_key(event: dict) -> tuple:
     )
 
 
-def export(events_dir: Path, status: dict, out_dir: Path, today: date, now: str) -> dict:
-    """정리본 전체를 읽어 최종 파일을 씁니다. 내용이 바뀐 파일만 다시 씁니다."""
+def export(events_dir: Path, status: dict, out_dir: Path, today: date, now: str,
+           extra_events: list[dict] | None = None) -> dict:
+    """정리본 전체를 읽어 최종 파일을 씁니다. 내용이 바뀐 파일만 다시 씁니다.
+
+    extra_events: 이미 최종 형식인 일정 (정당 주요일정)
+    """
     events, seen = [], set()
     for path in sorted(events_dir.glob("[0-9][0-9][0-9][0-9]-[0-9][0-9].json")):
         for raw in json.loads(path.read_text(encoding="utf-8"))["events"]:
             event = convert(raw)
             if event is None or event["id"] in seen:
                 continue
+            seen.add(event["id"])
+            events.append(event)
+    for event in extra_events or []:
+        if event["id"] not in seen:
             seen.add(event["id"])
             events.append(event)
     events.sort(key=sort_key)
@@ -160,6 +170,8 @@ def failed_sources(status: dict) -> list[dict]:
 
 def _type_of(event: dict) -> str | None:
     source = event.get("source")
+    if source == "political_schedule":
+        return None  # 공지 글 자체는 내보내지 않고, 첨부파일 내용은 party.py가 만듭니다.
     if source == "all_schedule":
         return _ALL_SCHEDULE_KINDS.get(event.get("kind"))
     types = SOURCE_TYPES.get(source)
