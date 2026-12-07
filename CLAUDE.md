@@ -46,7 +46,7 @@ politics-web/
 - 기간: 22대 국회 개원일(2024-05-30)부터 전부 + 국회에 등록된 앞으로의 일정 전부
 - 갱신: GitHub Actions로 오늘·앞으로의 일정은 10분마다, 지난 7일은 하루 1~2번 확인합니다. 내용이 바뀌었을 때만 올립니다.
 - 파일: `data/schedule.json`(14일 전부터 앞으로 전부) + `data/schedule-archive/YYYY-MM.json`(지난 일정, 월별)
-- `data/schedule.json`과 `data/schedule-archive/`는 실제 데이터입니다(첫 버전). 정당 주요일정도 들어 있습니다. 변경·취소 표시와 관리자 수정은 다음 단계에서 추가됩니다.
+- `data/schedule.json`과 `data/schedule-archive/`는 실제 데이터입니다(첫 버전). 정당 주요일정과 변경·취소·새 일정 추적도 들어 있습니다(갱신할 때마다 지난번 파일과 비교). 관리자 수정은 다음 단계에서 추가됩니다.
 
 ```json
 {

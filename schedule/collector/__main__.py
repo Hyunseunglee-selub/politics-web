@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import os
 import sys
+import time
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
@@ -30,6 +31,10 @@ def main(argv: list[str] | None = None) -> int:
     update = sub.add_parser("update", help="최근 일정부터 미래 끝까지 갱신")
     update.add_argument("--past-days", type=int, default=7, help="다시 확인할 지난 일수 (기본 7)")
     update.add_argument("--only", help="일부 API만 (쉼표로 구분, 예: plenary,seminar)")
+    update.add_argument("--out", default="../data",
+                        help="지난번에 내보낸 파일 폴더. 앞으로의 일정이 사라졌는지 확인할 때 씁니다 (기본: ../data)")
+    update.add_argument("--recheck-wait", type=int, default=180,
+                        help="앞으로의 일정이 사라졌을 때 다시 확인하기 전 기다릴 초 (기본 180, 0이면 다시 확인 안 함)")
 
     backfill = sub.add_parser("backfill", help="과거 데이터 채우기")
     backfill.add_argument("--since", default=ASSEMBLY_22_START,
@@ -72,15 +77,54 @@ def main(argv: list[str] | None = None) -> int:
         print(f"실행할 수 없습니다: {error}", file=sys.stderr)
         return 2
 
-    return run(store, client, sources, start, args.command)
+    recheck = None
+    if args.command == "update" and args.recheck_wait > 0:
+        recheck = (Path(args.out), args.recheck_wait)
+    return run(store, client, sources, start, args.command, recheck)
 
 
-def run(store: Store, client: AssemblyClient, sources, start: date, run_type: str) -> int:
+def run(store: Store, client: AssemblyClient, sources, start: date, run_type: str,
+        recheck: tuple[Path, int] | None = None) -> int:
     started_at = datetime.now(KST).isoformat(timespec="seconds")
     print(f"조회 범위: {start} ~ 마지막 일정까지 ({'과거 채우기' if run_type == 'backfill' else '정기 갱신'})")
     touched: set[str] = set()
     per_source: dict[str, dict] = {}
 
+    _fetch_all(store, client, sources, start, touched, per_source)
+    if any(s.id == "political_schedule" for s in sources) and per_source.get("political_schedule", {}).get("ok"):
+        per_source["political_schedule"] = _download_party(store, per_source["political_schedule"])
+    store.rebuild_events(touched)
+
+    if recheck:
+        # 5-4 결정: 앞으로의 일정이 사라졌으면 몇 분 뒤 그 API만 다시 받아 확인합니다.
+        from .export import recheck_sources
+        from .party import load_all
+        out_dir, wait = recheck
+        ids = recheck_sources(store.root / "events", out_dir, datetime.now(KST).date(), load_all(store.root / "party"))
+        again = [s for s in sources if s.id in ids and per_source.get(s.id, {}).get("ok")]
+        if again:
+            print(f"앞으로의 일정이 사라진 API {len(again)}개: {wait}초 뒤 다시 확인합니다.")
+            time.sleep(wait)
+            _fetch_all(store, client, again, start, touched, per_source)
+
+    rebuilt = store.rebuild_events(touched)
+    failures = [sid for sid, info in per_source.items() if not info["ok"]]
+    store.update_status({
+        "started_at": started_at,
+        "finished_at": datetime.now(KST).isoformat(timespec="seconds"),
+        "type": run_type,
+        "start": start.isoformat(),
+        "requests": client.request_count,
+        "failed_sources": failures,
+    }, per_source)
+
+    print(f"정리본 갱신: {len(touched)}개월 (정리 실패 행 {rebuilt['problems']}건)")
+    print(f"API 요청 {client.request_count}회, 실패한 API {len(failures)}개")
+    # 실패가 하나라도 있으면 종료 코드 1 → 자동 실행에서 알림을 받을 수 있습니다.
+    return 1 if failures else 0
+
+
+def _fetch_all(store: Store, client: AssemblyClient, sources, start: date, touched: set, per_source: dict) -> None:
     for source in sources:
         before = client.request_count
         try:
@@ -99,25 +143,6 @@ def run(store: Store, client: AssemblyClient, sources, start: date, run_type: st
         note = f", 날짜를 알 수 없어 제외 {result.dropped}건" if result.dropped else ""
         print(f"  [성공] {source.name}: {result.cover[0]}~{saved['end']} "
               f"{saved['before']}건 → {saved['after']}건 (요청 {client.request_count - before}회{note})")
-
-    if any(s.id == "political_schedule" for s in sources) and per_source.get("political_schedule", {}).get("ok"):
-        per_source["political_schedule"] = _download_party(store, per_source["political_schedule"])
-
-    rebuilt = store.rebuild_events(touched)
-    failures = [sid for sid, info in per_source.items() if not info["ok"]]
-    store.update_status({
-        "started_at": started_at,
-        "finished_at": datetime.now(KST).isoformat(timespec="seconds"),
-        "type": run_type,
-        "start": start.isoformat(),
-        "requests": client.request_count,
-        "failed_sources": failures,
-    }, per_source)
-
-    print(f"정리본 갱신: {len(touched)}개월 (정리 실패 행 {rebuilt['problems']}건)")
-    print(f"API 요청 {client.request_count}회, 실패한 API {len(failures)}개")
-    # 실패가 하나라도 있으면 종료 코드 1 → 자동 실행에서 알림을 받을 수 있습니다.
-    return 1 if failures else 0
 
 
 def _download_party(store: Store, info: dict) -> dict:
@@ -148,6 +173,12 @@ def run_export(data_dir: Path, out_dir: Path) -> int:
     party = load_all(data_dir / "party")
     result = export(events_dir, status, out_dir, now.date(), now.isoformat(timespec="seconds"), party)
     print(f"내보내기: 전체 {result['events']}건, 지금 일정 {result['current']}건, 지난 일정 {result['months']}개월")
+    t = result["tracked"]
+    if t.get("first_run"):
+        print("추적: 처음 실행이라 비교 기준이 없습니다.")
+    else:
+        print(f"추적: 변경 {t['changed']}건, 취소 {t['cancelled']}건, 되살림 {t['restored']}건, 새 일정 {t['added']}건"
+              + (f", 취소 판단 미룸: {', '.join(t['held'])}" if t["held"] else ""))
     print(f"바뀐 파일 {len(result['written'])}개" + (f": {', '.join(result['written'][:5])}"
           + (" …" if len(result['written']) > 5 else "") if result['written'] else " (내용 변화 없음)"))
     return 0

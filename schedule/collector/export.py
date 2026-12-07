@@ -7,8 +7,9 @@
 
 정당 주요일정은 party.py가 받아둔 첨부파일(data/party/)에서 읽어 함께 넣습니다.
 
+변경·취소·새 일정은 tracking.py가 지난번에 내보낸 파일과 비교해서 채웁니다.
+
 아직 하지 않는 것 (FORMAT.md에는 정해져 있음)
-- 변경·취소·새 일정 추적 (status는 모두 "예정", changes는 [], added_at은 "")
 - 관리자 수정 파일(schedule/manual/edits.json) 적용
 - related_committees (의원 정보 API)
 """
@@ -19,6 +20,8 @@ import json
 import re
 from datetime import date, timedelta
 from pathlib import Path
+
+from .tracking import missing_types, track
 
 # 같은 시각일 때 보여줄 종류 순서 (FORMAT.md "정렬")
 TYPE_ORDER = ["본회의", "위원회", "국회의장", "국회부의장", "정당 주요일정", "기자회견", "세미나"]
@@ -112,12 +115,8 @@ def sort_key(event: dict) -> tuple:
     )
 
 
-def export(events_dir: Path, status: dict, out_dir: Path, today: date, now: str,
-           extra_events: list[dict] | None = None) -> dict:
-    """정리본 전체를 읽어 최종 파일을 씁니다. 내용이 바뀐 파일만 다시 씁니다.
-
-    extra_events: 이미 최종 형식인 일정 (정당 주요일정)
-    """
+def build_events(events_dir: Path, extra_events: list[dict] | None = None) -> list[dict]:
+    """정리본 전체 + 정당 일정 → 최종 형식 일정 목록 (추적 전)."""
     events, seen = [], set()
     for path in sorted(events_dir.glob("[0-9][0-9][0-9][0-9]-[0-9][0-9].json")):
         for raw in json.loads(path.read_text(encoding="utf-8"))["events"]:
@@ -130,9 +129,46 @@ def export(events_dir: Path, status: dict, out_dir: Path, today: date, now: str,
         if event["id"] not in seen:
             seen.add(event["id"])
             events.append(event)
+    return events
+
+
+def load_previous(out_dir: Path) -> list[dict]:
+    """지난번에 내보낸 일정 전체 (schedule.json + 지난 일정 파일). 같은 id는 한 번만."""
+    paths = [out_dir / "schedule.json"] + sorted((out_dir / "schedule-archive").glob("*.json"))
+    events, seen = [], set()
+    for path in paths:
+        if not path.exists():
+            continue
+        try:
+            doc = json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            continue
+        for e in doc.get("events", []) if isinstance(doc, dict) else []:
+            # 이전 형식(가짜 데이터 등)은 비교 기준으로 쓰지 않습니다.
+            if isinstance(e, dict) and list(e) == FIELDS and e["id"] not in seen:
+                seen.add(e["id"])
+                events.append(e)
+    return events
+
+
+def recheck_sources(events_dir: Path, out_dir: Path, today: date, extra_events: list[dict] | None = None) -> set[str]:
+    """오늘 이후 일정이 사라진 API. 몇 분 뒤 이 API만 다시 받아 확인합니다 (5-4 결정)."""
+    types = missing_types(load_previous(out_dir), build_events(events_dir, extra_events), today)
+    return {source for source, source_types in SOURCE_TYPES.items()
+            if source != "political_schedule" and set(source_types) & types}
+
+
+def export(events_dir: Path, status: dict, out_dir: Path, today: date, now: str,
+           extra_events: list[dict] | None = None) -> dict:
+    """정리본 전체를 읽어 최종 파일을 씁니다. 내용이 바뀐 파일만 다시 씁니다.
+
+    extra_events: 이미 최종 형식인 일정 (정당 주요일정)
+    """
+    failed = failed_sources(status)
+    events, tracked = track(load_previous(out_dir), build_events(events_dir, extra_events), today, now,
+                            held_types={f["type"] for f in failed})
     events.sort(key=sort_key)
 
-    failed = failed_sources(status)
     current_start = (today - timedelta(days=CURRENT_PAST_DAYS)).isoformat()
     today_text = today.isoformat()
 
@@ -150,7 +186,8 @@ def export(events_dir: Path, status: dict, out_dir: Path, today: date, now: str,
         if _write_if_changed(archive_dir / f"{month}.json", month_events, failed, now):
             written.append(f"schedule-archive/{month}.json")
 
-    return {"events": len(events), "current": len(current), "months": len(months), "written": written}
+    return {"events": len(events), "current": len(current), "months": len(months), "written": written,
+            "tracked": tracked}
 
 
 def failed_sources(status: dict) -> list[dict]:
