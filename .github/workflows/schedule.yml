@@ -6,8 +6,7 @@
 #   1) Settings > Secrets and variables > Actions 에서 ASSEMBLY_API_KEY 라는 이름으로 국회 인증키 등록
 #      (키는 코드나 이 파일에 절대 쓰지 마세요)
 #   2) Vercel 설정: 화면이 GitHub에서 직접 읽기 + Ignored Build Step (하루 배포 100번 한도 때문)
-#   3) 1·2가 끝나면 아래 schedule: 의 # 두 줄을 풀어서 자동 실행을 켭니다.
-#      그 전에는 Actions 탭의 'Run workflow' 버튼으로만 돌아요.
+#   3) 자동 실행은 2026-12-07에 켰어요. 'Run workflow' 버튼으로 바로 돌릴 수도 있어요.
 #
 # 주기 (6단계 결정)
 #   - 10분마다: 오늘과 앞으로의 일정 확인 (--past-days 0)
@@ -22,9 +21,9 @@
 name: 국회 일정 자동 갱신
 
 on:
-  # schedule:
-  #   - cron: "7-57/10 * * * *"
-  #   - cron: "17 9,21 * * *"
+  schedule:
+    - cron: "7-57/10 * * * *"
+    - cron: "17 9,21 * * *"
   workflow_dispatch:
     inputs:
       past_days:
