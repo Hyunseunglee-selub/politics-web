@@ -398,7 +398,7 @@ JOB_WORDS = "비서실장|위원장|후보자|대통령|장관|대표|의원|청
 NOT_NAMES = {"국민의힘", "민주당", "더불어민주당", "여당", "야당", "정부", "국회", "대통령실", "검찰", "경찰"}
 
 
-def check_text(text, cited_titles, extra=""):
+def check_text(text, cited_titles, extra="", week=None):
     """글에 나온 '의심 표현'과 '숫자'가 근거(기사 제목, 연결된 일정)에 실제로 있는지 확인합니다."""
     haystack = " ".join(cited_titles) + " " + extra
     warnings = []
@@ -408,7 +408,17 @@ def check_text(text, cited_titles, extra=""):
     for w in RELATIVE_WORDS:
         if w in text:
             warnings.append("상대 시간 표현 '{}'이 있어요. 날짜(월/일)로 바꾸세요".format(w))
-    for num in sorted(set(re.findall(r"\d+", text))):
+    # '12/9' 같은 날짜는 월과 일을 따로 숫자로 보지 않고, 하루 날짜로 한 번에 확인합니다.
+    # 인정하는 경우: 근거 제목·연결 일정에 '9일' 또는 '12/9'가 있거나, 대상 주간의 첫날·마지막 날일 때.
+    week_edges = set()
+    if week:
+        week_edges = {(week[0].month, week[0].day), (week[1].month, week[1].day)}
+    for m in re.finditer(r"(\d{1,2})/(\d{1,2})", text):
+        mo, d = int(m.group(1)), int(m.group(2))
+        if not (("{}일".format(d) in haystack) or ("{}/{}".format(mo, d) in haystack) or ((mo, d) in week_edges)):
+            warnings.append("날짜 '{}/{}'가 근거 기사 제목이나 연결 일정에 없어요".format(mo, d))
+    text_wo_dates = re.sub(r"\d{1,2}/\d{1,2}", " ", text)
+    for num in sorted(set(re.findall(r"\d+", text_wo_dates))):
         if num not in haystack:
             warnings.append("근거에 없는 숫자: '{}'".format(num))
     for m in re.finditer(r"([가-힣]{2,4}) (?:[가-힣]{2,8} )?(" + JOB_WORDS + ")", text):
@@ -543,13 +553,16 @@ def validate(data, recent, events, start, end, now=None):
         if bad:
             notes.append("[주의] '{}': 없는 일정 번호를 AI가 씀 ({}) → 뺐어요".format(title, ", ".join(bad)))
         cited_titles = [recent[k - 1]["title"] for k in src]
-        warns = check_text(title + " | " + summary, cited_titles, event_text(evs))
+        warns = check_text(title + " | " + summary, cited_titles, event_text(evs), week=(start, end))
         if len({recent[k - 1]["source"] for k in src}) < 2:
             warns.append("근거가 한 언론사뿐이에요. 중요한 이슈인지 확인")
         if len(title) > 40:
             warns.append("제목이 {}자예요. 30자 안팎으로 줄이면 화면에서 보기 좋아요".format(len(title)))
-        for m in re.finditer(r"(\d{1,2})일", next_week):
-            day = m.group(1)
+        for m in re.finditer(r"(\d{1,2})월\s*(\d{1,2})일|(\d{1,2})/(\d{1,2})|(\d{1,2})일", next_week):
+            day = m.group(2) or m.group(4) or m.group(5)
+            mo = m.group(1) or m.group(3)
+            if mo and (int(mo), int(day)) in {(start.month, start.day), (end.month, end.day)}:
+                continue                      # '12/7~12/13 주간'처럼 대상 주간의 첫날·마지막 날은 그대로 인정
             in_titles = (day + "일") in " ".join(cited_titles)
             in_events = any(int(ev["date"][8:]) == int(day) for ev in evs)
             if not (in_titles or in_events):
