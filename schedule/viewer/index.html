@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>국회 일정 데이터 확인</title>
+<!--
+  수집 결과(data/events/)를 눈으로 확인하는 점검용 화면입니다. 홈페이지 디자인이 아닙니다.
+  실행: python -m collector view
+  외부 라이브러리 없이 이 파일 하나로 동작합니다.
+-->
+<style>
+:root {
+  --bg: #f6f7f9; --panel: #ffffff; --text: #1d2129; --muted: #6b7280; --line: #e3e6eb;
+  --accent: #2f5bd3; --today: #fff7d6; --sun: #d23c3c; --sat: #2f5bd3; --other-month: #f0f1f4;
+  --c-plenary: #c0392b; --c-committee: #2f5bd3; --c-speaker: #7a3fbf; --c-seminar: #1e8a5a;
+  --c-agenda_notice: #b06a00; --c-political_schedule: #8a6d3b; --c-all_schedule: #5f6b7a;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15171c; --panel: #1e2128; --text: #e6e8ec; --muted: #9aa1ad; --line: #2e323b;
+    --accent: #7ea2ff; --today: #3a3420; --sun: #ff7b7b; --sat: #7ea2ff; --other-month: #191b21;
+    --c-plenary: #ff7b6b; --c-committee: #7ea2ff; --c-speaker: #c49bff; --c-seminar: #5fd39b;
+    --c-agenda_notice: #f0b049; --c-political_schedule: #d1b07a; --c-all_schedule: #a7b1bf;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+button, select, input { font: inherit; color: inherit; }
+header { position: sticky; top: 0; z-index: 5; background: var(--panel); border-bottom: 1px solid var(--line); padding: 10px 16px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.row + .row { margin-top: 8px; }
+h1 { font-size: 16px; margin: 0 12px 0 0; }
+.btn { border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+.btn:hover { border-color: var(--accent); }
+.btn.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+select, input[type=search] { border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 4px 8px; }
+input[type=search] { min-width: 220px; flex: 1; max-width: 360px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; cursor: pointer; user-select: none; }
+.chip input { margin: 0; }
+.chip.off { opacity: .45; }
+.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: none; }
+.count { color: var(--muted); font-size: 12px; }
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+main { padding: 12px 16px 40px; }
+.status { margin-bottom: 10px; }
+
+/* 달력 */
+.cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-left: 1px solid var(--line); border-top: 1px solid var(--line); background: var(--panel); }
+.cal .dow { padding: 6px; text-align: center; font-weight: 600; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.cal .day { min-height: 128px; padding: 4px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); min-width: 0; }
+.cal .day.out { background: var(--other-month); }
+.cal .day.today { background: var(--today); }
+.daynum { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px; }
+.daynum button { border: 0; background: none; padding: 0 2px; cursor: pointer; font-weight: 600; }
+.sun { color: var(--sun); } .sat { color: var(--sat); }
+.ev { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 1px 4px; margin: 1px 0;
+  border-left: 3px solid var(--c); border-radius: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; font-size: 12px; }
+.ev:hover { background: var(--bg); }
+.ev .t { color: var(--muted); margin-right: 4px; font-variant-numeric: tabular-nums; }
+.more { border: 0; background: none; color: var(--accent); cursor: pointer; font-size: 12px; padding: 1px 4px; }
+
+/* 목록 */
+.list { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.list h3 { margin: 0; padding: 8px 12px; font-size: 14px; background: var(--bg); border-bottom: 1px solid var(--line); position: sticky; top: 0; }
+.item { display: grid; grid-template-columns: 92px 120px 1fr; gap: 10px; padding: 8px 12px; border-bottom: 1px solid var(--line); cursor: pointer; }
+.item:hover { background: var(--bg); }
+.item .time { font-variant-numeric: tabular-nums; color: var(--muted); }
+.item .title { font-weight: 600; }
+.badge { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--c); font-weight: 600; }
+.badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+.empty { padding: 30px; text-align: center; color: var(--muted); }
+
+/* 상세 / 하루 보기 */
+dialog { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--text); padding: 0; width: min(760px, calc(100vw - 32px)); max-height: calc(100vh - 48px); }
+dialog::backdrop { background: rgba(0,0,0,.35); }
+.dhead { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--panel); }
+.dhead h2 { margin: 4px 0 0; font-size: 17px; }
+.dbody { padding: 12px 16px 16px; }
+.dbody .list { border: 0; }
+table.fields { border-collapse: collapse; width: 100%; }
+.fields th { text-align: left; vertical-align: top; width: 110px; padding: 6px 8px 6px 0; color: var(--muted); font-weight: 500; }
+.fields td { padding: 6px 0; white-space: pre-wrap; word-break: break-word; }
+.fields code { font-size: 12px; }
+.fields img { max-width: 220px; border-radius: 6px; display: block; margin-top: 6px; }
+a { color: var(--accent); }
+details { margin-top: 12px; }
+pre { background: var(--bg); padding: 10px; border-radius: 6px; overflow: auto; font-size: 12px; max-height: 320px; }
+
+@media (max-width: 720px) {
+  .cal .day { min-height: 64px; }
+  .cal .ev, .cal .more { display: none; }
+  .item { grid-template-columns: 1fr; gap: 2px; }
+  input[type=search] { min-width: 0; max-width: none; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="row">
+    <h1>국회 일정 데이터 확인</h1>
+    <button class="btn" id="prev" title="이전 달">‹</button>
+    <select id="month" aria-label="월 선택"></select>
+    <button class="btn" id="next" title="다음 달">›</button>
+    <button class="btn" id="today">오늘</button>
+    <span style="width:8px"></span>
+    <button class="btn" data-view="calendar">달력</button>
+    <button class="btn" data-view="list">목록</button>
+    <input type="search" id="q" placeholder="이번 달에서 검색 (제목, 위원회, 장소, 주최, 내용)">
+  </div>
+  <div class="row" id="chips"></div>
+  <div class="row small">
+    <label class="chip" title="통합 API는 본회의·위원회·의장·세미나 일정을 다른 API와 중복으로 담고 있습니다. 켜면 통합 API에서는 기자회견과 부의장 일정만 보여줍니다.">
+      <input type="checkbox" id="dedupe" checked> 통합 API 중복 숨기기 (기자회견·부의장만 표시)
+    </label>
+  </div>
+</header>
+<main>
+  <div class="status small muted" id="status">불러오는 중…</div>
+  <div id="view"></div>
+</main>
+
+<dialog id="detail"><div class="dhead"><div id="dtitle"></div><button class="btn" data-close>닫기</button></div><div class="dbody" id="dbody"></div></dialog>
+<dialog id="dayview"><div class="dhead"><div id="daytitle"></div><button class="btn" data-close>닫기</button></div><div class="dbody" id="daybody"></div></dialog>
+
+<script>
+"use strict";
+const SOURCES = [
+  ["plenary", "본회의"], ["committee", "위원회"], ["speaker", "국회의장"], ["seminar", "세미나"],
+  ["agenda_notice", "의사일정공지"], ["political_schedule", "주요정치일정"], ["all_schedule", "통합 API"],
+];
+const SOURCE_LABEL = Object.fromEntries(SOURCES);
+const ALL_SCHEDULE_ONLY = new Set(["기자회견", "의장단(부의장)"]);  // 통합 API에만 있는 종류
+const FIELD_LABELS = {
+  extra: {
+    session: "회기", degree: "차수", unit: "대수", meeting_type: "회의 구분", meeting_type_code: "회의 구분 코드",
+    committee_code: "위원회 코드", contents: "원문", image_url: "포스터", phone: "연락처",
+    attachments: "첨부파일", notice_type: "공지 구분",
+  },
+};
+const WEEK = ["일", "월", "화", "수", "목", "금", "토"];
+const PER_DAY = 5;   // 달력 칸에 보여줄 최대 건수
+
+const $ = (sel) => document.querySelector(sel);
+const state = { months: [], month: null, view: "calendar", q: "", hidden: new Set(), dedupe: true, events: [], updatedAt: "" };
+const cache = new Map();
+
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") node.className = v;
+    else if (k === "style") node.style.cssText = v;
+    else if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+    else node.setAttribute(k, v);
+  }
+  for (const child of children.flat()) {
+    if (child == null || child === "") continue;
+    node.append(child instanceof Node ? child : document.createTextNode(String(child)));
+  }
+  return node;
+}
+const isHttp = (s) => typeof s === "string" && /^https?:\/\//i.test(s);
+const link = (href, text) => isHttp(href) ? el("a", { href, target: "_blank", rel: "noopener noreferrer" }, text || href) : text || href;
+const colorOf = (source) => `var(--c-${source})`;
+const timeOf = (e) => e.start_time ? (e.end_time ? `${e.start_time}~${e.end_time}` : e.start_time) : (e.time_text || "시간 미정");
+const pad = (n) => String(n).padStart(2, "0");
+const todayStr = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+const dateLabel = (s) => { const d = new Date(s + "T00:00:00"); return `${d.getMonth() + 1}월 ${d.getDate()}일 (${WEEK[d.getDay()]})`; };
+
+/* ---------- 데이터 ---------- */
+async function getJSON(path) {
+  const res = await fetch(path);
+  if (!res.ok) throw new Error(`${path}: ${res.status}`);
+  return res.json();
+}
+async function loadMonth(month) {
+  if (!cache.has(month)) cache.set(month, getJSON(`/data/events/${month}.json`).then((d) => d.events));
+  return cache.get(month);
+}
+function passesDedupe(e) {
+  return !(state.dedupe && e.source === "all_schedule" && !ALL_SCHEDULE_ONLY.has(e.kind));
+}
+function matches(e) {
+  if (!state.q) return true;
+  const hay = [e.title, e.committee, e.location, e.host, e.description, e.kind].join("\n").toLowerCase();
+  return state.q.toLowerCase().split(/\s+/).filter(Boolean).every((w) => hay.includes(w));
+}
+function visibleEvents() {
+  return state.events.filter((e) => passesDedupe(e) && !state.hidden.has(e.source) && matches(e));
+}
+
+/* ---------- 화면 그리기 ---------- */
+function renderChips() {
+  const counts = {};
+  for (const e of state.events) if (passesDedupe(e) && matches(e)) counts[e.source] = (counts[e.source] || 0) + 1;
+  const box = $("#chips");
+  box.replaceChildren(...SOURCES.map(([id, label]) => {
+    const input = el("input", { type: "checkbox" });
+    input.checked = !state.hidden.has(id);
+    input.addEventListener("change", () => { input.checked ? state.hidden.delete(id) : state.hidden.add(id); render(); });
+    return el("label", { class: "chip" + (state.hidden.has(id) ? " off" : "") }, input,
+      el("span", { class: "dot", style: `background:${colorOf(id)}` }), label, el("span", { class: "count" }, counts[id] || 0));
+  }));
+}
+
+function renderStatus(shown) {
+  const total = state.events.length;
+  $("#status").textContent = `${state.month.replace("-", "년 ")}월 · 저장된 일정 ${total.toLocaleString()}건 중 ${shown.toLocaleString()}건 표시` +
+    (state.updatedAt ? ` · 마지막 수집 ${state.updatedAt.replace("T", " ").slice(0, 16)}` : "");
+}
+
+function evButton(e) {
+  return el("button", { class: "ev", style: `--c:${colorOf(e.source)}`, title: `${timeOf(e)} ${e.title}`, onclick: () => openDetail(e) },
+    el("span", { class: "t" }, e.start_time || ""), e.committee && e.source !== "all_schedule" ? `[${e.committee}] ${e.title}` : e.title);
+}
+
+function renderCalendar(events) {
+  const byDate = groupByDate(events);
+  const [y, m] = state.month.split("-").map(Number);
+  const first = new Date(y, m - 1, 1);
+  const start = new Date(y, m - 1, 1 - first.getDay());
+  const lastDay = new Date(y, m, 0).getDate();
+  const weeks = Math.ceil((first.getDay() + lastDay) / 7);
+  const today = todayStr();
+  const cells = WEEK.map((w, i) => el("div", { class: "dow" + (i === 0 ? " sun" : i === 6 ? " sat" : "") }, w));
+  for (let i = 0; i < weeks * 7; i++) {
+    const d = new Date(start); d.setDate(start.getDate() + i);
+    const key = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    const inMonth = d.getMonth() === m - 1;
+    const list = inMonth ? (byDate.get(key) || []) : [];
+    const cls = "day" + (inMonth ? "" : " out") + (key === today ? " today" : "");
+    const dayCls = d.getDay() === 0 ? "sun" : d.getDay() === 6 ? "sat" : "";
+    cells.push(el("div", { class: cls },
+      el("div", { class: "daynum" },
+        el("button", { class: dayCls, onclick: () => list.length && openDay(key, list), title: "이 날 전체 보기" }, d.getDate()),
+        list.length ? el("span", { class: "count" }, `${list.length}건`) : ""),
+      list.slice(0, PER_DAY).map(evButton),
+      list.length > PER_DAY ? el("button", { class: "more", onclick: () => openDay(key, list) }, `+${list.length - PER_DAY}건 더보기`) : ""));
+  }
+  return el("div", { class: "cal" }, cells);
+}
+
+function listItems(events) {
+  return events.map((e) => el("div", { class: "item", onclick: () => openDetail(e) },
+    el("div", { class: "time" }, timeOf(e)),
+    el("div", {}, el("span", { class: "badge", style: `--c:${colorOf(e.source)}` }, e.kind || SOURCE_LABEL[e.source])),
+    el("div", {},
+      el("div", { class: "title" }, e.title || "(제목 없음)"),
+      el("div", { class: "muted small" }, [e.committee, e.location, e.host].filter(Boolean).join(" · ")))));
+}
+
+function renderList(events) {
+  if (!events.length) return el("div", { class: "list" }, el("div", { class: "empty" }, "조건에 맞는 일정이 없습니다."));
+  const groups = [...groupByDate(events)].map(([date, list]) =>
+    el("section", {}, el("h3", {}, `${dateLabel(date)} · ${list.length}건`), listItems(list)));
+  return el("div", { class: "list" }, groups);
+}
+
+function groupByDate(events) {
+  const map = new Map();
+  for (const e of events) { if (!map.has(e.date)) map.set(e.date, []); map.get(e.date).push(e); }
+  return map;
+}
+
+function render() {
+  const events = visibleEvents();
+  renderChips();
+  renderStatus(events.length);
+  document.querySelectorAll("[data-view]").forEach((b) => b.classList.toggle("on", b.dataset.view === state.view));
+  $("#view").replaceChildren(state.view === "calendar" ? renderCalendar(events) : renderList(events));
+  const i = state.months.indexOf(state.month);
+  $("#prev").disabled = i <= 0;
+  $("#next").disabled = i >= state.months.length - 1;
+  history.replaceState(null, "", `#${state.month}/${state.view}`);
+}
+
+/* ---------- 상세 보기 ---------- */
+function fieldValue(key, value) {
+  if (Array.isArray(value)) return el("div", {}, value.map((v, i) => el("div", {}, link(v, key === "attachments" ? `첨부파일 ${i + 1}` : v))));
+  if (key === "image_url" && isHttp(value)) return el("div", {}, link(value, "포스터 열기"), el("img", { src: value, alt: "포스터", loading: "lazy" }));
+  if (isHttp(value)) return link(value);
+  return String(value);
+}
+
+function openDetail(e) {
+  $("#dtitle").replaceChildren(
+    el("span", { class: "badge", style: `--c:${colorOf(e.source)}` }, `${e.kind} · ${e.source_name}`),
+    el("h2", {}, e.title || "(제목 없음)"));
+  const rows = [
+    ["날짜", dateLabel(e.date)],
+    ["시간", e.time_text && e.time_text !== timeOf(e) ? `${timeOf(e)} (원문: ${e.time_text})` : timeOf(e)],
+    ["위원회", e.committee], ["장소", e.location], ["주최", e.host], ["내용", e.description],
+    ["국회 링크", e.url],
+    ...Object.entries(e.extra || {}).map(([k, v]) => [FIELD_LABELS.extra[k] || k, v, k]),
+    ["ref", e.ref], ["id", e.id],
+  ].filter(([, v]) => v != null && v !== "" && !(Array.isArray(v) && !v.length));
+  $("#dbody").replaceChildren(
+    el("table", { class: "fields" }, rows.map(([label, value, key]) =>
+      el("tr", {}, el("th", {}, label), el("td", {}, label === "ref" || label === "id" ? el("code", {}, value) : fieldValue(key, value))))),
+    el("details", {}, el("summary", { class: "small muted" }, "저장된 원래 형태 (JSON)"), el("pre", {}, JSON.stringify(e, null, 2))));
+  $("#detail").showModal();
+}
+
+function openDay(date, list) {
+  $("#daytitle").replaceChildren(el("h2", {}, `${dateLabel(date)} · ${list.length}건`));
+  $("#daybody").replaceChildren(el("div", { class: "list" }, listItems(list)));
+  $("#dayview").showModal();
+}
+
+/* ---------- 조작 ---------- */
+async function goMonth(month) {
+  state.month = month;
+  $("#month").value = month;
+  $("#status").textContent = "불러오는 중…";
+  try {
+    state.events = await loadMonth(month);
+  } catch (err) {
+    state.events = [];
+    $("#status").textContent = `이 달의 파일을 읽지 못했습니다 (${err.message})`;
+    $("#view").replaceChildren();
+    return;
+  }
+  render();
+}
+
+function bind() {
+  $("#month").addEventListener("change", (ev) => goMonth(ev.target.value));
+  $("#prev").addEventListener("click", () => goMonth(state.months[state.months.indexOf(state.month) - 1]));
+  $("#next").addEventListener("click", () => goMonth(state.months[state.months.indexOf(state.month) + 1]));
+  $("#today").addEventListener("click", () => goMonth(defaultMonth()));
+  document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => { state.view = b.dataset.view; render(); }));
+  let timer;
+  $("#q").addEventListener("input", (ev) => { clearTimeout(timer); timer = setTimeout(() => { state.q = ev.target.value.trim(); render(); }, 150); });
+  $("#dedupe").addEventListener("change", (ev) => { state.dedupe = ev.target.checked; render(); });
+  document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => b.closest("dialog").close()));
+  document.querySelectorAll("dialog").forEach((d) => d.addEventListener("click", (ev) => { if (ev.target === d) d.close(); }));
+}
+
+function defaultMonth() {
+  const now = todayStr().slice(0, 7);
+  return state.months.includes(now) ? now : state.months[state.months.length - 1];
+}
+
+async function init() {
+  bind();
+  let index;
+  try {
+    index = await getJSON("/data/events/index.json");
+  } catch (err) {
+    $("#status").textContent = "data/events/index.json을 읽지 못했습니다. 'python -m collector view'로 열었는지, 수집을 한 번 실행했는지 확인해 주세요.";
+    return;
+  }
+  state.months = Object.keys(index.months).sort();
+  state.updatedAt = index.updated_at || "";
+  $("#month").replaceChildren(...state.months.map((m) =>
+    el("option", { value: m }, `${m.replace("-", "년 ")}월 (${index.months[m].toLocaleString()}건)`)));
+  const [hashMonth, hashView] = location.hash.slice(1).split("/");
+  state.view = hashView === "list" || hashView === "calendar" ? hashView : (innerWidth < 720 ? "list" : "calendar");
+  await goMonth(state.months.includes(hashMonth) ? hashMonth : defaultMonth());
+}
+init();
+</script>
+</body>
+</html>
