@@ -1,0 +1,209 @@
+"""수집기 정리본(data/events)을 화면이 읽는 최종 형식으로 내보냅니다.
+
+최종 형식은 schedule/FORMAT.md에 정리되어 있습니다.
+
+    data/schedule.json                    지금 일정: 14일 전부터 앞으로의 일정 전부
+    data/schedule-archive/YYYY-MM.json    지난 일정: 한 달에 한 파일
+
+첫 버전에서 아직 하지 않는 것 (FORMAT.md에는 정해져 있음)
+- 정당 주요일정 (주요정치일정 첨부파일 읽기)
+- 변경·취소·새 일정 추적 (status는 모두 "예정", changes는 [], added_at은 "")
+- 관리자 수정 파일(schedule/manual/edits.json) 적용
+- related_committees (의원 정보 API)
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from datetime import date, timedelta
+from pathlib import Path
+
+# 같은 시각일 때 보여줄 종류 순서 (FORMAT.md "정렬")
+TYPE_ORDER = ["본회의", "위원회", "국회의장", "국회부의장", "정당 주요일정", "기자회견", "세미나"]
+
+# 수집기 API → 최종 종류. 통합 API는 기자회견과 부의장만 씁니다 (나머지는 다른 API와 중복).
+SOURCE_TYPES = {
+    "plenary": ["본회의"],
+    "committee": ["위원회"],
+    "speaker": ["국회의장"],
+    "seminar": ["세미나"],
+    "all_schedule": ["기자회견", "국회부의장"],
+}
+_ALL_SCHEDULE_KINDS = {"기자회견": "기자회견", "의장단(부의장)": "국회부의장"}
+
+CURRENT_PAST_DAYS = 14  # schedule.json에 담는 지난 일수
+GENERIC_SPECIAL = "특별위원회"
+BUDGET_COMMITTEE = "예산결산특별위원회"
+_SPECIAL_IN_TITLE = re.compile(r"\(([^()]*특별위원회)\)")
+_LEADING_NUMBER = re.compile(r"^\d+\.\s*")
+
+FIELDS = [
+    "id", "date", "start_time", "end_time", "time_text", "type", "subtype", "title",
+    "committee", "special_committee", "agenda", "location", "host", "attendees", "url",
+    "attachments", "related_committees", "status", "changes", "changed_at", "added_at", "origin",
+]
+
+
+def convert(event: dict) -> dict | None:
+    """수집기 정리본 일정 1건을 최종 형식으로 바꿉니다. 내보내지 않는 일정이면 None."""
+    type_ = _type_of(event)
+    if type_ is None:
+        return None
+    extra = event.get("extra") or {}
+    title = _fix(event.get("title"))
+    location = _fix(event.get("location"))
+    if type_ == "국회부의장" and not location and " / " in title:
+        # 부의장 일정은 제목 끝에 " / 장소"가 붙어 옵니다.
+        title, location = (part.strip() for part in title.rsplit(" / ", 1))
+    committee, special = _committee_of(type_, _fix(event.get("committee")), title)
+
+    out = {
+        "id": event["id"],
+        "date": event["date"],
+        "start_time": event.get("start_time") or "",
+        "end_time": event.get("end_time") or "",
+        "time_text": _fix(event.get("time_text")),
+        "type": type_,
+        "subtype": _fix(extra.get("meeting_type")) if type_ == "위원회" else "",
+        "title": title,
+        "committee": committee,
+        "special_committee": special,
+        "agenda": agenda_lines(event.get("description")) if type_ in ("본회의", "위원회") else [],
+        "location": location,
+        "host": _fix(event.get("host")),
+        "attendees": [],
+        "url": event.get("url") or "",
+        "attachments": [extra["image_url"]] if extra.get("image_url") else [],
+        "related_committees": [],
+        "status": "예정",
+        "changes": [],
+        "changed_at": "",
+        "added_at": "",  # 처음 수집분은 "새 일정"으로 보지 않습니다.
+        "origin": "자동",
+    }
+    assert list(out) == FIELDS
+    return out
+
+
+def agenda_lines(description: object) -> list[str]:
+    """안건 글을 한 줄에 하나씩 나눕니다. 맨 앞 번호는 빼고, ※ 안내 문구는 버립니다."""
+    lines = []
+    for line in _fix(description, keep_newlines=True).split("\n"):
+        line = line.strip()
+        if not line or line.startswith("※"):
+            continue
+        line = _LEADING_NUMBER.sub("", line).strip()
+        if line:
+            lines.append(line)
+    return lines
+
+
+def sort_key(event: dict) -> tuple:
+    return (
+        event["date"],
+        event["start_time"] == "",  # 시각이 없는 일정은 그날 맨 뒤
+        event["start_time"],
+        TYPE_ORDER.index(event["type"]),
+        event["title"],
+        event["id"],
+    )
+
+
+def export(events_dir: Path, status: dict, out_dir: Path, today: date, now: str) -> dict:
+    """정리본 전체를 읽어 최종 파일을 씁니다. 내용이 바뀐 파일만 다시 씁니다."""
+    events, seen = [], set()
+    for path in sorted(events_dir.glob("[0-9][0-9][0-9][0-9]-[0-9][0-9].json")):
+        for raw in json.loads(path.read_text(encoding="utf-8"))["events"]:
+            event = convert(raw)
+            if event is None or event["id"] in seen:
+                continue
+            seen.add(event["id"])
+            events.append(event)
+    events.sort(key=sort_key)
+
+    failed = failed_sources(status)
+    current_start = (today - timedelta(days=CURRENT_PAST_DAYS)).isoformat()
+    today_text = today.isoformat()
+
+    written = []
+    current = [e for e in events if e["date"] >= current_start]
+    if _write_if_changed(out_dir / "schedule.json", current, failed, now):
+        written.append("schedule.json")
+
+    months: dict[str, list[dict]] = {}
+    for e in events:
+        if e["date"] < today_text:
+            months.setdefault(e["date"][:7], []).append(e)
+    archive_dir = out_dir / "schedule-archive"
+    for month, month_events in sorted(months.items()):
+        if _write_if_changed(archive_dir / f"{month}.json", month_events, failed, now):
+            written.append(f"schedule-archive/{month}.json")
+
+    return {"events": len(events), "current": len(current), "months": len(months), "written": written}
+
+
+def failed_sources(status: dict) -> list[dict]:
+    """마지막 실행에서 실패한 API를 최종 종류 기준으로 알려줍니다."""
+    failed_ids = (status.get("last_run") or {}).get("failed_sources") or []
+    result = []
+    for source_id in failed_ids:
+        last_success = ((status.get("sources") or {}).get(source_id) or {}).get("last_success") or ""
+        for type_ in SOURCE_TYPES.get(source_id, []):
+            result.append({"type": type_, "last_success": last_success})
+    result.sort(key=lambda x: TYPE_ORDER.index(x["type"]))
+    return result
+
+
+# ---------------------------------------------------------------- 내부 도구
+
+
+def _type_of(event: dict) -> str | None:
+    source = event.get("source")
+    if source == "all_schedule":
+        return _ALL_SCHEDULE_KINDS.get(event.get("kind"))
+    types = SOURCE_TYPES.get(source)
+    return types[0] if types else None
+
+
+def _committee_of(type_: str, committee: str, title: str) -> tuple[str, str]:
+    """(committee, special_committee). 한시적 특위는 "특별위원회"로 묶고 실제 이름을 따로 둡니다."""
+    if type_ != "위원회":
+        return "", ""
+    in_title = [name.strip() for name in _SPECIAL_IN_TITLE.findall(title) if name.strip() != BUDGET_COMMITTEE]
+    if in_title:
+        # 기후위기특위처럼 다른 상임위 이름으로 등록된 경우가 있어 제목의 이름을 우선합니다.
+        return GENERIC_SPECIAL, in_title[-1]
+    if committee == GENERIC_SPECIAL:
+        return GENERIC_SPECIAL, ""
+    if committee.endswith("특별위원회") and committee != BUDGET_COMMITTEE:
+        return GENERIC_SPECIAL, committee
+    return committee, ""
+
+
+def _fix(value: object, keep_newlines: bool = False) -> str:
+    """국회 데이터에 깨져 들어오는 'middot;'을 '·'로 바꾸고 앞뒤 공백을 정리합니다."""
+    if value is None:
+        return ""
+    text = str(value).replace("&middot;", "·").replace("middot;", "·")
+    if keep_newlines:
+        return text.strip()
+    return " ".join(text.split())
+
+
+def _write_if_changed(path: Path, events: list[dict], failed: list[dict], now: str) -> bool:
+    """일정이나 실패 정보가 바뀌었을 때만 씁니다. updated_at은 내용이 바뀐 시각입니다."""
+    if path.exists():
+        try:
+            old = json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            old = None
+        if (isinstance(old, dict) and old.get("events") == events
+                and old.get("failed_sources") == failed and "updated_at" in old):
+            return False
+    path.parent.mkdir(parents=True, exist_ok=True)
+    doc = {"updated_at": now, "failed_sources": failed, "events": events}
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(path)
+    return True

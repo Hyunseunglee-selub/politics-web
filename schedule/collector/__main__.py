@@ -3,6 +3,7 @@
     python -m collector update      최근 7일부터 미래 끝까지 갱신 (매시간 실행용)
     python -m collector backfill    22대 국회 시작(2024-05-30)부터 과거 데이터 채우기 (처음 한 번)
     python -m collector rebuild     원본(raw)에서 정리본(events) 다시 만들기
+    python -m collector export      화면이 읽는 최종 파일(data/schedule.json 등) 만들기
     python -m collector sources     수집 대상 API 목록 보기
     python -m collector view        수집 결과를 브라우저 화면으로 확인
 """
@@ -36,6 +37,9 @@ def main(argv: list[str] | None = None) -> int:
     backfill.add_argument("--only", help="일부 API만 (쉼표로 구분)")
 
     sub.add_parser("rebuild", help="원본에서 정리본 다시 만들기")
+
+    export = sub.add_parser("export", help="화면이 읽는 최종 파일 만들기 (FORMAT.md 형식)")
+    export.add_argument("--out", default="../data", help="내보낼 폴더 (기본: 저장소 맨 위 data)")
     sub.add_parser("sources", help="수집 대상 API 목록")
 
     view = sub.add_parser("view", help="수집 결과를 브라우저 화면으로 확인")
@@ -52,6 +56,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "view":
         from .viewer import serve
         return serve(Path(args.data_dir), args.port, open_browser=not args.no_browser)
+    if args.command == "export":
+        return run_export(Path(args.data_dir), Path(args.out))
     if args.command == "rebuild":
         result = store.rebuild_events()
         print(f"정리본 다시 만들기 완료: {result['months']}개월, 정리 실패 행 {result['problems']}건")
@@ -109,6 +115,23 @@ def run(store: Store, client: AssemblyClient, sources, start: date, run_type: st
     print(f"API 요청 {client.request_count}회, 실패한 API {len(failures)}개")
     # 실패가 하나라도 있으면 종료 코드 1 → 자동 실행에서 알림을 받을 수 있습니다.
     return 1 if failures else 0
+
+
+def run_export(data_dir: Path, out_dir: Path) -> int:
+    from .export import export
+    import json
+    events_dir = data_dir / "events"
+    if not events_dir.is_dir():
+        print(f"정리본 폴더가 없습니다: {events_dir}", file=sys.stderr)
+        return 2
+    status_path = data_dir / "status.json"
+    status = json.loads(status_path.read_text(encoding="utf-8")) if status_path.exists() else {}
+    now = datetime.now(KST)
+    result = export(events_dir, status, out_dir, now.date(), now.isoformat(timespec="seconds"))
+    print(f"내보내기: 전체 {result['events']}건, 지금 일정 {result['current']}건, 지난 일정 {result['months']}개월")
+    print(f"바뀐 파일 {len(result['written'])}개" + (f": {', '.join(result['written'][:5])}"
+          + (" …" if len(result['written']) > 5 else "") if result['written'] else " (내용 변화 없음)"))
+    return 0
 
 
 def load_api_key(env_path: Path = Path(".env")) -> str:
