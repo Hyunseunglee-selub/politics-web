@@ -1,0 +1,106 @@
+# 국회 일정을 자동으로 받아 data/schedule.json 과 data/schedule-archive/ 를 갱신합니다. (팀원 담당)
+# 위치: politics-web/.github/workflows/schedule.yml
+# 형식과 규칙: schedule/FORMAT.md "갱신과 파일 운영"
+#
+# 사람이 한 번 해 둘 일 (저장소 관리자 권한이 필요해요)
+#   1) Settings > Secrets and variables > Actions 에서 ASSEMBLY_API_KEY 라는 이름으로 국회 인증키 등록
+#      (키는 코드나 이 파일에 절대 쓰지 마세요)
+#   2) Vercel 설정: 화면이 GitHub에서 직접 읽기 + Ignored Build Step (하루 배포 100번 한도 때문)
+#   3) 1·2가 끝나면 아래 schedule: 의 # 두 줄을 풀어서 자동 실행을 켭니다.
+#      그 전에는 Actions 탭의 'Run workflow' 버튼으로만 돌아요.
+#
+# 주기 (6단계 결정)
+#   - 10분마다: 오늘과 앞으로의 일정 확인 (--past-days 0)
+#   - 하루 2번(06:17, 18:17 KST): 지난 7일까지 다시 확인 (--past-days 7)
+#   GitHub은 UTC로 읽어요. 06:17 KST = 21:17 UTC(전날), 18:17 KST = 09:17 UTC.
+#   매시 정각은 GitHub이 바빠서 늦어지기 쉬워 분을 조금 비켜 두었어요.
+#
+# 수집기 작업 폴더(schedule/data: 국회 원본, 정당 첨부파일 등)는 저장소에 올리지 않고
+# GitHub Actions 캐시에 보관해요. 캐시가 지워져도 최근 일정을 다시 받으면 되고,
+# 지난 일정은 이미 올라간 data/schedule-archive/ 에 남아 있어 사라지지 않아요.
+
+name: 국회 일정 자동 갱신
+
+on:
+  # schedule:
+  #   - cron: "7-57/10 * * * *"
+  #   - cron: "17 9,21 * * *"
+  workflow_dispatch:
+    inputs:
+      past_days:
+        description: "다시 확인할 지난 일수 (기본 0 = 오늘부터)"
+        required: false
+        default: "0"
+
+permissions:
+  contents: write           # data/schedule.json 을 저장소에 올리려면 필요해요
+
+concurrency:
+  group: schedule-json
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: schedule
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 수집기 작업 폴더 불러오기 (캐시)
+        uses: actions/cache/restore@v4
+        with:
+          path: schedule/data
+          key: schedule-data-${{ github.run_id }}
+          restore-keys: schedule-data-
+
+      - name: 확인할 기간 정하기
+        id: range
+        run: |
+          PAST="${{ github.event.inputs.past_days }}"
+          if [ "${{ github.event.schedule }}" = "17 9,21 * * *" ]; then PAST=7; fi
+          if [ ! -f data/status.json ]; then
+            echo "캐시가 없어 최근 14일부터 다시 받아요."
+            PAST=14
+          fi
+          echo "past_days=${PAST:-0}" >> "$GITHUB_OUTPUT"
+
+      - name: 국회 일정 받기
+        env:
+          ASSEMBLY_API_KEY: ${{ secrets.ASSEMBLY_API_KEY }}
+        # 일부 API가 실패해도 다음 단계로 넘어가요. 실패 정보는 schedule.json 의 failed_sources 에 남아요.
+        run: python -m collector update --past-days "${{ steps.range.outputs.past_days }}" --out ../data || echo "일부 API 실패"
+
+      - name: 화면용 파일 만들기
+        run: python -m collector export --out ../data
+
+      - name: 수집기 작업 폴더 저장하기 (캐시)
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: schedule/data
+          key: schedule-data-${{ github.run_id }}
+
+      # 내용이 바뀐 때만 올려요. 팀장님의 issues.json 작업과 겹치면 최신본을 받아 다시 시도해요.
+      - name: 저장소에 올리기
+        working-directory: .
+        run: |
+          git add data/schedule.json data/schedule-archive
+          if git diff --cached --quiet; then
+            echo "바뀐 일정이 없어 올리지 않아요."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "국회 일정 자동 갱신"
+          for i in 1 2 3; do
+            git pull --rebase origin ${{ github.ref_name }} && git push && exit 0
+            sleep 5
+          done
+          echo "올리기에 3번 실패했어요." && exit 1
