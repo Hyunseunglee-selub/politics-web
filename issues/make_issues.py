@@ -53,7 +53,13 @@ MAX_ISSUE_AGE_DAYS = 3   # 근거 기사 중 하나라도 최근 이 며칠 안�
 SCHEDULE_TYPES = {"본회의", "위원회"}   # AI에게 보여 줄 일정 종류 (기자회견·행사는 너무 많아서 뺐어요)
 MAX_EVENTS = 300         # AI에게 보여 줄 최대 일정 수
 MAX_AGENDA = 4           # 일정 하나당 AI에게 보여 줄 안건 수 (안건이 600건인 일정도 있어서 줄여요)
-MODEL = os.environ.get("OPENAI_MODEL", "gpt-4.1-mini")
+# gpt-4.1-mini 는 2027-01-14 에 종료됩니다. 지금은 gpt-6.2-sol(성능과 비용의 균형)을 씁니다.
+# 비용이 걱정되면 gpt-6.1-terra, 아주 싸게 하려면 gpt-6-luna 로 바꿀 수 있어요. (OPENAI_MODEL 환경 변수로도 바꿔요)
+MODEL = os.environ.get("OPENAI_MODEL") or "gpt-6.2-sol"
+REASONING_EFFORT = os.environ.get("OPENAI_REASONING_EFFORT") or "medium"   # low / medium / high
+# 100만 토큰당 가격($, 입력/출력). 비용 계산을 로그에 보여 주려는 용도이고, 모르는 모델은 계산하지 않아요.
+PRICES = {"gpt-6-luna": (0.1, 0.5), "gpt-6.1-terra": (1, 5),
+          "gpt-6.2-sol": (2, 10), "gpt-6.2-astra": (8, 40)}
 
 HERE = Path(__file__).resolve().parent          # issues 폴더
 DATA_DIR = HERE.parent / "data"
@@ -301,23 +307,43 @@ def build_prompt(recent, events, start, end):
 
 
 def ask_ai(prompt, api_key):
-    """OpenAI에 질문하고 답(JSON 글자)을 받아 옵니다. 나중에 Claude로 바꿀 때는 이 함수만 고치면 돼요."""
-    body = json.dumps({
+    """OpenAI에 질문하고 (답 글자, 사용한 토큰 정보)를 돌려줍니다. 나중에 Claude로 바꿀 때는 이 함수만 고치면 돼요."""
+    payload = {
         "model": MODEL,
         "messages": [{"role": "user", "content": prompt}],
         "response_format": {"type": "json_object"},
-    }).encode("utf-8")
-    req = urllib.request.Request(
-        "https://api.openai.com/v1/chat/completions", data=body,
-        headers={"Content-Type": "application/json", "Authorization": "Bearer " + api_key})
-    try:
-        with urllib.request.urlopen(req, timeout=180) as res:
-            data = json.loads(res.read().decode("utf-8"))
-    except urllib.error.HTTPError as e:
-        print("API 오류 번호:", e.code)
-        print("서버가 알려 준 이유:", e.read().decode("utf-8"))
-        raise SystemExit(1)
-    return data["choices"][0]["message"]["content"]
+        "reasoning_effort": REASONING_EFFORT,   # 새 모델은 '얼마나 깊이 생각할지'를 정해요
+    }
+    for attempt in range(2):
+        req = urllib.request.Request(
+            "https://api.openai.com/v1/chat/completions", data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json", "Authorization": "Bearer " + api_key})
+        try:
+            with urllib.request.urlopen(req, timeout=300) as res:
+                data = json.loads(res.read().decode("utf-8"))
+            return data["choices"][0]["message"]["content"], data.get("usage") or {}
+        except urllib.error.HTTPError as e:
+            reason = e.read().decode("utf-8")
+            # 모델이 reasoning_effort 를 지원하지 않는다고 하면, 그 항목만 빼고 한 번 더 시도합니다.
+            if e.code == 400 and "reasoning_effort" in reason and "reasoning_effort" in payload and attempt == 0:
+                print("이 모델은 reasoning_effort 를 받지 않아서 빼고 다시 시도합니다.")
+                del payload["reasoning_effort"]
+                continue
+            print("API 오류 번호:", e.code)
+            print("서버가 알려 준 이유:", reason)
+            raise SystemExit(1)
+
+
+def usage_text(usage):
+    """사용한 토큰과 대략의 비용을 글로 만듭니다."""
+    pin, pout = usage.get("prompt_tokens", 0), usage.get("completion_tokens", 0)
+    if not (pin or pout):
+        return "사용 토큰 정보를 받지 못했어요."
+    text = "사용 토큰: 입력 {:,} / 출력 {:,}".format(pin, pout)
+    if MODEL in PRICES:
+        cost = pin * PRICES[MODEL][0] / 1e6 + pout * PRICES[MODEL][1] / 1e6
+        text += " → 약 ${:.3f} (모델 {})".format(cost, MODEL)
+    return text
 
 
 # ---------- 5. 코드가 검사하는 부분 ----------
@@ -398,6 +424,52 @@ GENERIC_WORDS = {"정치권", "여야", "논란", "공방", "전망", "대응", 
                  "이슈", "대립", "갈등", "논의", "가운데", "정부", "국회", "민주당", "국민의힘"}
 
 
+# 너무 흔해서 '같은 사안이다'라는 증거가 안 되는 말들 (근거 기사·일정 연결을 확인할 때 빼요)
+COMMON_WORDS = GENERIC_WORDS | {"여당", "야당", "대통령", "의원", "회의", "입장", "주장", "발언", "강조",
+                                "예정", "이번", "다음", "최근", "당내", "대한", "위해", "통해", "위원회", "본회의"}
+
+
+def keywords(text):
+    """글에서 뜻 있는 단어(2글자 이상)만 뽑습니다."""
+    return {w for w in re.findall(r"[가-힣A-Za-z0-9]{2,}", text) if w not in COMMON_WORDS}
+
+
+def share_word(words_a, words_b):
+    """두 단어 묶음에 겹치는 단어가 있는지 봅니다. '탄핵'과 '탄핵을'처럼 조사가 붙은 경우도 같은 단어로 봐요."""
+    for x in words_a:
+        for y in words_b:
+            if x == y or x.startswith(y) or y.startswith(x):
+                return True
+    return False
+
+
+def filter_sources(src, recent, issue_text):
+    """이슈 글과 단어가 하나도 안 겹치는 근거 기사는 다른 사건의 기사일 가능성이 커서 뺍니다."""
+    issue_words = keywords(issue_text)
+    kept, dropped = [], []
+    for k in src:
+        if share_word(issue_words, keywords(recent[k - 1]["title"])):
+            kept.append(k)
+        else:
+            dropped.append(k)
+    return kept, dropped
+
+
+def filter_events(evs, issue_text):
+    """이슈와 단어도, 날짜도 안 겹치는 일정 연결은 엉뚱한 연결일 가능성이 커서 뺍니다."""
+    issue_words = keywords(issue_text)
+    days = {int(d) for d in re.findall(r"(\d{1,2})일", issue_text)}
+    kept, dropped = [], []
+    for ev in evs:
+        ev_words = keywords(" ".join([ev.get("title", ""), ev.get("committee", ""),
+                                      ev.get("special_committee", ""), " ".join(ev.get("agenda") or [])]))
+        if share_word(issue_words, ev_words) or int(ev["date"][8:]) in days:
+            kept.append(ev)
+        else:
+            dropped.append(ev)
+    return kept, dropped
+
+
 def similar_issue_notes(issues):
     """제목이 비슷한 이슈 쌍을 알려 줍니다. 합칠지는 사람이 정해요."""
     notes = []
@@ -439,6 +511,13 @@ def validate(data, recent, events, start, end, now=None):
         if not src:
             notes.append("[제외] '{}': 유효한 근거 기사 없음".format(title))
             continue
+        # 이슈와 관련 없어 보이는 근거 기사를 먼저 걸러냅니다.
+        src, off_topic = filter_sources(src, recent, title + " " + summary)
+        for k in off_topic:
+            notes.append("[주의] '{}': 관련 없어 보이는 근거 기사를 뺐어요 → {}".format(title, recent[k - 1]["title"]))
+        if not src:
+            notes.append("[제외] '{}': 근거 기사가 모두 이슈와 관련 없어 보임".format(title))
+            continue
         newest = max(recent[k - 1]["pub"] for k in src)
         if newest < now - timedelta(days=MAX_ISSUE_AGE_DAYS):
             notes.append("[제외] '{}': 근거 기사가 모두 {}일 넘게 지남 (가장 최근 {})".format(
@@ -457,6 +536,10 @@ def validate(data, recent, events, start, end, now=None):
             continue
 
         evs, bad = valid_events(it.get("events"), events)
+        evs, off_events = filter_events(evs, title + " " + summary + " " + next_week)
+        for ev in off_events:
+            notes.append("[주의] '{}': 이슈와 관련 없어 보이는 일정 연결을 뺐어요 → {} {}".format(
+                title, ev["label"], ev.get("title", "")))
         if bad:
             notes.append("[주의] '{}': 없는 일정 번호를 AI가 씀 ({}) → 뺐어요".format(title, ", ".join(bad)))
         cited_titles = [recent[k - 1]["title"] for k in src]
@@ -538,6 +621,7 @@ def main():
         print("(그래도 돌리려면 FORCE=1 을 넣고 실행)")
         return
 
+    usage_note = "AI 호출 없음(저장된 답 사용)"
     # 시험할 때는 AI_OUTPUT_FILE=파일경로 로, 저장해 둔 AI 답을 다시 쓸 수 있어요. (API 비용 없음)
     if os.environ.get("AI_OUTPUT_FILE"):
         raw = Path(os.environ["AI_OUTPUT_FILE"]).read_text(encoding="utf-8")
@@ -549,7 +633,9 @@ def main():
             print('  윈도우: $env:OPENAI_API_KEY="발급받은_키"')
             return
         print("AI에게 질문하는 중... (1~2분 걸릴 수 있어요)")
-        raw = ask_ai(build_prompt(recent, events, start, end), api_key)
+        raw, usage = ask_ai(build_prompt(recent, events, start, end), api_key)
+        usage_note = usage_text(usage)
+        print(usage_note)
         RAW_FILE.write_text(raw, encoding="utf-8")
     try:
         data = json.loads(raw)
@@ -563,7 +649,8 @@ def main():
         f.write("[검수 메모] 웹페이지에는 나가지 않는 팀장 확인용 파일입니다.\n\n")
         f.write(report + "\n")
         f.write("대상 주간: {} ~ {}\n".format(fmt_day(start), fmt_day(end)))
-        f.write("\n".join(schedule_notes) + "\n\n")
+        f.write("\n".join(schedule_notes) + "\n")
+        f.write(usage_note + "\n\n")
         f.write("\n".join(notes) if notes else "코드가 찾은 문제는 없습니다. (그래도 직접 읽어 보세요)")
         f.write("\n\n직함, 인물 발언, 맥락은 코드가 검사하지 못합니다. 근거 링크를 눌러 확인하세요.\n")
 
