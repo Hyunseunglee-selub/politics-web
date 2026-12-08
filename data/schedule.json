@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T20:47:15+09:00",
+  "updated_at": "2026-12-08T21:52:38+09:00",
   "failed_sources": [],
   "events": [
     {
@@ -18490,6 +18490,41 @@
       "origin": "자동"
     },
     {
+      "id": "ac9d01ae6139c044",
+      "date": "2026-12-09",
+      "start_time": "13:30",
+      "end_time": "",
+      "time_text": "13:30",
+      "type": "세미나",
+      "subtype": "",
+      "title": "「문신사법」의 안정적 시행과 미용문신 현장 안착을 위한 국회 정책토론회",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "의원회관 신관 제2세미나실",
+      "host": "이달희 의원실",
+      "attendees": [],
+      "url": "https://ampos.nanet.go.kr:7443/seminarList.do#fromDate=20261209&endDate=20261209&searchGubun=search",
+      "attachments": [
+        "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796730581783.jpg"
+      ],
+      "related_committees": [
+        "보건복지위원회"
+      ],
+      "status": "변경",
+      "changes": [
+        {
+          "field": "start_time",
+          "before": "14:00",
+          "after": "13:30",
+          "at": "2026-12-08T21:52:38+09:00"
+        }
+      ],
+      "changed_at": "2026-12-08T21:52:38+09:00",
+      "added_at": "",
+      "origin": "자동"
+    },
+    {
       "id": "0c4aa0b9083d3004",
       "date": "2026-12-09",
       "start_time": "14:00",
@@ -18562,34 +18597,6 @@
       "origin": "자동"
     },
     {
-      "id": "ac9d01ae6139c044",
-      "date": "2026-12-09",
-      "start_time": "14:00",
-      "end_time": "",
-      "time_text": "14:00",
-      "type": "세미나",
-      "subtype": "",
-      "title": "「문신사법」의 안정적 시행과 미용문신 현장 안착을 위한 국회 정책토론회",
-      "committee": "",
-      "special_committee": "",
-      "agenda": [],
-      "location": "의원회관 신관 제2세미나실",
-      "host": "이달희 의원실",
-      "attendees": [],
-      "url": "https://ampos.nanet.go.kr:7443/seminarList.do#fromDate=20261209&endDate=20261209&searchGubun=search",
-      "attachments": [
-        "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796108324993.jpg"
-      ],
-      "related_committees": [
-        "보건복지위원회"
-      ],
-      "status": "예정",
-      "changes": [],
-      "changed_at": "",
-      "added_at": "",
-      "origin": "자동"
-    },
-    {
       "id": "18dcdbd6b4689c13",
       "date": "2026-12-09",
       "start_time": "14:00",
@@ -18646,6 +18653,37 @@
       "changes": [],
       "changed_at": "",
       "added_at": "",
+      "origin": "자동"
+    },
+    {
+      "id": "57e8b34b42bb91d9",
+      "date": "2026-12-09",
+      "start_time": "14:00",
+      "end_time": "16:00",
+      "time_text": "14:00~16:00",
+      "type": "세미나",
+      "subtype": "",
+      "title": "사용후핵연료 문제 해결을 위한 국가역량의 모색",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "의원회관 제11간담회의실(216호)",
+      "host": "김용태·박지혜 의원실, 한국행정연구원",
+      "attendees": [],
+      "url": "https://ampos.nanet.go.kr:7443/seminarList.do#fromDate=20261209&endDate=20261209&searchGubun=search",
+      "attachments": [
+        "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796729023777.jpg"
+      ],
+      "related_committees": [
+        "농림축산식품해양수산위원회",
+        "특별위원회",
+        "기후에너지환경노동위원회",
+        "성평등가족위원회"
+      ],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-08T21:52:38+09:00",
       "origin": "자동"
     },
     {
@@ -18893,6 +18931,36 @@
       "changes": [],
       "changed_at": "",
       "added_at": "2026-12-08T20:47:15+09:00",
+      "origin": "자동"
+    },
+    {
+      "id": "3315804f51e250dc",
+      "date": "2026-12-10",
+      "start_time": "10:00",
+      "end_time": "12:00",
+      "time_text": "10:00~12:00",
+      "type": "세미나",
+      "subtype": "",
+      "title": "AI 글래스, 어디서 어떻게 쓸 것인가",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "의원회관 제2소회의실",
+      "host": "최수진 의원실",
+      "attendees": [],
+      "url": "https://ampos.nanet.go.kr:7443/seminarList.do#fromDate=20261210&endDate=20261210&searchGubun=search",
+      "attachments": [
+        "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796728314354.png"
+      ],
+      "related_committees": [
+        "국회운영위원회",
+        "산업통상자원중소벤처기업위원회",
+        "특별위원회"
+      ],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-08T21:52:38+09:00",
       "origin": "자동"
     },
     {
@@ -19296,6 +19364,44 @@
       "origin": "자동"
     },
     {
+      "id": "fe350adce221c3b0",
+      "date": "2026-12-10",
+      "start_time": "14:00",
+      "end_time": "",
+      "time_text": "14:00",
+      "type": "세미나",
+      "subtype": "",
+      "title": "처벌법·방지법 친밀관계종합법 추진 위한 법안 토론회",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "의원회관 제9간담회의실(212호)",
+      "host": "이주희·남인준·송옥주·용혜인·이수진·천준호·김남근·김동아·손솔·전진숙·황정아 의원실",
+      "attendees": [],
+      "url": "https://ampos.nanet.go.kr:7443/seminarList.do#fromDate=20261210&endDate=20261210&searchGubun=search",
+      "attachments": [
+        "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796728592639.jpg"
+      ],
+      "related_committees": [
+        "과학기술정보방송통신위원회",
+        "국회운영위원회",
+        "성평등가족위원회",
+        "농림축산식품해양수산위원회",
+        "행정안전위원회",
+        "보건복지위원회",
+        "국방위원회",
+        "국토교통위원회",
+        "예산결산특별위원회",
+        "법제사법위원회",
+        "특별위원회"
+      ],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-08T21:52:38+09:00",
+      "origin": "자동"
+    },
+    {
       "id": "72ba487f3f1b4845",
       "date": "2026-12-10",
       "start_time": "14:00",
@@ -19657,6 +19763,35 @@
       "origin": "자동"
     },
     {
+      "id": "c8b3349a647fff76",
+      "date": "2026-12-11",
+      "start_time": "14:00",
+      "end_time": "16:30",
+      "time_text": "14:00~16:30",
+      "type": "세미나",
+      "subtype": "",
+      "title": "글로벌 자산 토큰화 시대, 한국 토큰증권 시장 경쟁력 제고를 위한 정책 토론회",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "의원회관 제8간담회의실(211호)",
+      "host": "박상혁 의원실",
+      "attendees": [],
+      "url": "https://ampos.nanet.go.kr:7443/seminarList.do#fromDate=20261211&endDate=20261211&searchGubun=search",
+      "attachments": [
+        "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796728020912.png"
+      ],
+      "related_committees": [
+        "정무위원회",
+        "특별위원회"
+      ],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-08T21:52:38+09:00",
+      "origin": "자동"
+    },
+    {
       "id": "f91706d027db2841",
       "date": "2026-12-11",
       "start_time": "14:00",
@@ -19913,7 +20048,7 @@
       "attendees": [],
       "url": "https://ampos.nanet.go.kr:7443/seminarList.do#fromDate=20261214&endDate=20261214&searchGubun=search",
       "attachments": [
-        "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796686448445.jpg"
+        "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796730221523.jpg"
       ],
       "related_committees": [
         "국회운영위원회",
@@ -19924,6 +20059,63 @@
       "changes": [],
       "changed_at": "",
       "added_at": "2026-12-08T09:40:19+09:00",
+      "origin": "자동"
+    },
+    {
+      "id": "b7617c4c412ca7a3",
+      "date": "2026-12-14",
+      "start_time": "18:00",
+      "end_time": "",
+      "time_text": "18:00",
+      "type": "세미나",
+      "subtype": "",
+      "title": "양자컴퓨터, 어디까지 왔나",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "의원회관 제3간담회의실(203호)",
+      "host": "김용태 의원실",
+      "attendees": [],
+      "url": "https://ampos.nanet.go.kr:7443/seminarList.do#fromDate=20261214&endDate=20261214&searchGubun=search",
+      "attachments": [
+        "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796729175709.png"
+      ],
+      "related_committees": [
+        "농림축산식품해양수산위원회",
+        "특별위원회"
+      ],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-08T21:52:38+09:00",
+      "origin": "자동"
+    },
+    {
+      "id": "e097fbc4b854e72c",
+      "date": "2026-12-15",
+      "start_time": "10:00",
+      "end_time": "",
+      "time_text": "10:00",
+      "type": "세미나",
+      "subtype": "",
+      "title": "(실종 골든타임 사수를 위한)긴급구조 위치 측위 체계 혁신 토론회",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "의원회관 제8간담회의실(211호)",
+      "host": "권영진 의원실",
+      "attendees": [],
+      "url": "https://ampos.nanet.go.kr:7443/seminarList.do#fromDate=20261215&endDate=20261215&searchGubun=search",
+      "attachments": [
+        "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796728800223.jpg"
+      ],
+      "related_committees": [
+        "행정안전위원회"
+      ],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-08T21:52:38+09:00",
       "origin": "자동"
     },
     {
@@ -20012,6 +20204,35 @@
       "changes": [],
       "changed_at": "",
       "added_at": "",
+      "origin": "자동"
+    },
+    {
+      "id": "62afcdb4a4b7171f",
+      "date": "2026-12-15",
+      "start_time": "14:30",
+      "end_time": "",
+      "time_text": "14:30",
+      "type": "세미나",
+      "subtype": "",
+      "title": "2026 미래전략 컨퍼런스&PACT 내일상 시상식",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "의원회관 대회의실",
+      "host": "나경원 의원실",
+      "attendees": [],
+      "url": "https://ampos.nanet.go.kr:7443/seminarList.do#fromDate=20261215&endDate=20261215&searchGubun=search",
+      "attachments": [
+        "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796729514391.jpg"
+      ],
+      "related_committees": [
+        "기후에너지환경노동위원회",
+        "예산결산특별위원회"
+      ],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-08T21:52:38+09:00",
       "origin": "자동"
     },
     {
@@ -20332,7 +20553,7 @@
       "attendees": [],
       "url": "https://ampos.nanet.go.kr:7443/seminarList.do#fromDate=20261217&endDate=20261217&searchGubun=search",
       "attachments": [
-        "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796688605422.jpg"
+        "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796729751525.jpg"
       ],
       "related_committees": [
         "보건복지위원회",
