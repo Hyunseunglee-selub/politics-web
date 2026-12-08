@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T15:39:10+09:00",
+  "updated_at": "2026-12-08T19:26:32+09:00",
   "failed_sources": [],
   "events": [
     {
@@ -18310,6 +18310,37 @@
       "changes": [],
       "changed_at": "",
       "added_at": "2026-12-07T18:04:04+09:00",
+      "origin": "자동"
+    },
+    {
+      "id": "ee03cbc6cfcd0f99",
+      "date": "2026-12-09",
+      "start_time": "10:00",
+      "end_time": "",
+      "time_text": "10:00",
+      "type": "위원회",
+      "subtype": "소위원회",
+      "title": "법안심사제2소위원회",
+      "committee": "정무위원회",
+      "special_committee": "",
+      "agenda": [
+        "[2206688] 국립묘지의 설치 및 운영에 관한 법률 일부개정법률안(정부)",
+        "[2222366] 제대군인지원에 관한 법률 일부개정법률안(김재섭의원 대표발의)",
+        "[2222401] 제대군인지원에 관한 법률 일부개정법률안(김용만의원 대표발의)",
+        "[2222907] 제대군인지원에 관한 법률 일부개정법률안(박성훈의원 대표발의)",
+        "[2223126] 제대군인지원에 관한 법률 일부개정법률안(김선교의원 대표발의)",
+        "[2223593] 제대군인지원에 관한 법률 일부개정법률안(한민수의원 대표발의)"
+      ],
+      "location": "",
+      "host": "",
+      "attendees": [],
+      "url": "https://policy.na.go.kr/cmmit/schl/cmitSchl/view.do?menuNo=2000048&cmtCnclDivCd=002&cmtSchSn=10121645",
+      "attachments": [],
+      "related_committees": [],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-08T19:26:32+09:00",
       "origin": "자동"
     },
     {
