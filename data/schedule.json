@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T07:22:07+09:00",
+  "updated_at": "2026-12-08T09:40:19+09:00",
   "failed_sources": [],
   "events": [
     {
@@ -16729,6 +16729,32 @@
       "origin": "자동"
     },
     {
+      "id": "ffbe584433106d36",
+      "date": "2026-12-08",
+      "start_time": "07:00",
+      "end_time": "",
+      "time_text": "07:00",
+      "type": "정당 주요일정",
+      "subtype": "더불어민주당",
+      "title": "[유튜브 생중계] '민티07' 출연",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "",
+      "host": "더불어민주당",
+      "attendees": [
+        "당대표"
+      ],
+      "url": "https://theminjoo.kr/main/sub/news/schedule.php",
+      "attachments": [],
+      "related_committees": [],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-08T09:40:19+09:00",
+      "origin": "자동"
+    },
+    {
       "id": "3e0197e80a3bc389",
       "date": "2026-12-08",
       "start_time": "08:00",
@@ -16755,6 +16781,58 @@
       "changes": [],
       "changed_at": "",
       "added_at": "",
+      "origin": "자동"
+    },
+    {
+      "id": "f97e5a75b0b8b346",
+      "date": "2026-12-08",
+      "start_time": "09:00",
+      "end_time": "",
+      "time_text": "09:00",
+      "type": "정당 주요일정",
+      "subtype": "국민의힘",
+      "title": "원내대책회의",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "국회 본관 245호",
+      "host": "국민의힘",
+      "attendees": [
+        "원내대표"
+      ],
+      "url": "http://www.peoplepowerparty.kr/news/schedule_day",
+      "attachments": [],
+      "related_committees": [],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-08T09:40:19+09:00",
+      "origin": "자동"
+    },
+    {
+      "id": "fdb1bc406bd0671c",
+      "date": "2026-12-08",
+      "start_time": "09:30",
+      "end_time": "",
+      "time_text": "09:30",
+      "type": "정당 주요일정",
+      "subtype": "더불어민주당",
+      "title": "원내대책회의",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "국회 본관 원내대표회의실",
+      "host": "더불어민주당",
+      "attendees": [
+        "원내대표"
+      ],
+      "url": "https://theminjoo.kr/main/sub/news/schedule.php",
+      "attachments": [],
+      "related_committees": [],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-08T09:40:19+09:00",
       "origin": "자동"
     },
     {
@@ -17720,6 +17798,59 @@
       "origin": "자동"
     },
     {
+      "id": "05edd0869572a229",
+      "date": "2026-12-08",
+      "start_time": "14:00",
+      "end_time": "",
+      "time_text": "14:00",
+      "type": "정당 주요일정",
+      "subtype": "국민의힘",
+      "title": "국회 이차전지 포럼 주최 <배터리산업 국내 생산기반 강화를 위한 실효적 지원방안 토론회>",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "국회 의원회관 제1세미나실",
+      "host": "국민의힘",
+      "attendees": [
+        "원내대표"
+      ],
+      "url": "http://www.peoplepowerparty.kr/news/schedule_day",
+      "attachments": [],
+      "related_committees": [],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-08T09:40:19+09:00",
+      "origin": "자동"
+    },
+    {
+      "id": "d37e7afa1f15749a",
+      "date": "2026-12-08",
+      "start_time": "14:00",
+      "end_time": "",
+      "time_text": "14:00",
+      "type": "정당 주요일정",
+      "subtype": "더불어민주당",
+      "title": "의원총회",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "국회 본관 246호",
+      "host": "더불어민주당",
+      "attendees": [
+        "당대표",
+        "원내대표"
+      ],
+      "url": "https://theminjoo.kr/main/sub/news/schedule.php",
+      "attachments": [],
+      "related_committees": [],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-08T09:40:19+09:00",
+      "origin": "자동"
+    },
+    {
       "id": "6495556e97e8dee7",
       "date": "2026-12-08",
       "start_time": "14:00",
@@ -17736,7 +17867,7 @@
       "attendees": [],
       "url": "https://ampos.nanet.go.kr:7443/seminarList.do#fromDate=20261208&endDate=20261208&searchGubun=search",
       "attachments": [
-        "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796551087849.jpg"
+        "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796686281850.jpg"
       ],
       "related_committees": [
         "산업통상자원중소벤처기업위원회",
@@ -17926,6 +18057,32 @@
       ],
       "changed_at": "2026-12-07T18:04:04+09:00",
       "added_at": "",
+      "origin": "자동"
+    },
+    {
+      "id": "88945ba4e479eea1",
+      "date": "2026-12-08",
+      "start_time": "14:30",
+      "end_time": "",
+      "time_text": "14:30",
+      "type": "정당 주요일정",
+      "subtype": "국민의힘",
+      "title": "김기현 의원 주최 <‘최저임금 업종별 차등 적용, 이제 법대로 좀 합시다!’ 간담회>",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "국회 의원회관 제5간담회의실",
+      "host": "국민의힘",
+      "attendees": [
+        "원내대표"
+      ],
+      "url": "http://www.peoplepowerparty.kr/news/schedule_day",
+      "attachments": [],
+      "related_committees": [],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-08T09:40:19+09:00",
       "origin": "자동"
     },
     {
@@ -18557,6 +18714,34 @@
       "origin": "자동"
     },
     {
+      "id": "217fa44e838d4f4f",
+      "date": "2026-12-10",
+      "start_time": "13:30",
+      "end_time": "",
+      "time_text": "13:30",
+      "type": "세미나",
+      "subtype": "",
+      "title": "지역문제 해결을 위한 혁신금융 설계: AI시대 사회연대금융의 역할",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "의원회관 제10간담회의실(217호)",
+      "host": "김영배 의원실, 국회 사회혁신포럼, 전국사회연대경제지방정부협의회",
+      "attendees": [],
+      "url": "https://ampos.nanet.go.kr:7443/seminarList.do#fromDate=20261210&endDate=20261210&searchGubun=search",
+      "attachments": [
+        "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796688259357.png"
+      ],
+      "related_committees": [
+        "행정안전위원회"
+      ],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-08T09:40:19+09:00",
+      "origin": "자동"
+    },
+    {
       "id": "1b88e01df4ed30fe",
       "date": "2026-12-10",
       "start_time": "14:00",
@@ -18729,6 +18914,66 @@
       "changes": [],
       "changed_at": "",
       "added_at": "",
+      "origin": "자동"
+    },
+    {
+      "id": "7f45bfdb13309960",
+      "date": "2026-12-10",
+      "start_time": "17:00",
+      "end_time": "",
+      "time_text": "17:00",
+      "type": "위원회",
+      "subtype": "전체회의",
+      "title": "전체회의",
+      "committee": "국방위원회",
+      "special_committee": "",
+      "agenda": [
+        "[ZZ22181] 합동참모의장후보자(김규하) 인사청문요청안",
+        "합동참모의장후보자(김규하) 인사청문회 실시계획서 채택의 건",
+        "인사청문회 자료제출요구의 건",
+        "인사청문회 증인？참고인 출석 요구의 건(필요시)",
+        "법률안 상정"
+      ],
+      "location": "",
+      "host": "",
+      "attendees": [],
+      "url": "https://defense.na.go.kr/cmmit/schl/cmitSchl/view.do?menuNo=2000048&cmtCnclDivCd=001&cmtSchSn=10121642",
+      "attachments": [],
+      "related_committees": [],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-08T09:40:19+09:00",
+      "origin": "자동"
+    },
+    {
+      "id": "5bb3c92b1f2207c6",
+      "date": "2026-12-11",
+      "start_time": "08:00",
+      "end_time": "",
+      "time_text": "08:00",
+      "type": "세미나",
+      "subtype": "",
+      "title": "자동차 정비업(카포스) 현장 간담회",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "의원회관 제2간담회의실(202호)",
+      "host": "김남근 의원실, 더불어민주당 서울시당(을지로위원회·소상공인위원회)",
+      "attendees": [],
+      "url": "https://ampos.nanet.go.kr:7443/seminarList.do#fromDate=20261211&endDate=20261211&searchGubun=search",
+      "attachments": [
+        "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796686944436.jpg"
+      ],
+      "related_committees": [
+        "국토교통위원회",
+        "성평등가족위원회",
+        "예산결산특별위원회"
+      ],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-08T09:40:19+09:00",
       "origin": "자동"
     },
     {
@@ -19028,6 +19273,65 @@
       "origin": "자동"
     },
     {
+      "id": "61ea981e71343b79",
+      "date": "2026-12-14",
+      "start_time": "14:00",
+      "end_time": "",
+      "time_text": "14:00",
+      "type": "세미나",
+      "subtype": "",
+      "title": "국회 평등법(차별금지법)의 문제점 토론회",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "의원회관 신관 제1세미나실",
+      "host": "윤용근 의원실, 진평연",
+      "attendees": [],
+      "url": "https://ampos.nanet.go.kr:7443/seminarList.do#fromDate=20261214&endDate=20261214&searchGubun=search",
+      "attachments": [
+        "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796686448445.jpg"
+      ],
+      "related_committees": [
+        "국회운영위원회",
+        "문화체육관광위원회",
+        "예산결산특별위원회"
+      ],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-08T09:40:19+09:00",
+      "origin": "자동"
+    },
+    {
+      "id": "a5bf24636365abc6",
+      "date": "2026-12-15",
+      "start_time": "14:00",
+      "end_time": "",
+      "time_text": "14:00",
+      "type": "세미나",
+      "subtype": "",
+      "title": "국내 저탄소·녹색철강 수요 확대를 위한 인센티브 제도 설계 방안 토론회",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "의원회관 제6간담회의실(209호)",
+      "host": "우재준 의원실, 아울러가꾸는터전",
+      "attendees": [],
+      "url": "https://ampos.nanet.go.kr:7443/seminarList.do#fromDate=20261215&endDate=20261215&searchGubun=search",
+      "attachments": [
+        "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796687790857.jpg"
+      ],
+      "related_committees": [
+        "산업통상자원중소벤처기업위원회",
+        "특별위원회"
+      ],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-08T09:40:19+09:00",
+      "origin": "자동"
+    },
+    {
       "id": "c999f6ecef2bc8cd",
       "date": "2026-12-15",
       "start_time": "14:00",
@@ -19148,6 +19452,33 @@
       "origin": "자동"
     },
     {
+      "id": "e27b2f8d2cc54853",
+      "date": "2026-12-17",
+      "start_time": "10:00",
+      "end_time": "",
+      "time_text": "10:00",
+      "type": "위원회",
+      "subtype": "전체회의",
+      "title": "전체회의",
+      "committee": "국방위원회",
+      "special_committee": "",
+      "agenda": [
+        "[ZZ22181] 합동참모의장후보자(김규하) 인사청문요청안",
+        "합동참모의장후보자(김규하) 인사청문회"
+      ],
+      "location": "",
+      "host": "",
+      "attendees": [],
+      "url": "https://defense.na.go.kr/cmmit/schl/cmitSchl/view.do?menuNo=2000048&cmtCnclDivCd=001&cmtSchSn=10121643",
+      "attachments": [],
+      "related_committees": [],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-08T09:40:19+09:00",
+      "origin": "자동"
+    },
+    {
       "id": "92f56ffd216d0ffc",
       "date": "2026-12-17",
       "start_time": "10:00",
@@ -19212,6 +19543,35 @@
       "changes": [],
       "changed_at": "",
       "added_at": "2026-12-07T18:04:04+09:00",
+      "origin": "자동"
+    },
+    {
+      "id": "193f27e68ddfc356",
+      "date": "2026-12-17",
+      "start_time": "14:00",
+      "end_time": "",
+      "time_text": "14:00",
+      "type": "세미나",
+      "subtype": "",
+      "title": "남인순 국회부의장 직속 K-민주주의 정치개혁 자문위원회 연속토론회 총4회: 정치가 이렇게 느려서야 03 국내실험",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "의원회관 제11간담회의실(216호)",
+      "host": "남인순 의원실",
+      "attendees": [],
+      "url": "https://ampos.nanet.go.kr:7443/seminarList.do#fromDate=20261217&endDate=20261217&searchGubun=search",
+      "attachments": [
+        "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796688111229.jpg"
+      ],
+      "related_committees": [
+        "보건복지위원회",
+        "특별위원회"
+      ],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-08T09:40:19+09:00",
       "origin": "자동"
     },
     {
