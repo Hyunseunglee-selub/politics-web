@@ -1,77 +1,101 @@
 {
   "week": "2026-12-07 ~ 2026-12-13",
-  "generated_at": "2026-12-07T15:42:48+09:00",
+  "generated_at": "2026-12-08T20:41:26+09:00",
   "label": "AI 예측",
   "issues": [
     {
       "rank": 1,
-      "title": "조희대 대법원장 탄핵안, 12/9 여당 의총 보고",
-      "summary": "여당이 조희대 대법원장 탄핵안 발의를 서두르는 가운데 야당은 탄핵 추진에 반대하고 법원들은 잇따라 회의를 열고 있다. 12/9 여당 의원총회 보고를 계기로 발의 시점과 향후 처리 절차를 둘러싼 공방이 이어질 전망이다.",
+      "title": "조희대 대법원장 탄핵안 발의와 처리 절차 공방",
+      "summary": "민주당이 12/9 조희대 대법원장 탄핵안을 발의할 예정인 가운데, 당내에서는 법사위 회부를 검토하는 쪽과 이에 반대하는 쪽이 맞서고 있다. 조국혁신당은 12/10 처리를 제안했고 야당의 반발도 이어져, 발의 이후 본회의 보고와 표결 시점이 쟁점이 될 전망이다.",
       "related_events": [],
       "sources": [
         {
-          "title": "‘조희대 탄핵 발의’ 서두르는 여당, 법원들은 연쇄 회의",
-          "url": "https://www.womennews.co.kr/news/articleView.html?idxno=285366"
+          "title": "與, 9일 조희대 대법원장 탄핵안 발의…법사위 회부 검토에 정청래·김용민 등 반대(종합)",
+          "url": "https://www.newsis.com/view/NISX20261208_0003900886"
         },
         {
-          "title": "野, 與 대법원장 탄핵 추진에 \"진짜 내란 정당…국민이 해체할 것\"",
-          "url": "https://www.newsis.com/view/NISX20261207_0003898369"
+          "title": "野, '조희대 탄핵안' 공개에 \"끝까지 궤변\" \"與, 헌정 파괴 공동정범\"(종합)",
+          "url": "https://www.newsis.com/view/NISX20261208_0003900809"
         },
         {
-          "title": "與, 9일 의총서 조희대 탄핵안 보고…\"흔들림 없이 탄핵 추진\"",
-          "url": "https://www.newsis.com/view/NISX20261207_0003898340"
+          "title": "조국혁신당 \"曺탄핵안 10일 처리하자…민주·진보4당 공감대 확인\"",
+          "url": "https://www.newsis.com/view/NISX20261208_0003900706"
         }
       ]
     },
     {
       "rank": 2,
-      "title": "김민석·정청래 갈등, 청와대 만찬서 다뤄질까",
-      "summary": "김민석이 정청래 측을 향해 분열적 언어와 태도를 삼가야 한다는 입장을 밝혔다. 청와대는 여당 4선 의원 만찬이 예산안 처리에 대한 감사 차원이라면서도 당내 상황이 언급될 수 있다고 밝혀, 만찬에서 양측이 어떤 입장을 내놓을지 주목된다.",
-      "related_events": [],
+      "title": "강금실 국정원장 후보자 청문회 검증 쟁점",
+      "summary": "국민의힘이 청문회를 앞두고 강금실 후보자의 국가보안법 관련 입장을 문제 삼은 가운데, 강 후보자는 안보 상황을 고려하면 폐지가 현명한 선택이 아니라고 밝혔다. 경기도 기후대사 시절 베트남 투자회사 대표를 지낸 데 따른 이해충돌 논란도 청문회에서 다뤄질 가능성이 있다.",
+      "related_events": [
+        "2026-12-11 정보위원회"
+      ],
       "sources": [
         {
-          "title": "김민석, 정청래-친청에 반격…“분열적 언어-태도 금물”",
-          "url": "https://www.donga.com/news/Politics/article/all/20261207/135155055/1"
+          "title": "국힘, '한준호·강금실 청문회' 앞두고 공세…\"허언증\" \"국보법 폐지론자\"",
+          "url": "https://www.newsis.com/view/NISX20261207_0003899186"
         },
         {
-          "title": "靑, 李대통령 與 4선 만찬에 \"예산안처리 감사 차원…당내 상황 언급 있을 수도\"",
-          "url": "https://www.newsis.com/view/NISX20261207_0003898508"
+          "title": "강금실 “국가보안법 폐지, 안보 지형상 현명한 선택 아냐”",
+          "url": "https://www.khan.co.kr/article/202612061947001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=politic_news"
         },
         {
-          "title": "李, 김민석·정청래 불렀다... 민주당 4선 의원 7일 청와대 만찬",
-          "url": "https://www.chosun.com/politics/politics_general/2026/12/03/ZHTNJHP6H5HQPFDFCOVQ4NFIWQ/"
+          "title": "강금실, 경기도 기후대사 시절 베트남 투자회사 대표...이해충돌 논란",
+          "url": "https://www.chosun.com/politics/assembly/2026/12/04/WB6I2QF34VFQROVOQITVCU4BXM/"
         }
       ]
     },
     {
       "rank": 3,
-      "title": "국회 한미의원연맹 방미, 핵잠·대미투자 논의",
-      "summary": "국회 한미의원연맹이 12/7~12/13 주간에 미국을 방문할 예정이다. 핵추진잠수함과 대미투자가 논의 의제로 거론돼, 방미 기간 두 현안에서 어떤 의견이 오갈지 주목된다.",
+      "title": "65세 정년연장 법안과 청년 고용 논의",
+      "summary": "민주당 정년특위가 2037년 65세 정년을 담은 법안을 발의한 가운데, 민주당은 12/9 최고위원회의 대신 청년 연석회의를 열기로 했다. 조국이 세대연대형 정년연장 논의를 제안한 만큼, 정년연장 방안에 청년 고용 우려를 어떻게 반영할지가 쟁점이 될 전망이다.",
       "related_events": [],
       "sources": [
         {
-          "title": "국회 한미의원연맹, 내주 방미…핵잠·대미투자 등 현안 논의 전망",
-          "url": "https://www.newsis.com/view/NISX20261206_0003897652"
+          "title": "민주당, '정년연장' 후폭풍 고심…9일 최고위 대신 '청년 연석회의'",
+          "url": "https://www.pressian.com/pages/articles/2026120810313269540&ref=rss"
+        },
+        {
+          "title": "민주당 정년특위, ‘2037년 65세 정년’ 법안 발의",
+          "url": "https://www.womennews.co.kr/news/articleView.html?idxno=285288"
+        },
+        {
+          "title": "조국 \"민주당, 책임회피…'세대연대형 정년연장' 논의해야\"",
+          "url": "https://www.pressian.com/pages/articles/2026120715411405239&ref=rss"
         }
       ]
     },
     {
       "rank": 4,
-      "title": "범정부 안전 현장점검 착수와 학교 안전 대책",
-      "summary": "청와대는 12/7부터 정부기관이 2주간 현장을 방문하는 국민안전활동을 벌인다고 밝혔다. 학교 안전 대응 태스크포스 구성도 예고된 만큼, 현장점검 착수를 계기로 학교 안전 위험요인과 개선 대책이 주목될 전망이다.",
+      "title": "가덕도신공항 특별법 개정안 소위 심사",
+      "summary": "국토교통위원회 교통법안심사소위에 가덕도신공항 특별법 개정안이 상정된다. 인천공항 5단계 확장 배제에 인천 지역사회가 반발하는 가운데 가덕도신공항 재원 문제도 제기돼, 개정안 심사를 계기로 사업 재원에 대한 질의가 나올 가능성이 있다.",
+      "related_events": [
+        "2026-12-09 국토교통위원회"
+      ],
+      "sources": [
+        {
+          "title": "“인천공항 돈으로 가덕도 신공항 짓나”···5단계 확장 배제에 인천 지역사회 반발",
+          "url": "https://www.khan.co.kr/article/202612081405001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=politic_news"
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "title": "여당 내 갈등 중재 이후 당원주권 개혁 논의",
+      "summary": "이 대통령의 중재와 김민석의 사과 이후에도 김민석과 정청래 사이의 신경전이 이어진다는 보도가 나왔다. 정청래가 당원 중심 정당을 강조한 가운데, 민주당의 ‘당원주권 2.0’ 설명회에서 당내 개혁 논의가 어떤 방향으로 구체화할지 주목된다.",
       "related_events": [],
       "sources": [
         {
-          "title": "靑 \"오늘부터 범정부 '국민안전활동'…정부기관, 2주 동안 현장 방문\"",
-          "url": "https://www.newsis.com/view/NISX20261207_0003898409"
+          "title": "이 대통령 5시간20분 중재에 ‘석·청 갈등’ 봉합했지만…김민석 사과에도 신경전 이어져",
+          "url": "https://www.khan.co.kr/article/202612081757001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=politic_news"
         },
         {
-          "title": "靑 “학교 안전 지키겠다”…TF구성 2주간 범정부 현장 점검",
-          "url": "https://www.donga.com/news/Politics/article/all/20261207/135154299/1"
+          "title": "[단독] 與 ‘당원주권 2.0’ 밑그림…정당개혁추진단, 9일 비공개 설명회",
+          "url": "https://www.seoul.co.kr/news/newsView.php?id=20261207500259"
         },
         {
-          "title": "[속보]靑 \"오늘부터 범정부 '국민안전활동'…현장실태 점검·위험요인 신속 개선\"",
-          "url": "https://www.newsis.com/view/NISX20261207_0003898134"
+          "title": "정청래, “당대표 아닌 당원 중심 정당 돼야”…청와대 만찬 전날 김민석에 ‘직격탄’",
+          "url": "https://www.khan.co.kr/article/202612062119025/?utm_source=khan_rss&utm_medium=rss&utm_campaign=politic_news"
         }
       ]
     }
