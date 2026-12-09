@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T17:54:20+09:00",
+  "updated_at": "2026-12-09T18:04:33+09:00",
   "failed_sources": [],
   "events": [
     {
@@ -17588,33 +17588,34 @@
       "type": "위원회",
       "subtype": "전체회의",
       "title": "전체회의",
-      "committee": "보건복지위원회",
+      "committee": "행정안전위원회",
       "special_committee": "",
       "agenda": [
-        "공청회 계획서 채택의 건",
-        "디지털 헬스케어 진흥 및 보건의료 정보 활동 지원에 관한 법률안 등에 대한 공청회",
-        "[2205134] 디지털 헬스케어 진흥 및 보건의료정보 활용 촉진에 관한 법률안(안상훈의원 대표발의)",
-        "[2214515] 디지털 헬스케어 및 보건의료정보 활용 지원에 관한 법률안(서영석의원 대표발의)",
-        "[2219646] 디지털 헬스케어 진흥 및 보건의료정보 활용 지원에 관한 법률안(권칠승의원 대표발의)",
-        "[2220797] 디지털 헬스케어 진흥 및 보건의료정보 활용 지원에 관한 법률안(전진숙의원 대표발의)",
-        "디지털 헬스케어 및 보건의료정보의 안전한 활용 지원에 관한 법률안(대안)(위원장)"
+        "[ZZ22180] 국무위원후보자(행정안전부장관 한준호) 인사청문요청안",
+        "국무위원후보자(행정안전부장관 한준호) 인사청문회"
       ],
       "location": "",
       "host": "",
       "attendees": [],
-      "url": "https://health.na.go.kr/cmmit/schl/cmitSchl/view.do?menuNo=2000048&cmtCnclDivCd=001&cmtSchSn=10121646",
+      "url": "https://adminhom.na.go.kr/cmmit/schl/cmitSchl/view.do?menuNo=2000048&cmtCnclDivCd=001&cmtSchSn=10121651",
       "attachments": [],
       "related_committees": [],
-      "status": "취소",
+      "status": "예정",
       "changes": [
         {
           "field": "status",
           "before": "예정",
           "after": "취소",
           "at": "2026-12-09T13:34:19+09:00"
+        },
+        {
+          "field": "status",
+          "before": "취소",
+          "after": "예정",
+          "at": "2026-12-09T18:04:33+09:00"
         }
       ],
-      "changed_at": "2026-12-09T13:34:19+09:00",
+      "changed_at": "2026-12-09T18:04:33+09:00",
       "added_at": "2026-12-08T20:47:15+09:00",
       "origin": "자동"
     },
@@ -17850,9 +17851,16 @@
       "url": "",
       "attachments": [],
       "related_committees": [],
-      "status": "예정",
-      "changes": [],
-      "changed_at": "",
+      "status": "취소",
+      "changes": [
+        {
+          "field": "status",
+          "before": "예정",
+          "after": "취소",
+          "at": "2026-12-09T18:04:33+09:00"
+        }
+      ],
+      "changed_at": "2026-12-09T18:04:33+09:00",
       "added_at": "2026-12-07T18:04:04+09:00",
       "origin": "자동"
     },
