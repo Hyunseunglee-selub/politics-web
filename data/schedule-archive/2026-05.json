@@ -1,11 +1,6 @@
 {
-  "updated_at": "2026-12-09T17:41:05+09:00",
-  "failed_sources": [
-    {
-      "type": "위원회",
-      "last_success": "2026-12-09T17:31:19+09:00"
-    }
-  ],
+  "updated_at": "2026-12-09T17:54:20+09:00",
+  "failed_sources": [],
   "events": [
     {
       "id": "bbb132bc3c4622d8",
