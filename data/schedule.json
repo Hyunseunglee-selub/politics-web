@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T11:11:01+09:00",
+  "updated_at": "2026-12-09T12:38:39+09:00",
   "failed_sources": [],
   "events": [
     {
@@ -18128,6 +18128,33 @@
       "changes": [],
       "changed_at": "",
       "added_at": "2026-12-08T20:47:15+09:00",
+      "origin": "자동"
+    },
+    {
+      "id": "0f774dee440d3e3f",
+      "date": "2026-12-11",
+      "start_time": "10:00",
+      "end_time": "",
+      "time_text": "10:00",
+      "type": "위원회",
+      "subtype": "전체회의",
+      "title": "전체회의",
+      "committee": "문화체육관광위원회",
+      "special_committee": "",
+      "agenda": [
+        "[ZZ22178] 국무위원후보자(문화체육관광부장관 강유정) 인사청문요청안",
+        "국무위원후보자(문화체육관광부장관 강유정)인사청문회"
+      ],
+      "location": "",
+      "host": "",
+      "attendees": [],
+      "url": "https://cst.na.go.kr/cmmit/schl/cmitSchl/view.do?menuNo=2000048&cmtCnclDivCd=001&cmtSchSn=10121649",
+      "attachments": [],
+      "related_committees": [],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-09T12:38:39+09:00",
       "origin": "자동"
     },
     {
