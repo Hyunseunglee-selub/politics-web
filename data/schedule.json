@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T15:51:11+09:00",
+  "updated_at": "2026-12-09T16:11:04+09:00",
   "failed_sources": [],
   "events": [
     {
@@ -18389,6 +18389,34 @@
       "changes": [],
       "changed_at": "",
       "added_at": "",
+      "origin": "자동"
+    },
+    {
+      "id": "91264f9be8045c8e",
+      "date": "2026-12-11",
+      "start_time": "10:00",
+      "end_time": "",
+      "time_text": "10:00",
+      "type": "세미나",
+      "subtype": "",
+      "title": "햇빛소득마을 주민간담회",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "기타 : 나주시청 대회의실",
+      "host": "신정훈 의원실, 대한민국 국회, 나주시, 화순군",
+      "attendees": [],
+      "url": "https://ampos.nanet.go.kr:7443/seminarList.do#fromDate=20261211&endDate=20261211&searchGubun=search",
+      "attachments": [
+        "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796798665639.jpg"
+      ],
+      "related_committees": [
+        "기후에너지환경노동위원회"
+      ],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-09T16:11:04+09:00",
       "origin": "자동"
     },
     {
