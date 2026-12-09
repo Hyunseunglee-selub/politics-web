@@ -1,103 +1,113 @@
 {
   "week": "2026-12-07 ~ 2026-12-13",
-  "generated_at": "2026-12-09T14:03:26+09:00",
+  "generated_at": "2026-12-10T07:10:12+09:00",
   "label": "AI 예측",
   "issues": [
     {
       "rank": 1,
-      "title": "조희대 대법원장 탄핵안 발의와 처리 절차",
-      "summary": "민주당은 12/9 조희대 대법원장 탄핵안을 발의할 예정이다. 국민의힘이 탄핵 추진에 반대하고 여당 내에서도 법사위 회부에 이견이 있어, 본회의 보고 여부와 이후 처리 절차가 쟁점이 될 전망이다.",
+      "title": "조희대 대법원장 탄핵안 표결과 본회의 필리버스터",
+      "summary": "더불어민주당과 야4당이 공동 발의한 조희대 대법원장 탄핵소추안이 12/9 본회의에 보고됐으며, 이르면 12/10 표결이 이뤄질 전망이다. 발의 측은 위헌·위법 상태를 해소하려면 탄핵이 필요하다는 입장인 반면, 국민의힘은 탄핵 중단을 요구하며 모든 법안에 필리버스터로 대응하고 있어 다른 안건 처리에도 영향을 줄 수 있다.",
       "related_events": [],
       "sources": [
         {
-          "title": "與, 9일 조희대 대법원장 탄핵안 발의…법사위 회부 검토에 정청래·김용민 등 반대(종합)",
-          "url": "https://www.newsis.com/view/NISX20261208_0003900886"
+          "title": "조희대 대법원장 탄핵안, 국회 본회의 보고…국민의힘 “탄핵 중단하라” 모든 법안에 필버",
+          "url": "https://www.khan.co.kr/article/202612091740001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=politic_news"
         },
         {
-          "title": "野, '조희대 탄핵안' 공개에 \"끝까지 궤변\" \"與, 헌정 파괴 공동정범\"(종합)",
-          "url": "https://www.newsis.com/view/NISX20261208_0003900809"
+          "title": "조희대 탄핵안, 발의 당일 본회의 보고…10일 표결 전망",
+          "url": "https://www.pressian.com/pages/articles/2026120916484889283&ref=rss"
         },
         {
-          "title": "與, 오늘 조희대 탄핵안 의총 보고…9일 본회의 보고 가능성",
-          "url": "https://www.newsis.com/view/NISX20261207_0003899329"
+          "title": "與, 야4당과 조희대 탄핵소추안 공동발의…\"위헌·위법 상태 해소 방법 탄핵뿐\"(종합)",
+          "url": "https://www.newsis.com/view/NISX20261209_0003901782"
         }
       ]
     },
     {
       "rank": 2,
-      "title": "강금실 국정원장 후보자 청문회와 안보관 검증",
-      "summary": "국민의힘이 강금실 후보자에 대한 검증 공세에 나선 가운데, 강 후보자는 국가보안법 폐지가 현명한 선택이 아니라는 입장을 밝혔다. 정보위 청문회에서는 국가보안법에 대한 입장과 경기도 기후대사 시절 제기된 이해충돌 논란이 질의 대상이 될 전망이다.",
+      "title": "한준호 행정안전부장관 후보자 인사청문회",
+      "summary": "증인·참고인 없이 열리는 12/10 청문회에서는 보좌진 채용과 후원금의 관련성, KBS 외압 의혹에 대한 후보자 답변이 쟁점이 될 전망이다. 한준호 측은 채용과 후원금에 대가관계가 없다고 밝혔고, 한준호는 KBS 외압 의혹도 부인했다.",
       "related_events": [
-        "2026-12-11 정보위원회"
+        "2026-12-10 행정안전위원회"
       ],
       "sources": [
         {
-          "title": "국힘, '한준호·강금실 청문회' 앞두고 공세…\"허언증\" \"국보법 폐지론자\"",
-          "url": "https://www.newsis.com/view/NISX20261207_0003899186"
+          "title": "한준호 꼬리무는 의혹에도… 10일 청문회 증인·참고인 ‘0’ [2기 내각 인사 청문회]",
+          "url": "https://www.segye.com/newsView/20261209515836"
         },
         {
-          "title": "강금실 “국가보안법 폐지, 안보 지형상 현명한 선택 아냐”",
-          "url": "https://www.khan.co.kr/article/202612061947001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=politic_news"
+          "title": "한준호, 'KBS 외압 의혹'에 \"그런 사실 없어…통화는 특정 못해\"",
+          "url": "https://www.newsis.com/view/NISX20261209_0003902311"
         },
         {
-          "title": "강금실, 경기도 기후대사 시절 베트남 투자회사 대표...이해충돌 논란",
-          "url": "https://www.chosun.com/politics/assembly/2026/12/04/WB6I2QF34VFQROVOQITVCU4BXM/"
+          "title": "주진우 \"한준호 보좌진 부친·누나, 채용 전 韓에 1000만원 후원\"…韓 측 \"대가관계 없어\"",
+          "url": "https://www.newsis.com/view/NISX20261209_0003901379"
         }
       ]
     },
     {
       "rank": 3,
-      "title": "임웅순 외교부 장관 후보자 청문회와 대북정책",
-      "summary": "임웅순 후보자는 대북 독자제재가 필요하며 비핵화에 앞선 제재 완화에는 신중해야 한다는 입장을 밝혔다. 외통위 청문회에서는 이 입장을 바탕으로 대북 제재와 비핵화 협상의 순서를 어떻게 설정할지 질의가 나올 전망이다.",
+      "title": "임웅순 외교부장관 후보자 인사청문회",
+      "summary": "12/10 청문회에서는 임웅순 후보자가 필요하다고 밝힌 대북 독자제재와 사이버제재 검토가 정책 질의의 쟁점이 될 전망이다. 미국에 거주하는 두 자녀의 주민등록 주소지가 국내로 돼 있다는 보도에 대해서도 설명을 요구하는 질의가 나올 수 있다.",
       "related_events": [
         "2026-12-10 외교통일위원회"
       ],
       "sources": [
         {
-          "title": "임웅순 “대북 독자제재 필요…비핵화에 앞선 제재 완화 신중해야”",
-          "url": "https://www.donga.com/news/Politics/article/all/20261208/135163053/1"
+          "title": "임웅순 “대북 독자제재 필요… 사이버제재 NSC서 검토할것”",
+          "url": "https://www.donga.com/news/Politics/article/all/20261209/135165456/2"
         },
         {
-          "title": "국회, 10~14일 외교·통일·국정원장 인사청문회",
-          "url": "http://www.tongilnews.com/news/articleView.html?idxno=218489"
+          "title": "임웅순 두 자녀 ‘미국 국적·거주’…주민등록지는 ‘서울’",
+          "url": "https://www.khan.co.kr/article/202612082100025/?utm_source=khan_rss&utm_medium=rss&utm_campaign=politic_news"
+        },
+        {
+          "title": "임웅순 “北비핵화 위해 독자제재 필요”…美 거주 두 자녀 주소지는 국내 등록",
+          "url": "https://www.donga.com/news/Politics/article/all/20261209/135166014/1"
         }
       ]
     },
     {
       "rank": 4,
-      "title": "65세 정년연장 법안과 민주당 청년 연석회의",
-      "summary": "민주당 정년특위가 2037년 65세 정년을 담은 법안을 발의한 뒤, 민주당은 12/9 최고위 대신 청년기구 연석회의를 열기로 했다. 조국이 세대연대형 정년연장 논의를 제안한 가운데, 청년층 의견을 법안에 어떻게 반영할지가 쟁점이 될 전망이다.",
-      "related_events": [],
-      "sources": [
-        {
-          "title": "민주당, '정년연장' 후폭풍 고심…9일 최고위 대신 '청년 연석회의'",
-          "url": "https://www.pressian.com/pages/articles/2026120810313269540&ref=rss"
-        },
-        {
-          "title": "민주당 정년특위, ‘2037년 65세 정년’ 법안 발의",
-          "url": "https://www.womennews.co.kr/news/articleView.html?idxno=285288"
-        },
-        {
-          "title": "조국 \"민주당, 책임회피…'세대연대형 정년연장' 논의해야\"",
-          "url": "https://www.pressian.com/pages/articles/2026120715411405239&ref=rss"
-        }
-      ]
-    },
-    {
-      "rank": 5,
-      "title": "강유정 문체부 장관 후보자 청문회와 후원금 쟁점",
-      "summary": "강유정 후보자의 후원금 1억5천만원 사용처에 대해 야당이 설명을 요구했고, 전별금 지급과 관련한 경찰 수사가 보도됐다. 문체위 청문회에서는 후원금의 사용 경위와 후보자의 설명이 검증 쟁점이 될 전망이다.",
+      "title": "강유정 문화체육관광부장관 후보자 청문자료 검증",
+      "summary": "강유정 후보자의 방송 출연 횟수가 보도에서는 161회, 제출 자료에는 10회로 기재돼 있어 12/11 청문회에서 자료의 정확성이 쟁점이 될 전망이다. 강유정은 실무진 착오라고 설명했으며, 국민의힘이 제기한 교통법규 위반 관련 질의도 나올 수 있다.",
       "related_events": [
         "2026-12-11 문화체육관광위원회"
       ],
       "sources": [
         {
-          "title": "野 “강유정 후원금 1.5억원 어디로 흘러갔는지 밝혀야”",
-          "url": "https://www.chosun.com/politics/assembly/2026/12/08/Q4ARUVOZB5HPTLFHYDHRHKIKAE/"
+          "title": "김어준 방송 161회 출연 강유정 자료엔 ‘10회’ [2기 내각 인사 청문회]",
+          "url": "https://www.segye.com/newsView/20261209515829"
         },
         {
-          "title": "경찰, ‘후원금 1.5억 전별금 지급’ 강유정 수사",
-          "url": "https://www.donga.com/news/Society/article/all/20261208/135159255/2"
+          "title": "국힘 “강유정 교통법규 위반에 벌금 100만원…중과실 의심”",
+          "url": "https://www.donga.com/news/Politics/article/all/20261209/135170415/2"
+        },
+        {
+          "title": "강유정, '뉴스공장' 161회 출연하고 10회만 기재…\"실무진 착오\"",
+          "url": "https://www.newsis.com/view/NISX20261209_0003901973"
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "title": "강금실 국가정보원장 후보자 대북·안보관 검증",
+      "summary": "12/11 청문회에서는 북한의 핵·미사일 개발 동기에 관한 강금실 후보자의 발언과 국가보안법 폐지에 대한 입장이 질의 대상이 될 전망이다. 북한이 12/9 단거리 탄도미사일을 발사한 만큼, 최근 발사에 대한 후보자의 평가에도 관심이 쏠릴 수 있다.",
+      "related_events": [
+        "2026-12-11 정보위원회"
+      ],
+      "sources": [
+        {
+          "title": "북한, 평양 일대서 동해상으로 단거리 탄도미사일 수 발 발사",
+          "url": "https://www.segye.com/newsView/20261209516778"
+        },
+        {
+          "title": "강금실 “北, 생존 위해 핵·미사일 개발한다”",
+          "url": "https://www.chosun.com/politics/assembly/2026/12/09/Q7VIUUYQMNHLZOKRVFYQARQP7Y/"
+        },
+        {
+          "title": "국보법 입장 바꾼 강금실 “폐지는 현명한 선택 아냐”",
+          "url": "https://www.chosun.com/politics/politics_general/2026/12/06/A2NP6XYKDZBY5CWN2DB47FPOK4/"
         }
       ]
     }
