@@ -69,7 +69,7 @@
 
 - 내용이 실제로 바뀌었을 때만 파일을 저장소에 올립니다.
 - Vercel 무료 요금제의 하루 배포 100번 한도 때문에, 화면이 데이터를 GitHub에서 직접 읽도록 바꾸는 방안을 팀장님께 제안했습니다.
-  - 주소: `https://raw.githubusercontent.com/Hyunseunglee-selub/politics-web/main/data/schedule.json`
+  - 주소: `https://raw.githubusercontent.com/selub-team/politics-web/main/data/schedule.json`
   - 함께 Vercel의 Ignored Build Step을 설정하면, data 폴더만 바뀐 경우에는 배포하지 않습니다.
 
 ## 일정 종류 (`type`) — 7가지
