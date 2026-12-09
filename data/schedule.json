@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T12:38:39+09:00",
+  "updated_at": "2026-12-09T13:03:59+09:00",
   "failed_sources": [],
   "events": [
     {
@@ -17098,30 +17098,6 @@
       "origin": "자동"
     },
     {
-      "id": "0c4aa0b9083d3004",
-      "date": "2026-12-09",
-      "start_time": "14:00",
-      "end_time": "",
-      "time_text": "14:00",
-      "type": "본회의",
-      "subtype": "",
-      "title": "제439-15차(의사일정)",
-      "committee": "",
-      "special_committee": "",
-      "agenda": [],
-      "location": "",
-      "host": "",
-      "attendees": [],
-      "url": "https://www.assembly.go.kr/portal/na/agenda/agendaSchl.do?menuNo=600015&scheduleDivCd=ASSEM&uniqId=1100018252",
-      "attachments": [],
-      "related_committees": [],
-      "status": "예정",
-      "changes": [],
-      "changed_at": "",
-      "added_at": "",
-      "origin": "자동"
-    },
-    {
       "id": "c1fdd00461121fe2",
       "date": "2026-12-09",
       "start_time": "14:00",
@@ -17285,6 +17261,48 @@
       "changes": [],
       "changed_at": "",
       "added_at": "2026-12-08T20:47:15+09:00",
+      "origin": "자동"
+    },
+    {
+      "id": "0c4aa0b9083d3004",
+      "date": "2026-12-09",
+      "start_time": "15:00",
+      "end_time": "",
+      "time_text": "15:00",
+      "type": "본회의",
+      "subtype": "",
+      "title": "제439-15차(의사일정)",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [
+        "예금자보호법 일부개정법률안(원안, 유동수의원 대표발의)",
+        "기업구조조정 촉진법 일부개정법률안(대안)",
+        "고등교육법 일부개정법률안(대안)",
+        "지방교육재정교부금법 일부개정법률안(대안)",
+        "세종특별자치시 설치 등에 관한 특별법 일부개정법률안(대안)",
+        "청년고용촉진 특별법 일부개정법률안(대안)",
+        "국군부대의 「국제연합 남수단 임무단(UNMISS)」 파견연장 동의안(원안, 정부 제출)",
+        "국군부대의 「국제연합 레바논 평화유지군(UNIFIL)」 파견연장 동의안(원안, 정부 제출)",
+        "국군부대의 아랍에미리트(UAE)군 교육훈련 지원 등에 관한 파견연장 동의안(원안, 정부 제출)",
+        "국군부대의 소말리아 아덴만 해역 및 오만 남방 외해 파견연장 수정 동의안(원안, 정부 제출)"
+      ],
+      "location": "",
+      "host": "",
+      "attendees": [],
+      "url": "https://www.assembly.go.kr/portal/na/agenda/agendaSchl.do?menuNo=600015&scheduleDivCd=ASSEM&uniqId=1100018252",
+      "attachments": [],
+      "related_committees": [],
+      "status": "변경",
+      "changes": [
+        {
+          "field": "start_time",
+          "before": "14:00",
+          "after": "15:00",
+          "at": "2026-12-09T13:03:59+09:00"
+        }
+      ],
+      "changed_at": "2026-12-09T13:03:59+09:00",
+      "added_at": "",
       "origin": "자동"
     },
     {
