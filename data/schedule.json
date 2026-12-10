@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T11:21:07+09:00",
+  "updated_at": "2026-12-10T12:11:01+09:00",
   "failed_sources": [],
   "events": [
     {
@@ -18143,6 +18143,34 @@
       "origin": "자동"
     },
     {
+      "id": "670788fc4bf1f812",
+      "date": "2026-12-15",
+      "start_time": "10:30",
+      "end_time": "",
+      "time_text": "10:30",
+      "type": "세미나",
+      "subtype": "",
+      "title": "겨울 수급채소 가격 안정을 위한 정책토론회",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "의원회관 제10간담회의실(217호)",
+      "host": "신장식 의원실, 조국혁신당 농축산위원회",
+      "attendees": [],
+      "url": "https://ampos.nanet.go.kr:7443/seminarList.do#fromDate=20261215&endDate=20261215&searchGubun=search",
+      "attachments": [
+        "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796869454097.jpg"
+      ],
+      "related_committees": [
+        "농림축산식품해양수산위원회"
+      ],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-10T12:11:01+09:00",
+      "origin": "자동"
+    },
+    {
       "id": "a5bf24636365abc6",
       "date": "2026-12-15",
       "start_time": "14:00",
@@ -18324,6 +18352,34 @@
       "changes": [],
       "changed_at": "",
       "added_at": "2026-12-10T10:11:02+09:00",
+      "origin": "자동"
+    },
+    {
+      "id": "4596f880e580b202",
+      "date": "2026-12-16",
+      "start_time": "10:00",
+      "end_time": "",
+      "time_text": "10:00",
+      "type": "세미나",
+      "subtype": "",
+      "title": "제12차 전력수급기본계획, 정부안은 왜 늦어지나 기후에너지환경부의 원전정책 진단",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "의원회관 신관 제3세미나실",
+      "host": "임이자 의원실",
+      "attendees": [],
+      "url": "https://ampos.nanet.go.kr:7443/seminarList.do#fromDate=20261216&endDate=20261216&searchGubun=search",
+      "attachments": [
+        "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796869551881.jpg"
+      ],
+      "related_committees": [
+        "재정경제기획위원회"
+      ],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-10T12:11:01+09:00",
       "origin": "자동"
     },
     {
@@ -18804,6 +18860,34 @@
       "changes": [],
       "changed_at": "",
       "added_at": "",
+      "origin": "자동"
+    },
+    {
+      "id": "4d875a42bb74afdc",
+      "date": "2026-12-23",
+      "start_time": "14:00",
+      "end_time": "",
+      "time_text": "14:00",
+      "type": "세미나",
+      "subtype": "",
+      "title": "해양레저관광산업의 새로운 성장동력, 해양경정장 도입 방안",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "의원회관 제3간담회의실(203호)",
+      "host": "주철현 의원실",
+      "attendees": [],
+      "url": "https://ampos.nanet.go.kr:7443/seminarList.do#fromDate=20261223&endDate=20261223&searchGubun=search",
+      "attachments": [
+        "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796869180835.jpg"
+      ],
+      "related_committees": [
+        "농림축산식품해양수산위원회"
+      ],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-10T12:11:01+09:00",
       "origin": "자동"
     },
     {
