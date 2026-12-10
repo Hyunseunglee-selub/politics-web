@@ -133,6 +133,36 @@ class ExportWithAnniversariesTest(unittest.TestCase):
             self.assertEqual([e["date"] for e in events if e["title"] == "동지"], ["2026-12-22", "2027-12-22"])
             self.assertEqual(result["alerts"], [])
 
+    def test_holidays_listed_apart_from_events(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            manual_dir = self._setup(tmp)
+            out = tmp / "out"
+            (manual_dir / "anniversaries.json").write_text('{"anniversaries": []}', encoding="utf-8")
+            today = date(2026, 12, 8)
+            holidays = {"2027": [{"date": "2027-01-01", "name": "1월1일"}],
+                        "2026": [{"date": "2026-12-25", "name": "기독탄신일"}]}
+            export(tmp / "events", {}, out, today, "T1", None, manual_dir, None, None, holidays)
+            doc = json.loads((out / "schedule.json").read_text(encoding="utf-8"))
+            self.assertEqual(list(doc), ["updated_at", "failed_sources", "holidays", "events"])
+            self.assertEqual(doc["holidays"], [{"date": "2026-12-25", "name": "기독탄신일"},
+                                               {"date": "2027-01-01", "name": "1월1일"}])
+            self.assertFalse([e for e in doc["events"] if e["title"] == "기독탄신일"])
+            # 지난 달 파일에는 공휴일 항목이 없습니다.
+            for path in (out / "schedule-archive").glob("*.json"):
+                self.assertNotIn("holidays", json.loads(path.read_text(encoding="utf-8")))
+
+            # API 값이 없으면 지난번 목록을 그대로 두고, 파일도 다시 쓰지 않습니다.
+            result = export(tmp / "events", {}, out, today, "T2", None, manual_dir)
+            self.assertNotIn("schedule.json", result["written"])
+            doc = json.loads((out / "schedule.json").read_text(encoding="utf-8"))
+            self.assertEqual(len(doc["holidays"]), 2)
+
+            # 공휴일만 바뀌어도 다시 씁니다.
+            holidays["2026"].append({"date": "2026-12-31", "name": "임시공휴일"})
+            result = export(tmp / "events", {}, out, today, "T3", None, manual_dir, None, None, holidays)
+            self.assertIn("schedule.json", result["written"])
+
     def test_real_list_file_is_valid(self):
         path = Path(__file__).parent.parent / "manual" / "anniversaries.json"
         doc, problems = load(path)

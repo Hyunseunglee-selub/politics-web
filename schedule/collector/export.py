@@ -169,13 +169,15 @@ def recheck_sources(events_dir: Path, out_dir: Path, today: date, extra_events: 
 
 def export(events_dir: Path, status: dict, out_dir: Path, today: date, now: str,
            extra_events: list[dict] | None = None, manual_dir: Path | None = None,
-           members: list[dict] | None = None, api_dates: dict | None = None) -> dict:
+           members: list[dict] | None = None, api_dates: dict | None = None,
+           holidays: dict | None = None) -> dict:
     """정리본 전체를 읽어 최종 파일을 씁니다. 내용이 바뀐 파일만 다시 씁니다.
 
     extra_events: 이미 최종 형식인 일정 (정당 주요일정)
     manual_dir: schedule/manual 폴더 (관리자 수정). 없으면 관리자 수정을 적용하지 않습니다.
     members: 의원 정보 (members.py). 없으면 related_committees는 지난번 값을 그대로 둡니다.
     api_dates: 한국천문연구원 API로 받은 음력·절기 날짜 (kasi.py). 기념일 목록의 날짜 표보다 먼저 씁니다.
+    holidays: 한국천문연구원 API로 받은 공휴일 {해: [{date, name}]} (kasi.py). 없으면 지난번 목록을 그대로 씁니다.
     """
     failed = failed_sources(status)
     previous = load_previous(out_dir)
@@ -212,7 +214,8 @@ def export(events_dir: Path, status: dict, out_dir: Path, today: date, now: str,
 
     written = []
     current = [e for e in events if e["date"] >= current_start]
-    if _write_if_changed(out_dir / "schedule.json", current, failed, now):
+    holiday_list = _holidays(holidays, out_dir / "schedule.json")
+    if _write_if_changed(out_dir / "schedule.json", current, failed, now, holiday_list):
         written.append("schedule.json")
 
     months: dict[str, list[dict]] = {}
@@ -268,6 +271,20 @@ def _anniversaries(manual_dir: Path, today: date, previous: list[dict], state: d
     return events, anniv.format_alert(problems, state)
 
 
+def _holidays(holidays: dict | None, previous_path: Path) -> list[dict]:
+    """공휴일(쉬는 날) 목록. 날짜순입니다. API 값이 없으면 지난번 schedule.json의 목록을 그대로 씁니다."""
+    result = [{"date": h["date"], "name": h["name"]}
+              for year in (holidays or {}).values() for h in (year or [])
+              if isinstance(h, dict) and h.get("date") and h.get("name")]
+    if not result:
+        try:
+            old = json.loads(previous_path.read_text(encoding="utf-8"))
+            return list(old.get("holidays") or []) if isinstance(old, dict) else []
+        except (OSError, json.JSONDecodeError):
+            return []
+    return sorted(result, key=lambda h: (h["date"], h["name"]))
+
+
 def _type_of(event: dict) -> str | None:
     source = event.get("source")
     if source == "political_schedule":
@@ -303,18 +320,26 @@ def _fix(value: object, keep_newlines: bool = False) -> str:
     return " ".join(text.split())
 
 
-def _write_if_changed(path: Path, events: list[dict], failed: list[dict], now: str) -> bool:
-    """일정이나 실패 정보가 바뀌었을 때만 씁니다. updated_at은 내용이 바뀐 시각입니다."""
+def _write_if_changed(path: Path, events: list[dict], failed: list[dict], now: str,
+                      holidays: list[dict] | None = None) -> bool:
+    """일정, 실패 정보, 공휴일이 바뀌었을 때만 씁니다. updated_at은 내용이 바뀐 시각입니다.
+
+    holidays가 None이면(지난 달 파일) 공휴일 항목을 넣지 않습니다.
+    """
     if path.exists():
         try:
             old = json.loads(path.read_text(encoding="utf-8"))
         except json.JSONDecodeError:
             old = None
         if (isinstance(old, dict) and old.get("events") == events
-                and old.get("failed_sources") == failed and "updated_at" in old):
+                and old.get("failed_sources") == failed and old.get("holidays") == holidays
+                and "updated_at" in old):
             return False
     path.parent.mkdir(parents=True, exist_ok=True)
-    doc = {"updated_at": now, "failed_sources": failed, "events": events}
+    doc = {"updated_at": now, "failed_sources": failed}
+    if holidays is not None:
+        doc["holidays"] = holidays
+    doc["events"] = events
     tmp = path.with_suffix(".tmp")
     tmp.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     tmp.replace(path)

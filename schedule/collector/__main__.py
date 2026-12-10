@@ -227,7 +227,7 @@ def run_export(data_dir: Path, out_dir: Path, manual_dir: Path | None = None) ->
     if not members:
         print("[주의] 의원 정보(members.json)가 없어 related_committees는 지난번 값을 그대로 둡니다.")
     result = export(events_dir, status, out_dir, now.date(), now.isoformat(timespec="seconds"), party, manual_dir,
-                    members, kasi.get("year_dates"))
+                    members, kasi.get("year_dates"), kasi.get("holidays"))
     print(f"내보내기: 전체 {result['events']}건, 지금 일정 {result['current']}건, 지난 일정 {result['months']}개월")
     t = result["tracked"]
     if t.get("first_run"):
