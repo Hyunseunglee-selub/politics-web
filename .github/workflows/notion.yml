@@ -1,0 +1,46 @@
+# 저장소 문서를 노션 페이지에 자동으로 옮겨 적습니다.
+# 위치: politics-web/.github/workflows/notion.yml
+#
+# 언제 돌아가나요?
+#   - 사람이 main 에 push 할 때 (data/ 폴더만 바뀐 자동 갱신은 빼요)
+#   - Actions 탭에서 'Run workflow' 버튼을 누를 때
+#
+# 사람이 한 번 해 둘 일: GitHub 저장소 Settings > Secrets and variables > Actions 에서
+#   NOTION_TOKEN   : 노션 통합(Integration)의 비밀 토큰 (ntn_ 로 시작)
+#   NOTION_PAGE_ID : 내용을 올릴 노션 페이지 주소 (주소를 통째로 넣어도 돼요)
+# 두 값은 코드나 이 파일에 절대 쓰지 마세요.
+
+name: 노션 기록 갱신
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "data/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read            # 저장소를 읽기만 해요
+
+concurrency:
+  group: notion-sync
+  cancel-in-progress: true  # 연달아 push 하면 마지막 것만 올려요
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 100  # 최근 커밋 목록을 만들려고 기록을 조금 더 받아요
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 노션에 올리기
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_PAGE_ID: ${{ secrets.NOTION_PAGE_ID }}
+        run: python docs/sync_notion.py
