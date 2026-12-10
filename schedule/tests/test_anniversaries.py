@@ -7,11 +7,11 @@ from pathlib import Path
 from collector.anniversaries import dates_of, expand, load
 from collector.export import FIELDS, export
 
-LUNAR = {"음력 5월 5일": {"2026": "2026-06-19", "2027": "2027-06-09"}}
+TABLE = {"음력 5월 5일": {"2026": "2026-06-19", "2027": "2027-06-09"}, "동지": {"2026": "2026-12-22"}}
 
 
-def d(rule, first=2026, last=2027, lunar=None):
-    return [x.isoformat() for x in dates_of(rule, first, last, lunar or LUNAR)]
+def d(rule, first=2026, last=2027, missing=None):
+    return [x.isoformat() for x in dates_of(rule, first, last, TABLE, missing)]
 
 
 class RuleTest(unittest.TestCase):
@@ -30,10 +30,14 @@ class RuleTest(unittest.TestCase):
     def test_every_n_years(self):
         self.assertEqual(d("10월 20일 (5년마다: 2030년, 2035년 …)", 2026, 2036), ["2030-10-20", "2035-10-20"])
 
-    def test_lunar(self):
+    def test_year_table(self):
         self.assertEqual(d("음력 5월 5일 (단오)"), ["2026-06-19", "2027-06-09"])
-        with self.assertRaisesRegex(ValueError, "2028년"):
-            d("음력 5월 5일 (단오)", 2028, 2028)
+        # 표에 없는 해는 그해만 빼고 알립니다.
+        missing = []
+        self.assertEqual(d("동지", missing=missing), ["2026-12-22"])
+        self.assertEqual(missing, [2027])
+        with self.assertRaises(ValueError):
+            d("음력 6월 15일 (유두)")  # 표에 없는 규칙
 
     def test_bad_rules(self):
         for rule in ("", "매월 1일", "2월 30일", "13월 1일"):
@@ -43,7 +47,7 @@ class RuleTest(unittest.TestCase):
 
 class ExpandTest(unittest.TestCase):
     def test_events_and_problems(self):
-        doc = {"lunar_dates": LUNAR, "anniversaries": [
+        doc = {"year_dates": TABLE, "anniversaries": [
             {"rule": "3월 1일", "title": "3·1절", "category": "국경일"},
             {"rule": "아무 날", "title": "틀린 규칙", "category": ""},
             {"rule": "3월 2일", "title": ""},

@@ -6,9 +6,9 @@
     "3월 넷째 금요일", "3월 마지막 토요일"   몇째 주 무슨 요일
     "2월 마지막 날"                         그달의 마지막 날
     "10월 20일 (5년마다: 2030년, 2035년 …)"  몇 년에 한 번 (적힌 해부터 N년 간격)
-    "음력 5월 5일 (단오)"                   음력. lunar_dates 표에 적힌 양력 날짜를 씁니다
+    "음력 5월 5일 (단오)", "동지", "한식"   해마다 날짜가 바뀌는 날. year_dates 표에 적힌 양력 날짜를 씁니다
 
-괄호 안의 다른 설명은 계산에 쓰지 않습니다.
+괄호 안의 다른 설명은 계산에 쓰지 않습니다. year_dates 표에 그해 날짜가 없으면 그해만 빼고 알립니다.
 기념일은 국회 일정이 아니므로 변경·취소 추적과 관리자 수정(edits.json)을 거치지 않습니다.
 """
 
@@ -29,7 +29,6 @@ _WEEKDAYS = {"월": 0, "화": 1, "수": 2, "목": 3, "금": 4, "토": 5, "일": 
 _FIXED = re.compile(r"^(\d{1,2})월 (\d{1,2})일$")
 _NTH = re.compile(r"^(\d{1,2})월 (첫째|둘째|셋째|넷째|다섯째|마지막) ([월화수목금토일])요일$")
 _LAST_DAY = re.compile(r"^(\d{1,2})월 마지막 날$")
-_LUNAR = re.compile(r"^(음력 \d{1,2}월 \d{1,2}일)$")
 _EVERY = re.compile(r"^(\d+)년마다:\s*(\d{4})년")
 _NOTE = re.compile(r"\s*\(([^()]*)\)\s*$")
 
@@ -37,7 +36,7 @@ _NOTE = re.compile(r"\s*\(([^()]*)\)\s*$")
 def load(path: Path) -> tuple[dict | None, list[str]]:
     """목록 파일을 읽습니다. 파일이 깨졌으면 (None, [문제])."""
     if not path.exists():
-        return {"lunar_dates": {}, "anniversaries": []}, []
+        return {"year_dates": {}, "anniversaries": []}, []
     try:
         doc = json.loads(path.read_text(encoding="utf-8"))
     except json.JSONDecodeError as e:
@@ -49,7 +48,7 @@ def load(path: Path) -> tuple[dict | None, list[str]]:
 
 def expand(doc: dict, first: date, last: date) -> tuple[list[dict], list[str]]:
     """first~last 사이의 기념일 일정 목록과 문제 목록."""
-    lunar = doc.get("lunar_dates") or {}
+    table = doc.get("year_dates") or {}
     events, problems = [], []
     for n, item in enumerate(doc.get("anniversaries") or [], start=1):
         if not isinstance(item, dict) or not str(item.get("title") or "").strip():
@@ -57,19 +56,25 @@ def expand(doc: dict, first: date, last: date) -> tuple[list[dict], list[str]]:
             continue
         title = " ".join(str(item["title"]).split())
         rule = " ".join(str(item.get("rule") or "").split())
+        missing: list[int] = []
         try:
-            days = dates_of(rule, first.year, last.year, lunar)
+            days = dates_of(rule, first.year, last.year, table, missing)
         except ValueError as e:
             problems.append(f"{title}: {e}")
             continue
+        if missing:
+            problems.append(f'{title}: year_dates 표에 {", ".join(map(str, missing))}년 날짜가 없어 그해는 뺐습니다')
         for day in days:
             if first <= day <= last:
                 events.append(event(day, title, str(item.get("category") or "").strip()))
     return events, problems
 
 
-def dates_of(rule: str, first_year: int, last_year: int, lunar: dict) -> list[date]:
-    """날짜 규칙 → 해당 연도들의 날짜. 규칙을 읽을 수 없으면 ValueError."""
+def dates_of(rule: str, first_year: int, last_year: int, table: dict, missing: list[int] | None = None) -> list[date]:
+    """날짜 규칙 → 해당 연도들의 날짜. 규칙을 읽을 수 없으면 ValueError.
+
+    year_dates 표를 쓰는 규칙인데 그해 날짜가 없으면 그해는 건너뛰고 missing에 적습니다.
+    """
     every = None
     note = _NOTE.search(rule)
     if note:
@@ -83,7 +88,18 @@ def dates_of(rule: str, first_year: int, last_year: int, lunar: dict) -> list[da
     for year in range(first_year, last_year + 1):
         if every and (year - every[1]) % every[0]:
             continue
-        day = _date_in(rule_main, year, lunar)
+        if rule_main in table:
+            text = (table.get(rule_main) or {}).get(str(year))
+            if not text:
+                if missing is not None:
+                    missing.append(year)
+                continue
+            try:
+                day = date.fromisoformat(text)
+            except ValueError:
+                raise ValueError(f'year_dates 표의 날짜 형식이 틀렸습니다: "{text}"') from None
+        else:
+            day = _date_in(rule_main, year)
         if day is not None:
             out.append(day)
     return out
@@ -132,7 +148,7 @@ def format_alert(problems: list[str], state: dict) -> list[dict]:
     return [{"title": "[확인 필요] 기념일 목록 오류", "body": body}]
 
 
-def _date_in(rule: str, year: int, lunar: dict) -> date | None:
+def _date_in(rule: str, year: int) -> date | None:
     try:
         if m := _FIXED.match(rule):
             return date(year, int(m.group(1)), int(m.group(2)))
@@ -143,14 +159,6 @@ def _date_in(rule: str, year: int, lunar: dict) -> date | None:
             return _nth_weekday(year, int(m.group(1)), m.group(2), _WEEKDAYS[m.group(3)])
     except ValueError:
         raise ValueError(f'날짜가 없는 규칙입니다: "{rule}"') from None
-    if m := _LUNAR.match(rule):
-        text = (lunar.get(m.group(1)) or {}).get(str(year))
-        if not text:
-            raise ValueError(f'lunar_dates 표에 "{m.group(1)}"의 {year}년 날짜가 없습니다')
-        try:
-            return date.fromisoformat(text)
-        except ValueError:
-            raise ValueError(f'lunar_dates 표의 날짜 형식이 틀렸습니다: "{text}"') from None
     raise ValueError(f'날짜 규칙을 읽을 수 없습니다: "{rule}"')
 
 
