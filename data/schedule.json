@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T07:29:10+09:00",
+  "updated_at": "2026-12-10T10:11:02+09:00",
   "failed_sources": [],
   "events": [
     {
@@ -17689,6 +17689,34 @@
       "origin": "자동"
     },
     {
+      "id": "aef84da5f728a5d6",
+      "date": "2026-12-15",
+      "start_time": "10:00",
+      "end_time": "12:00",
+      "time_text": "10:00~12:00",
+      "type": "세미나",
+      "subtype": "",
+      "title": "사업장 대기 정보 통합플랫폼 안정적 구축·운영을 위한 국회 간담회",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "의원회관 제6간담회의실(209호)",
+      "host": "이용우 의원실",
+      "attendees": [],
+      "url": "https://ampos.nanet.go.kr:7443/seminarList.do#fromDate=20261215&endDate=20261215&searchGubun=search",
+      "attachments": [
+        "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796864308803.jpg"
+      ],
+      "related_committees": [
+        "기후에너지환경노동위원회"
+      ],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-10T10:11:02+09:00",
+      "origin": "자동"
+    },
+    {
       "id": "a5bf24636365abc6",
       "date": "2026-12-15",
       "start_time": "14:00",
@@ -17809,6 +17837,39 @@
       "changes": [],
       "changed_at": "",
       "added_at": "2026-12-09T17:11:00+09:00",
+      "origin": "자동"
+    },
+    {
+      "id": "f7f39dc9e4409972",
+      "date": "2026-12-16",
+      "start_time": "09:30",
+      "end_time": "",
+      "time_text": "09:30",
+      "type": "세미나",
+      "subtype": "",
+      "title": "K-AI 시티로의 도약 AI 특화 시범도시 기본구상 구체화와 실행전략 모색을 위한 정책 토론회",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "의원회관 제2소회의실",
+      "host": "송기헌·복기왕·문진석·전은수 의원실",
+      "attendees": [],
+      "url": "https://ampos.nanet.go.kr:7443/seminarList.do#fromDate=20261216&endDate=20261216&searchGubun=search",
+      "attachments": [
+        "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796862897710.jpg"
+      ],
+      "related_committees": [
+        "과학기술정보방송통신위원회",
+        "국토교통위원회",
+        "재정경제기획위원회",
+        "산업통상자원중소벤처기업위원회",
+        "성평등가족위원회",
+        "국회운영위원회"
+      ],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-10T10:11:02+09:00",
       "origin": "자동"
     },
     {
