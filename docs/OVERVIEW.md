@@ -10,13 +10,13 @@
 
 | 담당 | 폴더 | 결과물 | 자동 실행 |
 | --- | --- | --- | --- |
-| 팀원 | `schedule/` | `data/schedule.json` (국회 일정) | GitHub Actions, 1시간마다 |
+| 팀원 | `schedule/` | `data/schedule.json` (국회 일정, 기념일) | GitHub Actions, 10분마다 (cron-job.org가 실행 요청) |
 | 팀장 | `issues/` | `data/issues.json` (이번 주 예상 이슈) | GitHub Actions, 매일 오전 6시 |
 | 팀장 | `web/` | 웹페이지 화면 | Vercel이 push마다 배포 |
 
 ## 어떻게 돌아가나요
 
-1. 팀원 코드가 열린국회정보 API에서 이번 주와 다음 주 국회 일정을 받아 `data/schedule.json`에 저장해요.
+1. 팀원 코드가 열린국회정보 API에서 국회 일정을 받아, 14일 전부터 앞으로의 일정은 `data/schedule.json`에, 지난 일정은 `data/schedule-archive/`에 달마다 저장해요. 형식은 `schedule/FORMAT.md`에 있어요.
 2. 팀장 코드(`issues/make_issues.py`)가 정치 뉴스 RSS와 국회 일정을 OpenAI에 주고 이슈 3~5개를 골라 `data/issues.json`에 저장해요.
 3. 웹페이지(`web/index.html`)는 두 JSON 파일을 GitHub에서 바로 읽어 보여 줘요. 그래서 데이터만 바뀌면 Vercel 배포를 건너뛰어요.
 4. 이 노션 페이지는 사람이 push 할 때마다 저장소 문서로 새로 만들어져요.
