@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T12:11:01+09:00",
+  "updated_at": "2026-12-10T12:31:07+09:00",
   "failed_sources": [],
   "events": [
     {
@@ -17191,6 +17191,33 @@
       "changes": [],
       "changed_at": "",
       "added_at": "2026-12-10T11:21:07+09:00",
+      "origin": "자동"
+    },
+    {
+      "id": "43c03bd03202c321",
+      "date": "2026-12-10",
+      "start_time": "16:00",
+      "end_time": "",
+      "time_text": "16:00",
+      "type": "본회의",
+      "subtype": "",
+      "title": "제440-1차(의사일정)",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [
+        "고등교육법 일부개정법률안(대안)(계속)",
+        "대법원장(조희대) 탄핵소추안"
+      ],
+      "location": "",
+      "host": "",
+      "attendees": [],
+      "url": "https://www.assembly.go.kr/portal/na/agenda/agendaSchl.do?menuNo=600015&scheduleDivCd=ASSEM&uniqId=1100018253",
+      "attachments": [],
+      "related_committees": [],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-10T12:31:07+09:00",
       "origin": "자동"
     },
     {
