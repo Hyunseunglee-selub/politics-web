@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T17:11:09+09:00",
+  "updated_at": "2026-12-10T18:11:09+09:00",
   "failed_sources": [],
   "events": [
     {
@@ -19398,6 +19398,36 @@
       "changes": [],
       "changed_at": "",
       "added_at": "",
+      "origin": "자동"
+    },
+    {
+      "id": "f6c08aad2f17f40a",
+      "date": "2026-12-17",
+      "start_time": "14:00",
+      "end_time": "16:30",
+      "time_text": "14:00~16:30",
+      "type": "세미나",
+      "subtype": "",
+      "title": "복지국가 한국 어디까지 왔고 어디로 가야하나?",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "의원회관 신관 제2세미나실",
+      "host": "백선희·남인순 의원실",
+      "attendees": [],
+      "url": "https://ampos.nanet.go.kr:7443/seminarList.do#fromDate=20261217&endDate=20261217&searchGubun=search",
+      "attachments": [
+        "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796890370073.jpg"
+      ],
+      "related_committees": [
+        "보건복지위원회",
+        "예산결산특별위원회",
+        "특별위원회"
+      ],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-10T18:11:09+09:00",
       "origin": "자동"
     },
     {
