@@ -6,6 +6,7 @@
     python -m collector export      화면이 읽는 최종 파일(data/schedule.json 등) 만들기
     python -m collector sources     수집 대상 API 목록 보기
     python -m collector view        수집 결과를 브라우저 화면으로 확인
+    python -m collector kasi-check  한국천문연구원 API(공휴일·음력) 연결 확인
 """
 
 from __future__ import annotations
@@ -47,6 +48,8 @@ def main(argv: list[str] | None = None) -> int:
     export.add_argument("--out", default="../data", help="내보낼 폴더 (기본: 저장소 맨 위 data)")
     export.add_argument("--manual-dir", default="manual", help="관리자 수정 폴더 (기본: schedule/manual)")
     sub.add_parser("sources", help="수집 대상 API 목록")
+    kasi = sub.add_parser("kasi-check", help="한국천문연구원 API(공휴일·음력) 연결 확인")
+    kasi.add_argument("--years", default="", help="확인할 해 (쉼표로 구분, 기본: 올해와 내년)")
 
     view = sub.add_parser("view", help="수집 결과를 브라우저 화면으로 확인")
     view.add_argument("--port", type=int, default=8000, help="화면 주소의 포트 번호 (기본 8000)")
@@ -62,6 +65,11 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "view":
         from .viewer import serve
         return serve(Path(args.data_dir), args.port, open_browser=not args.no_browser)
+    if args.command == "kasi-check":
+        from .kasi_check import run as kasi_check
+        this_year = datetime.now(KST).year
+        years = [int(y) for y in args.years.split(",") if y.strip()] or [this_year, this_year + 1]
+        return kasi_check(years, Path("manual") / "anniversaries.json")
     if args.command == "export":
         return run_export(Path(args.data_dir), Path(args.out), Path(args.manual_dir))
     if args.command == "rebuild":

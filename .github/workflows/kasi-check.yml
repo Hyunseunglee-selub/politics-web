@@ -1,0 +1,36 @@
+# 한국천문연구원 API(공휴일·음력) 연결 확인 — 팀원(일정 담당)이 관리
+#
+# Actions 탭에서 "공휴일 API 확인" → Run workflow 를 누를 때만 돌아요.
+# 인증키(GitHub Secrets HOLIDAY_API_KEY)가 작동하는지, 공휴일이 몇 개 오는지,
+# 기념일 목록의 음력·절기 날짜 표가 API와 맞는지 기록에 보여 줘요.
+# 저장소에는 아무것도 쓰지 않아요.
+
+name: 공휴일 API 확인
+
+on:
+  workflow_dispatch:
+    inputs:
+      years:
+        description: "확인할 해 (쉼표로 구분, 비우면 올해와 내년)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: schedule
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: API 확인
+        env:
+          HOLIDAY_API_KEY: ${{ secrets.HOLIDAY_API_KEY }}
+        run: python -m collector kasi-check --years "${{ github.event.inputs.years }}"
