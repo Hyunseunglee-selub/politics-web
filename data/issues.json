@@ -1,113 +1,109 @@
 {
   "week": "2026-12-07 ~ 2026-12-13",
-  "generated_at": "2026-12-10T07:10:12+09:00",
+  "generated_at": "2026-12-11T07:18:32+09:00",
   "label": "AI 예측",
   "issues": [
     {
       "rank": 1,
-      "title": "조희대 대법원장 탄핵안 표결과 본회의 필리버스터",
-      "summary": "더불어민주당과 야4당이 공동 발의한 조희대 대법원장 탄핵소추안이 12/9 본회의에 보고됐으며, 이르면 12/10 표결이 이뤄질 전망이다. 발의 측은 위헌·위법 상태를 해소하려면 탄핵이 필요하다는 입장인 반면, 국민의힘은 탄핵 중단을 요구하며 모든 법안에 필리버스터로 대응하고 있어 다른 안건 처리에도 영향을 줄 수 있다.",
-      "related_events": [],
+      "title": "조희대 대법원장 탄핵심판 개시와 여야 공방",
+      "summary": "12/10 국회 본회의에서 조희대 대법원장 탄핵소추안이 가결됐고, 헌법재판소가 소추의결서를 접수해 탄핵심판이 시작됐다. 여당은 의결을 역사적 소명으로 평가하고 야당은 민주주의 훼손이라고 반발해, 공방의 초점이 표결에서 탄핵심판으로 옮겨갈 전망이다.",
+      "related_events": [
+        "2026-12-10 본회의"
+      ],
       "sources": [
         {
-          "title": "조희대 대법원장 탄핵안, 국회 본회의 보고…국민의힘 “탄핵 중단하라” 모든 법안에 필버",
-          "url": "https://www.khan.co.kr/article/202612091740001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=politic_news"
+          "title": "조희대 탄핵안 본회의 가결…사상 초유 대법원장 탄핵심판 현실화(종합)",
+          "url": "https://www.newsis.com/view/NISX20261210_0003904460"
         },
         {
-          "title": "조희대 탄핵안, 발의 당일 본회의 보고…10일 표결 전망",
-          "url": "https://www.pressian.com/pages/articles/2026120916484889283&ref=rss"
+          "title": "헌재, 소추의결서 19시30분 접수…탄핵심판 개시[조희대 탄핵안 가결]",
+          "url": "https://www.newsis.com/view/NISX20261210_0003904456"
         },
         {
-          "title": "與, 야4당과 조희대 탄핵소추안 공동발의…\"위헌·위법 상태 해소 방법 탄핵뿐\"(종합)",
-          "url": "https://www.newsis.com/view/NISX20261209_0003901782"
+          "title": "'조희대 탄핵안' 의결 공방…여 \"역사적 소명\" 야 \"韓 민주주의 끝나\"(종합)",
+          "url": "https://www.newsis.com/view/NISX20261210_0003904444"
         }
       ]
     },
     {
       "rank": 2,
-      "title": "한준호 행정안전부장관 후보자 인사청문회",
-      "summary": "증인·참고인 없이 열리는 12/10 청문회에서는 보좌진 채용과 후원금의 관련성, KBS 외압 의혹에 대한 후보자 답변이 쟁점이 될 전망이다. 한준호 측은 채용과 후원금에 대가관계가 없다고 밝혔고, 한준호는 KBS 외압 의혹도 부인했다.",
+      "title": "한준호 인사청문회 답변 정정과 검증 공방",
+      "summary": "한준호 후보자는 골수 기증이 아니라 헌혈이었다고 정정했고, 청문회 중 문자 관련 답변을 바꾼 뒤 부적절성 지적에 송구하다고 밝혔다. 여당에서도 후보자 신뢰가 떨어졌다는 지적이 나온 만큼, 답변 정정이 자질 판단에 어떤 영향을 미칠지가 쟁점이 될 전망이다.",
       "related_events": [
         "2026-12-10 행정안전위원회"
       ],
       "sources": [
         {
-          "title": "한준호 꼬리무는 의혹에도… 10일 청문회 증인·참고인 ‘0’ [2기 내각 인사 청문회]",
-          "url": "https://www.segye.com/newsView/20261209515836"
+          "title": "[속보]한준호 \"골수 기증 아닌 헌혈…기억 오류 죄송\"",
+          "url": "https://www.newsis.com/view/NISX20261210_0003904491"
         },
         {
-          "title": "한준호, 'KBS 외압 의혹'에 \"그런 사실 없어…통화는 특정 못해\"",
-          "url": "https://www.newsis.com/view/NISX20261209_0003902311"
+          "title": "한준호 청문회 '거짓말' 공방…與서도 \"후보자 신뢰 하락\" 책임론",
+          "url": "https://www.pressian.com/pages/articles/2026121013244885164&ref=rss"
         },
         {
-          "title": "주진우 \"한준호 보좌진 부친·누나, 채용 전 韓에 1000만원 후원\"…韓 측 \"대가관계 없어\"",
-          "url": "https://www.newsis.com/view/NISX20261209_0003901379"
+          "title": "한준호, 청와대 문자 부인했다가 \"네\"…부적절성 지적엔 \"송구\"(종합2보)",
+          "url": "https://www.newsis.com/view/NISX20261210_0003904474"
         }
       ]
     },
     {
       "rank": 3,
-      "title": "임웅순 외교부장관 후보자 인사청문회",
-      "summary": "12/10 청문회에서는 임웅순 후보자가 필요하다고 밝힌 대북 독자제재와 사이버제재 검토가 정책 질의의 쟁점이 될 전망이다. 미국에 거주하는 두 자녀의 주민등록 주소지가 국내로 돼 있다는 보도에 대해서도 설명을 요구하는 질의가 나올 수 있다.",
-      "related_events": [
-        "2026-12-10 외교통일위원회"
-      ],
-      "sources": [
-        {
-          "title": "임웅순 “대북 독자제재 필요… 사이버제재 NSC서 검토할것”",
-          "url": "https://www.donga.com/news/Politics/article/all/20261209/135165456/2"
-        },
-        {
-          "title": "임웅순 두 자녀 ‘미국 국적·거주’…주민등록지는 ‘서울’",
-          "url": "https://www.khan.co.kr/article/202612082100025/?utm_source=khan_rss&utm_medium=rss&utm_campaign=politic_news"
-        },
-        {
-          "title": "임웅순 “北비핵화 위해 독자제재 필요”…美 거주 두 자녀 주소지는 국내 등록",
-          "url": "https://www.donga.com/news/Politics/article/all/20261209/135166014/1"
-        }
-      ]
-    },
-    {
-      "rank": 4,
-      "title": "강유정 문화체육관광부장관 후보자 청문자료 검증",
-      "summary": "강유정 후보자의 방송 출연 횟수가 보도에서는 161회, 제출 자료에는 10회로 기재돼 있어 12/11 청문회에서 자료의 정확성이 쟁점이 될 전망이다. 강유정은 실무진 착오라고 설명했으며, 국민의힘이 제기한 교통법규 위반 관련 질의도 나올 수 있다.",
-      "related_events": [
-        "2026-12-11 문화체육관광위원회"
-      ],
-      "sources": [
-        {
-          "title": "김어준 방송 161회 출연 강유정 자료엔 ‘10회’ [2기 내각 인사 청문회]",
-          "url": "https://www.segye.com/newsView/20261209515829"
-        },
-        {
-          "title": "국힘 “강유정 교통법규 위반에 벌금 100만원…중과실 의심”",
-          "url": "https://www.donga.com/news/Politics/article/all/20261209/135170415/2"
-        },
-        {
-          "title": "강유정, '뉴스공장' 161회 출연하고 10회만 기재…\"실무진 착오\"",
-          "url": "https://www.newsis.com/view/NISX20261209_0003901973"
-        }
-      ]
-    },
-    {
-      "rank": 5,
-      "title": "강금실 국가정보원장 후보자 대북·안보관 검증",
-      "summary": "12/11 청문회에서는 북한의 핵·미사일 개발 동기에 관한 강금실 후보자의 발언과 국가보안법 폐지에 대한 입장이 질의 대상이 될 전망이다. 북한이 12/9 단거리 탄도미사일을 발사한 만큼, 최근 발사에 대한 후보자의 평가에도 관심이 쏠릴 수 있다.",
+      "title": "강금실 국정원장 청문회, 이해충돌·대북 정보 쟁점",
+      "summary": "강금실 후보자는 이해충돌 논란이 제기된 대관업체를 폐업 처리했다고 밝혔다. 12/11 인사청문회에서는 폐업 경위와 함께, 중국의 비핵화 묵인 우려에 대응해 정보활동을 강화하겠다는 입장이 검증 쟁점이 될 전망이다.",
       "related_events": [
         "2026-12-11 정보위원회"
       ],
       "sources": [
         {
-          "title": "북한, 평양 일대서 동해상으로 단거리 탄도미사일 수 발 발사",
-          "url": "https://www.segye.com/newsView/20261209516778"
+          "title": "강금실, 이해충돌 논란 일던 대관업체 “폐업 처리했다”",
+          "url": "https://www.khan.co.kr/article/202612092104005/?utm_source=khan_rss&utm_medium=rss&utm_campaign=politic_news"
         },
         {
-          "title": "강금실 “北, 생존 위해 핵·미사일 개발한다”",
-          "url": "https://www.chosun.com/politics/assembly/2026/12/09/Q7VIUUYQMNHLZOKRVFYQARQP7Y/"
+          "title": "강금실, ‘이해충돌’ 대관업체는 “폐업했다”…중국 ‘비핵화 묵인’ 우려엔 “정보활동 강화하겠다”",
+          "url": "https://www.khan.co.kr/article/202612091759001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=politic_news"
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "title": "이 대통령 G20 출국과 한미 정상회담 추진",
+      "summary": "이 대통령이 G20 정상회의 참석을 위해 12/13 출국할 예정이다. G20을 계기로 한미 정상회담이 추진되는 만큼, 회담 성사 여부에 관심이 모일 전망이다.",
+      "related_events": [],
+      "sources": [
+        {
+          "title": "이 대통령, G20 정상회의 참석차 13일 출국",
+          "url": "http://www.tongilnews.com/news/articleView.html?idxno=218527"
         },
         {
-          "title": "국보법 입장 바꾼 강금실 “폐지는 현명한 선택 아냐”",
-          "url": "https://www.chosun.com/politics/politics_general/2026/12/06/A2NP6XYKDZBY5CWN2DB47FPOK4/"
+          "title": "李대통령, 美 G20 참석차 13일 출국",
+          "url": "https://www.segye.com/newsView/20261210516335"
+        },
+        {
+          "title": "이 대통령, 13~19일 G20·페루 순방…트럼프와 정상회담 추진(종합)",
+          "url": "https://www.newsis.com/view/NISX20261210_0003904084"
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "title": "임웅순 외교장관 청문회와 대미외교 재정비",
+      "summary": "임웅순 외교장관 후보자 인사청문회에서 대미외교 재정비를 두고 논쟁이 벌어졌다. 임 후보자가 정상회담을 통한 한미관계 불안 해소와 대미투자 진전을 통한 핵잠 협의 노력을 언급한 만큼, 구체적인 협의 방안이 후속 검증의 쟁점이 될 전망이다.",
+      "related_events": [
+        "2026-12-10 외교통일위원회"
+      ],
+      "sources": [
+        {
+          "title": "임웅순 외교장관 후보자 “한·미 관계 과도기, 정상회담 통해 불안감 해소 노력”",
+          "url": "https://www.khan.co.kr/article/202612101716001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=politic_news"
+        },
+        {
+          "title": "임웅순 \"대미투자 속도로 핵잠 협의 노력…북핵, 미북대화로 물꼬 트는 게 유일한 대안\"(종합)",
+          "url": "https://www.newsis.com/view/NISX20261210_0003904137"
+        },
+        {
+          "title": "임웅순 청문회서 '대미외교 재정비' 격론…'한준호 논란' 지적도",
+          "url": "https://www.segye.com/newsView/20261210509631"
         }
       ]
     }
