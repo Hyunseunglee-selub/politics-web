@@ -104,6 +104,7 @@ def run(store: Store, client: AssemblyClient, sources, start: date, run_type: st
         per_source["political_schedule"] = _download_party(store, per_source["political_schedule"])
     store.rebuild_events(touched)
     _fetch_members(store, client)
+    _fetch_kasi(store)
 
     if recheck:
         # 5-4 결정: 앞으로의 일정이 사라졌으면 몇 분 뒤 그 API만 다시 받아 확인합니다.
@@ -166,6 +167,33 @@ def _fetch_members(store: Store, client: AssemblyClient) -> None:
         print(f"  [의원 정보] 받기 실패, 지난번 정보를 씁니다: {error}")
 
 
+def _fetch_kasi(store: Store) -> None:
+    """한국천문연구원 공휴일·음력 날짜를 하루 한 번 받습니다. 실패해도 실행은 실패로 보지 않습니다."""
+    if not os.environ.get("HOLIDAY_API_KEY"):
+        print("  [공휴일·음력] HOLIDAY_API_KEY가 없어 건너뜁니다.")
+        return
+    import json
+    from . import anniversaries
+    from .kasi import KasiClient, fetch_daily
+    today = datetime.now(KST).date()
+    try:
+        table = json.loads(Path("manual/anniversaries.json").read_text(encoding="utf-8")).get("year_dates") or {}
+    except (OSError, json.JSONDecodeError):
+        table = {}
+    client = KasiClient()
+    years = list(range(anniversaries.START.year, today.year + 2))
+    try:
+        result = fetch_daily(client, store.root / "kasi.json", years, list(table), today.isoformat())
+    except Exception as error:  # 국회 일정 갱신은 계속해야 하므로 어떤 오류든 여기서 멈춥니다.
+        print(f"  [공휴일·음력] 받기 실패, 지난번 정보를 씁니다: {type(error).__name__}")
+        return
+    if not result["fetched"]:
+        return
+    print(f"  [공휴일·음력] 받음 (요청 {client.request_count}회, 문제 {len(result['problems'])}건)")
+    for problem in result["problems"][:5]:
+        print(f"    - {problem}")
+
+
 def _download_party(store: Store, info: dict) -> dict:
     """주요정치일정 공지의 첨부 엑셀 중 아직 받지 않은 것을 받습니다."""
     from .party import attachment_urls, download_missing
@@ -194,10 +222,12 @@ def run_export(data_dir: Path, out_dir: Path, manual_dir: Path | None = None) ->
     party = load_all(data_dir / "party")
     from .members import load as load_members
     members = load_members(data_dir / "members.json")
+    from .kasi import load as load_kasi
+    kasi = load_kasi(data_dir / "kasi.json")
     if not members:
         print("[주의] 의원 정보(members.json)가 없어 related_committees는 지난번 값을 그대로 둡니다.")
     result = export(events_dir, status, out_dir, now.date(), now.isoformat(timespec="seconds"), party, manual_dir,
-                    members)
+                    members, kasi.get("year_dates"))
     print(f"내보내기: 전체 {result['events']}건, 지금 일정 {result['current']}건, 지난 일정 {result['months']}개월")
     t = result["tracked"]
     if t.get("first_run"):

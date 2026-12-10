@@ -10,11 +10,13 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+from pathlib import Path
 from typing import Callable
 
 BASE_URL = "https://apis.data.go.kr/B090041/openapi/service"
@@ -101,3 +103,73 @@ def locdate(item: dict) -> str:
     """특일 정보의 locdate(20260217) → "2026-02-17"."""
     text = str(item.get("locdate", ""))
     return f"{text[:4]}-{text[4:6]}-{text[6:8]}" if len(text) == 8 else ""
+
+
+# ---------------------------------------------------------------- 하루 한 번 받아 두는 정보 (data/kasi.json)
+
+_LUNAR_KEY = re.compile(r"^음력 (\d{1,2})월 (\d{1,2})일$")
+
+
+def fetch_daily(client: KasiClient, path: Path, years: list[int], table_keys: list[str], today: str) -> dict:
+    """공휴일과 기념일 날짜 표(year_dates)에 쓸 날짜를 받아 path에 저장합니다.
+
+    오늘 이미 받았으면 다시 받지 않습니다. 일부가 실패하면 그 부분만 지난번 값을 씁니다.
+    돌려주는 값: {"fetched": bool, "problems": [...]}
+    """
+    old = load(path)
+    if old.get("fetched_on") == today and all(str(y) in old.get("holidays", {}) for y in years):
+        return {"fetched": False, "problems": []}
+    holidays = dict(old.get("holidays") or {})
+    year_dates = {k: dict(v) for k, v in (old.get("year_dates") or {}).items()}
+    problems = []
+    other_keys = [k for k in table_keys if not _LUNAR_KEY.match(k)]
+    for year in years:
+        y = str(year)
+        try:
+            rows = []
+            for month in range(1, 13):
+                rows += client.items(SPECIAL_DAYS, "getRestDeInfo", solYear=year, solMonth=f"{month:02d}")
+            holidays[y] = sorted(({"date": locdate(r), "name": str(r.get("dateName", "")).strip()}
+                                  for r in rows if str(r.get("isHoliday", "Y")) == "Y" and locdate(r)),
+                                 key=lambda h: (h["date"], h["name"]))
+        except KasiError as e:
+            problems.append(f"{year}년 공휴일: {e}")
+        for key in table_keys:
+            m = _LUNAR_KEY.match(key)
+            if not m:
+                continue
+            try:
+                items = client.items(LUNAR, "getSolCalInfo", lunYear=year,
+                                     lunMonth=f"{int(m.group(1)):02d}", lunDay=f"{int(m.group(2)):02d}")
+                plain = [i for i in items if str(i.get("lunLeapmonth", "평")) != "윤"]
+                if plain:
+                    i = plain[0]
+                    year_dates.setdefault(key, {})[y] = (
+                        f"{int(i['solYear']):04d}-{int(i['solMonth']):02d}-{int(i['solDay']):02d}")
+            except (KasiError, KeyError, ValueError) as e:
+                problems.append(f"{year}년 {key}: {e}")
+        if other_keys:
+            # 한식(잡절), 동지(24절기)처럼 이름으로 찾는 날
+            try:
+                found = {}
+                for operation in ("getSundryDayInfo", "get24DivisionsInfo"):
+                    for month in range(1, 13):
+                        for r in client.items(SPECIAL_DAYS, operation, solYear=year, solMonth=f"{month:02d}"):
+                            found.setdefault(str(r.get("dateName", "")).strip(), locdate(r))
+                for key in other_keys:
+                    if found.get(key):
+                        year_dates.setdefault(key, {})[y] = found[key]
+            except KasiError as e:
+                problems.append(f"{year}년 잡절·절기: {e}")
+    doc = {"fetched_on": today, "holidays": holidays, "year_dates": year_dates}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(doc, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    return {"fetched": True, "problems": problems}
+
+
+def load(path: Path) -> dict:
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    return doc if isinstance(doc, dict) else {}

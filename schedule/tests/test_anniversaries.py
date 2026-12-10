@@ -118,6 +118,21 @@ class ExportWithAnniversariesTest(unittest.TestCase):
             result = export(tmp / "events", {}, out, today, "T4", None, manual_dir)
             self.assertEqual(result["alerts"], [])
 
+    def test_api_dates_take_priority(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            manual_dir = self._setup(tmp)
+            out = tmp / "out"
+            (manual_dir / "anniversaries.json").write_text(json.dumps({
+                "year_dates": {"동지": {"2026": "2026-12-21"}},
+                "anniversaries": [{"rule": "동지", "title": "동지", "category": "명절"}]}, ensure_ascii=False),
+                encoding="utf-8")
+            api = {"동지": {"2026": "2026-12-22", "2027": "2027-12-22"}, "모르는 날": {"2026": "2026-01-01"}}
+            result = export(tmp / "events", {}, out, date(2026, 12, 8), "T1", None, manual_dir, None, api)
+            events = json.loads((out / "schedule.json").read_text(encoding="utf-8"))["events"]
+            self.assertEqual([e["date"] for e in events if e["title"] == "동지"], ["2026-12-22", "2027-12-22"])
+            self.assertEqual(result["alerts"], [])
+
     def test_real_list_file_is_valid(self):
         path = Path(__file__).parent.parent / "manual" / "anniversaries.json"
         doc, problems = load(path)

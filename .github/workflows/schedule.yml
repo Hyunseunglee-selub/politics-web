@@ -4,6 +4,7 @@
 #
 # 사람이 한 번 해 둘 일 (저장소 관리자 권한이 필요해요)
 #   1) Settings > Secrets and variables > Actions 에서 ASSEMBLY_API_KEY 라는 이름으로 국회 인증키 등록
+#      (공휴일·음력 날짜용 한국천문연구원 인증키는 HOLIDAY_API_KEY. 없으면 그 부분만 건너뛰어요)
 #      (키는 코드나 이 파일에 절대 쓰지 마세요)
 #   2) Vercel 설정: 화면이 GitHub에서 직접 읽기 + Ignored Build Step (하루 배포 100번 한도 때문)
 #   3) 자동 실행은 2026-12-07에 켰어요. 'Run workflow' 버튼으로 바로 돌릴 수도 있어요.
@@ -74,6 +75,7 @@ jobs:
       - name: 국회 일정 받기
         env:
           ASSEMBLY_API_KEY: ${{ secrets.ASSEMBLY_API_KEY }}
+          HOLIDAY_API_KEY: ${{ secrets.HOLIDAY_API_KEY }}  # 공휴일·음력 날짜 (하루 한 번만 받아요)
         # 일부 API가 실패해도 다음 단계로 넘어가요. 실패 정보는 schedule.json 의 failed_sources 에 남아요.
         run: python -m collector update --past-days "${{ steps.range.outputs.past_days }}" --out ../data || echo "일부 API 실패"
 

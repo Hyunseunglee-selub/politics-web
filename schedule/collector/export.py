@@ -169,12 +169,13 @@ def recheck_sources(events_dir: Path, out_dir: Path, today: date, extra_events: 
 
 def export(events_dir: Path, status: dict, out_dir: Path, today: date, now: str,
            extra_events: list[dict] | None = None, manual_dir: Path | None = None,
-           members: list[dict] | None = None) -> dict:
+           members: list[dict] | None = None, api_dates: dict | None = None) -> dict:
     """정리본 전체를 읽어 최종 파일을 씁니다. 내용이 바뀐 파일만 다시 씁니다.
 
     extra_events: 이미 최종 형식인 일정 (정당 주요일정)
     manual_dir: schedule/manual 폴더 (관리자 수정). 없으면 관리자 수정을 적용하지 않습니다.
     members: 의원 정보 (members.py). 없으면 related_committees는 지난번 값을 그대로 둡니다.
+    api_dates: 한국천문연구원 API로 받은 음력·절기 날짜 (kasi.py). 기념일 목록의 날짜 표보다 먼저 씁니다.
     """
     failed = failed_sources(status)
     previous = load_previous(out_dir)
@@ -202,7 +203,7 @@ def export(events_dir: Path, status: dict, out_dir: Path, today: date, now: str,
 
     events, tracked = track(previous, current, today, now, held_types={f["type"] for f in failed})
     if manual_dir is not None:
-        anniv_events, anniv_alerts = _anniversaries(manual_dir, today, previous_anniv, state)
+        anniv_events, anniv_alerts = _anniversaries(manual_dir, today, previous_anniv, state, api_dates)
         events += anniv_events
         alerts += anniv_alerts
     events.sort(key=sort_key)
@@ -249,11 +250,20 @@ def failed_sources(status: dict) -> list[dict]:
 # ---------------------------------------------------------------- 내부 도구
 
 
-def _anniversaries(manual_dir: Path, today: date, previous: list[dict], state: dict) -> tuple[list[dict], list[dict]]:
-    """2026-01-01부터 내년 12월 31일까지의 기념일. 목록 파일이 깨졌으면 지난번 기념일을 그대로 씁니다."""
+def _anniversaries(manual_dir: Path, today: date, previous: list[dict], state: dict,
+                   api_dates: dict | None = None) -> tuple[list[dict], list[dict]]:
+    """2026-01-01부터 내년 12월 31일까지의 기념일. 목록 파일이 깨졌으면 지난번 기념일을 그대로 씁니다.
+
+    음력·절기 날짜는 API 값이 있으면 그것을, 없으면 목록 파일의 year_dates 표를 씁니다.
+    """
     doc, problems = anniv.load(manual_dir / "anniversaries.json")
     if doc is None:
         return previous, anniv.format_alert(problems, state)
+    table = {key: dict(years) for key, years in (doc.get("year_dates") or {}).items()}
+    for key, years in (api_dates or {}).items():
+        if key in table and isinstance(years, dict):
+            table[key].update(years)
+    doc = {**doc, "year_dates": table}
     events, problems = anniv.expand(doc, anniv.START, date(today.year + 1, 12, 31))
     return events, anniv.format_alert(problems, state)
 
