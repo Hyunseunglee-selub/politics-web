@@ -12,6 +12,8 @@
 관리자 수정(schedule/manual/edits.json)은 manual.py가 추적 전에 적용합니다.
 
 세미나·기자회견의 related_committees는 members.py가 의원 정보로 채웁니다.
+
+기념일은 anniversaries.py가 schedule/manual/anniversaries.json에서 만들어 추적 뒤에 넣습니다.
 """
 
 from __future__ import annotations
@@ -21,11 +23,11 @@ import re
 from datetime import date, timedelta
 from pathlib import Path
 
-from . import manual, members as member_info
+from . import anniversaries as anniv, manual, members as member_info
 from .tracking import align_ids, missing_types, track
 
 # 같은 시각일 때 보여줄 종류 순서 (FORMAT.md "정렬")
-TYPE_ORDER = ["본회의", "위원회", "국회의장", "국회부의장", "정당 주요일정", "기자회견", "세미나"]
+TYPE_ORDER = ["본회의", "위원회", "국회의장", "국회부의장", "정당 주요일정", "기자회견", "세미나", "기념일"]
 
 # 수집기 API → 최종 종류. 통합 API는 기자회견과 부의장만 씁니다 (나머지는 다른 API와 중복).
 SOURCE_TYPES = {
@@ -158,7 +160,8 @@ def recheck_sources(events_dir: Path, out_dir: Path, today: date, extra_events: 
     state = manual.load_state(manual_dir / "state.json") if manual_dir else {}
     previous = manual.revert_for_matching(load_previous(out_dir), state)
     hidden = manual.hidden_ids(state.get("last_valid") or {"edits": []})
-    previous = [e for e in previous if e["id"] not in hidden and e.get("origin") != "직접"]
+    previous = [e for e in previous if e["id"] not in hidden and e.get("origin") != "직접"
+                and e["type"] != anniv.TYPE]
     types = missing_types(previous, build_events(events_dir, extra_events), today)
     return {source for source, source_types in SOURCE_TYPES.items()
             if source != "political_schedule" and set(source_types) & types}
@@ -175,6 +178,9 @@ def export(events_dir: Path, status: dict, out_dir: Path, today: date, now: str,
     """
     failed = failed_sources(status)
     previous = load_previous(out_dir)
+    # 기념일은 추적하지 않고 매번 목록에서 새로 만듭니다.
+    previous_anniv = [e for e in previous if e["type"] == anniv.TYPE]
+    previous = [e for e in previous if e["type"] != anniv.TYPE]
     current = build_events(events_dir, extra_events)
 
     state, alerts, problems = {}, [], []
@@ -195,6 +201,10 @@ def export(events_dir: Path, status: dict, out_dir: Path, today: date, now: str,
     previous = [e for e in previous if e["id"] not in hidden]
 
     events, tracked = track(previous, current, today, now, held_types={f["type"] for f in failed})
+    if manual_dir is not None:
+        anniv_events, anniv_alerts = _anniversaries(manual_dir, today, previous_anniv, state)
+        events += anniv_events
+        alerts += anniv_alerts
     events.sort(key=sort_key)
 
     today_text = today.isoformat()
@@ -237,6 +247,15 @@ def failed_sources(status: dict) -> list[dict]:
 
 
 # ---------------------------------------------------------------- 내부 도구
+
+
+def _anniversaries(manual_dir: Path, today: date, previous: list[dict], state: dict) -> tuple[list[dict], list[dict]]:
+    """2026-01-01부터 내년 12월 31일까지의 기념일. 목록 파일이 깨졌으면 지난번 기념일을 그대로 씁니다."""
+    doc, problems = anniv.load(manual_dir / "anniversaries.json")
+    if doc is None:
+        return previous, anniv.format_alert(problems, state)
+    events, problems = anniv.expand(doc, anniv.START, date(today.year + 1, 12, 31))
+    return events, anniv.format_alert(problems, state)
 
 
 def _type_of(event: dict) -> str | None:
