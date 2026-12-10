@@ -1,35 +1,6 @@
 {
-  "updated_at": "2026-12-10T15:04:27+09:00",
-  "failed_sources": [
-    {
-      "type": "본회의",
-      "last_success": "2026-12-10T14:41:02+09:00"
-    },
-    {
-      "type": "위원회",
-      "last_success": "2026-12-10T14:41:02+09:00"
-    },
-    {
-      "type": "국회의장",
-      "last_success": "2026-12-10T14:41:02+09:00"
-    },
-    {
-      "type": "국회부의장",
-      "last_success": "2026-12-10T14:41:02+09:00"
-    },
-    {
-      "type": "정당 주요일정",
-      "last_success": "2026-12-10T14:41:02+09:00"
-    },
-    {
-      "type": "기자회견",
-      "last_success": "2026-12-10T14:41:02+09:00"
-    },
-    {
-      "type": "세미나",
-      "last_success": "2026-12-10T14:41:02+09:00"
-    }
-  ],
+  "updated_at": "2026-12-10T15:11:06+09:00",
+  "failed_sources": [],
   "events": [
     {
       "id": "e2aedb3375cc07bc",
@@ -17205,7 +17176,7 @@
       "attendees": [],
       "url": "https://ampos.nanet.go.kr:7443/seminarList.do#fromDate=20261210&endDate=20261210&searchGubun=search",
       "attachments": [
-        "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796728592639.jpg"
+        "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796879551108.jpg"
       ],
       "related_committees": [
         "과학기술정보방송통신위원회",
@@ -17716,7 +17687,7 @@
       "attendees": [],
       "url": "https://ampos.nanet.go.kr:7443/seminarList.do#fromDate=20261211&endDate=20261211&searchGubun=search",
       "attachments": [
-        "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796726545409.jpg"
+        "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796879740577.jpg"
       ],
       "related_committees": [
         "과학기술정보방송통신위원회",
@@ -18645,6 +18616,34 @@
       "changes": [],
       "changed_at": "",
       "added_at": "",
+      "origin": "자동"
+    },
+    {
+      "id": "77885283688a7e45",
+      "date": "2026-12-16",
+      "start_time": "14:00",
+      "end_time": "16:30",
+      "time_text": "14:00~16:30",
+      "type": "세미나",
+      "subtype": "",
+      "title": "독립형 주거서비스 제공기관 지원 정책의 방향과 과제",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "기타 : 서울 여성플라자 1층 아트볼홀",
+      "host": "성일종 의원실, 한국장애인복지시설협회",
+      "attendees": [],
+      "url": "https://ampos.nanet.go.kr:7443/seminarList.do#fromDate=20261216&endDate=20261216&searchGubun=search",
+      "attachments": [
+        "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796879660242.jpg"
+      ],
+      "related_committees": [
+        "국방위원회"
+      ],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-10T15:11:06+09:00",
       "origin": "자동"
     },
     {
