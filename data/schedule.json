@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T13:01:18+09:00",
+  "updated_at": "2026-12-10T14:11:06+09:00",
   "failed_sources": [],
   "events": [
     {
@@ -16628,6 +16628,35 @@
       "origin": "자동"
     },
     {
+      "id": "c93b8e43d8cab111",
+      "date": "2026-12-10",
+      "start_time": "10:00",
+      "end_time": "12:00",
+      "time_text": "10:00~12:00",
+      "type": "세미나",
+      "subtype": "",
+      "title": "한국학 진흥과 글로벌 네트워크 활성화",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "의원회관 제3간담회의실(203호)",
+      "host": "김용태 의원실, 한국학중앙연구원 교수협의회",
+      "attendees": [],
+      "url": "https://ampos.nanet.go.kr:7443/seminarList.do#fromDate=20261210&endDate=20261210&searchGubun=search",
+      "attachments": [
+        "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796877788603.jpg"
+      ],
+      "related_committees": [
+        "농림축산식품해양수산위원회",
+        "특별위원회"
+      ],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-10T14:11:06+09:00",
+      "origin": "자동"
+    },
+    {
       "id": "8da0b0a41d488b50",
       "date": "2026-12-10",
       "start_time": "10:17",
@@ -16703,6 +16732,38 @@
       "changes": [],
       "changed_at": "",
       "added_at": "2026-12-10T11:21:07+09:00",
+      "origin": "자동"
+    },
+    {
+      "id": "bf21532ef9cd3870",
+      "date": "2026-12-10",
+      "start_time": "10:30",
+      "end_time": "",
+      "time_text": "10:30",
+      "type": "세미나",
+      "subtype": "",
+      "title": "플랫폼 뒤에 가려진 사각지대, 대리운전기사 실태 증언대회",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "의원회관 제11간담회의실(216호)",
+      "host": "박홍배·민병덕·이강일·김남근 의원실",
+      "attendees": [],
+      "url": "https://ampos.nanet.go.kr:7443/seminarList.do#fromDate=20261210&endDate=20261210&searchGubun=search",
+      "attachments": [
+        "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796878913849.png"
+      ],
+      "related_committees": [
+        "정무위원회",
+        "예산결산특별위원회",
+        "특별위원회",
+        "국토교통위원회",
+        "성평등가족위원회"
+      ],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-10T14:11:06+09:00",
       "origin": "자동"
     },
     {
@@ -17677,6 +17738,35 @@
       "origin": "자동"
     },
     {
+      "id": "6438108ed3ccda52",
+      "date": "2026-12-11",
+      "start_time": "14:00",
+      "end_time": "15:30",
+      "time_text": "14:00~15:30",
+      "type": "세미나",
+      "subtype": "",
+      "title": "(자본시장 선진화를 위한) 상사전문법원 도입 방안 토론회",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "의원회관 제4간담회의실(204호)",
+      "host": "오기형 의원실, 더불어민주당 K-자본시장특별위원회",
+      "attendees": [],
+      "url": "https://ampos.nanet.go.kr:7443/seminarList.do#fromDate=20261211&endDate=20261211&searchGubun=search",
+      "attachments": [
+        "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796877877516.jpg"
+      ],
+      "related_committees": [
+        "재정경제기획위원회",
+        "특별위원회"
+      ],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-10T14:11:06+09:00",
+      "origin": "자동"
+    },
+    {
       "id": "c8b3349a647fff76",
       "date": "2026-12-11",
       "start_time": "14:00",
@@ -18028,6 +18118,35 @@
       "changes": [],
       "changed_at": "",
       "added_at": "2026-12-08T09:40:19+09:00",
+      "origin": "자동"
+    },
+    {
+      "id": "4816117fd3ab895d",
+      "date": "2026-12-14",
+      "start_time": "14:00",
+      "end_time": "16:00",
+      "time_text": "14:00~16:00",
+      "type": "세미나",
+      "subtype": "",
+      "title": "기후위기 시대 탈탄소 전력계획의 조건",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "의원회관 제5간담회의실(208호)",
+      "host": "서왕진 의원실, 그린피스, 화석연료를넘어서",
+      "attendees": [],
+      "url": "https://ampos.nanet.go.kr:7443/seminarList.do#fromDate=20261214&endDate=20261214&searchGubun=search",
+      "attachments": [
+        "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796876365070.jpg"
+      ],
+      "related_committees": [
+        "기후에너지환경노동위원회",
+        "특별위원회"
+      ],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-10T14:11:06+09:00",
       "origin": "자동"
     },
     {
@@ -18410,6 +18529,68 @@
       "origin": "자동"
     },
     {
+      "id": "0b940e799cd276db",
+      "date": "2026-12-16",
+      "start_time": "10:00",
+      "end_time": "",
+      "time_text": "10:00",
+      "type": "세미나",
+      "subtype": "",
+      "title": "항만장비 공급망과 산업경쟁력 확보 방안 토론회",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "의원회관 신관 제2세미나실",
+      "host": "김용태·조승환 의원실",
+      "attendees": [],
+      "url": "https://ampos.nanet.go.kr:7443/seminarList.do#fromDate=20261216&endDate=20261216&searchGubun=search",
+      "attachments": [
+        "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796877694048.jpg"
+      ],
+      "related_committees": [
+        "농림축산식품해양수산위원회",
+        "특별위원회"
+      ],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-10T14:11:06+09:00",
+      "origin": "자동"
+    },
+    {
+      "id": "3981f86f1489c88c",
+      "date": "2026-12-16",
+      "start_time": "13:30",
+      "end_time": "",
+      "time_text": "13:30",
+      "type": "세미나",
+      "subtype": "",
+      "title": "COP32를 활용한 남북 기후위기 공동 대응 및 협력 방안 모색",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "국회도서관 소강당",
+      "host": "홍기원·김주영·김준형·우원식·윤후덕·이기헌 의원실, 민족화해협력범국민협의회",
+      "attendees": [],
+      "url": "https://ampos.nanet.go.kr:7443/seminarList.do#fromDate=20261216&endDate=20261216&searchGubun=search",
+      "attachments": [
+        "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796876122681.jpg"
+      ],
+      "related_committees": [
+        "외교통일위원회",
+        "기후에너지환경노동위원회",
+        "국회운영위원회",
+        "재정경제기획위원회",
+        "정보위원회",
+        "예산결산특별위원회"
+      ],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-10T14:11:06+09:00",
+      "origin": "자동"
+    },
+    {
       "id": "d6d1e46f43fefcfe",
       "date": "2026-12-16",
       "start_time": "14:00",
@@ -18684,6 +18865,65 @@
       "origin": "자동"
     },
     {
+      "id": "a41c47e41a7b0030",
+      "date": "2026-12-17",
+      "start_time": "14:00",
+      "end_time": "16:00",
+      "time_text": "14:00~16:00",
+      "type": "세미나",
+      "subtype": "",
+      "title": "AI가 바꾸는 기업 R&D, 현장 확산을 위한 정책과제",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "의원회관 신관 제1세미나실",
+      "host": "황정아 의원실",
+      "attendees": [],
+      "url": "https://ampos.nanet.go.kr:7443/seminarList.do#fromDate=20261217&endDate=20261217&searchGubun=search",
+      "attachments": [
+        "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796878771495.jpg"
+      ],
+      "related_committees": [
+        "과학기술정보방송통신위원회",
+        "특별위원회"
+      ],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-10T14:11:06+09:00",
+      "origin": "자동"
+    },
+    {
+      "id": "742ab6d742f042f7",
+      "date": "2026-12-17",
+      "start_time": "14:00",
+      "end_time": "",
+      "time_text": "14:00",
+      "type": "세미나",
+      "subtype": "",
+      "title": "국가보안법 피해자 연속 증언 프로젝트 목소리들: 여덟번째 목소리 지워진 사진, 가로 막힌 평화",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "의원회관 제3간담회의실(203호)",
+      "host": "한창민·손솔 의원실, (사)양심수후원회, 4.9통일평화재단, 민애청",
+      "attendees": [],
+      "url": "https://ampos.nanet.go.kr:7443/seminarList.do#fromDate=20261217&endDate=20261217&searchGubun=search",
+      "attachments": [
+        "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796878444075.jpg"
+      ],
+      "related_committees": [
+        "정무위원회",
+        "법제사법위원회",
+        "성평등가족위원회"
+      ],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-10T14:11:06+09:00",
+      "origin": "자동"
+    },
+    {
       "id": "193f27e68ddfc356",
       "date": "2026-12-17",
       "start_time": "14:00",
@@ -18768,6 +19008,37 @@
       "changes": [],
       "changed_at": "",
       "added_at": "2026-12-08T11:08:32+09:00",
+      "origin": "자동"
+    },
+    {
+      "id": "9d86e053b6c67a35",
+      "date": "2026-12-18",
+      "start_time": "14:00",
+      "end_time": "16:00",
+      "time_text": "14:00~16:00",
+      "type": "세미나",
+      "subtype": "",
+      "title": "(지속가능한 생산과 소비를 위한)식량안보 특별법 제정 국회 토론회",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "국회도서관 소강당",
+      "host": "임미애·권향엽·문금주·문대림·송옥주·신장식·윤준병·이재관·주철현 의원실",
+      "attendees": [],
+      "url": "https://ampos.nanet.go.kr:7443/seminarList.do#fromDate=20261218&endDate=20261218&searchGubun=search",
+      "attachments": [
+        "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796876248448.jpg"
+      ],
+      "related_committees": [
+        "국회운영위원회",
+        "농림축산식품해양수산위원회",
+        "산업통상자원중소벤처기업위원회",
+        "예산결산특별위원회"
+      ],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-10T14:11:06+09:00",
       "origin": "자동"
     },
     {
