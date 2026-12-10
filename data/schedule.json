@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T01:21:07+09:00",
+  "updated_at": "2026-12-11T07:35:02+09:00",
   "failed_sources": [],
   "holidays": [
     {
@@ -14764,6 +14764,32 @@
       "origin": "자동"
     },
     {
+      "id": "18604938ac002eca",
+      "date": "2026-12-10",
+      "start_time": "09:20",
+      "end_time": "",
+      "time_text": "09:20",
+      "type": "기자회견",
+      "subtype": "",
+      "title": "현안 관련 기자회견",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "",
+      "host": "주호영 의원(국민의힘)",
+      "attendees": [],
+      "url": "",
+      "attachments": [],
+      "related_committees": [
+        "행정안전위원회"
+      ],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-11T07:35:02+09:00",
+      "origin": "자동"
+    },
+    {
       "id": "9e6f1340ceae7308",
       "date": "2026-12-10",
       "start_time": "09:30",
@@ -14986,7 +15012,8 @@
       "special_committee": "",
       "agenda": [
         "[ZZ22180] 국무위원후보자(행정안전부장관 한준호) 인사청문요청안",
-        "국무위원후보자(행정안전부장관 한준호) 인사청문회"
+        "국무위원후보자(행정안전부장관 한준호) 인사청문회",
+        "국무위원후보자(행정안전부장관 한준호) 인사청문회 실시계획서 변경의 건"
       ],
       "location": "",
       "host": "",
@@ -15217,6 +15244,34 @@
       "origin": "자동"
     },
     {
+      "id": "dc139627555ba6a3",
+      "date": "2026-12-10",
+      "start_time": "10:01",
+      "end_time": "",
+      "time_text": "10:01",
+      "type": "기자회견",
+      "subtype": "",
+      "title": "5인미만 사업장 노동기본권 보장 청원 결과 발표 및 현장증언 기자회견",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "",
+      "host": "정혜경 의원(진보당) 외",
+      "attendees": [],
+      "url": "",
+      "attachments": [],
+      "related_committees": [
+        "기후에너지환경노동위원회",
+        "예산결산특별위원회",
+        "특별위원회"
+      ],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-11T07:35:02+09:00",
+      "origin": "자동"
+    },
+    {
       "id": "8da0b0a41d488b50",
       "date": "2026-12-10",
       "start_time": "10:17",
@@ -15266,6 +15321,33 @@
       "changes": [],
       "changed_at": "",
       "added_at": "2026-12-10T11:21:07+09:00",
+      "origin": "자동"
+    },
+    {
+      "id": "e6d2f023a4dcf182",
+      "date": "2026-12-10",
+      "start_time": "10:18",
+      "end_time": "",
+      "time_text": "10:18",
+      "type": "기자회견",
+      "subtype": "",
+      "title": "국회 국방위원회 현안 관련 기자회견",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "",
+      "host": "임종득 의원(국민의힘), 강선영 의원(국민의힘)",
+      "attendees": [],
+      "url": "",
+      "attachments": [],
+      "related_committees": [
+        "국방위원회",
+        "성평등가족위원회"
+      ],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-11T07:35:02+09:00",
       "origin": "자동"
     },
     {
@@ -15327,6 +15409,61 @@
       "origin": "자동"
     },
     {
+      "id": "f75d08e1fb7778f5",
+      "date": "2026-12-10",
+      "start_time": "10:39",
+      "end_time": "",
+      "time_text": "10:39",
+      "type": "기자회견",
+      "subtype": "",
+      "title": "식약처 '미프지미소정' 졸속 품목허가 규탄 기자회견",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "",
+      "host": "조배숙 의원(국민의힘), 김기웅 의원(국민의힘), 이달희 의원(국민의힘), 이소희 의원(국민의힘), 이만희 의원(국민의힘)",
+      "attendees": [],
+      "url": "",
+      "attachments": [],
+      "related_committees": [
+        "보건복지위원회",
+        "예산결산특별위원회",
+        "국회운영위원회"
+      ],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-11T07:35:02+09:00",
+      "origin": "자동"
+    },
+    {
+      "id": "550aae7d19c91db2",
+      "date": "2026-12-10",
+      "start_time": "10:59",
+      "end_time": "",
+      "time_text": "10:59",
+      "type": "기자회견",
+      "subtype": "",
+      "title": "노진수씨 실종사건 관련 UN 답변 관련 입장 발표 기자회견",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "",
+      "host": "임미애 의원(더불어민주당) 외",
+      "attendees": [],
+      "url": "",
+      "attachments": [],
+      "related_committees": [
+        "국회운영위원회",
+        "농림축산식품해양수산위원회"
+      ],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-11T07:35:02+09:00",
+      "origin": "자동"
+    },
+    {
       "id": "01511fb649cc5b95",
       "date": "2026-12-10",
       "start_time": "11:00",
@@ -15350,6 +15487,32 @@
       "changes": [],
       "changed_at": "",
       "added_at": "2026-12-10T11:21:07+09:00",
+      "origin": "자동"
+    },
+    {
+      "id": "5f89cce6d95c0eb4",
+      "date": "2026-12-10",
+      "start_time": "11:23",
+      "end_time": "",
+      "time_text": "11:23",
+      "type": "기자회견",
+      "subtype": "",
+      "title": "국민의힘 최보윤 의원(수석대변인) 브리핑",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "",
+      "host": "최보윤 의원(국민의힘)",
+      "attendees": [],
+      "url": "",
+      "attachments": [],
+      "related_committees": [
+        "보건복지위원회"
+      ],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-11T07:35:02+09:00",
       "origin": "자동"
     },
     {
@@ -15442,6 +15605,34 @@
       "changes": [],
       "changed_at": "",
       "added_at": "2026-12-08T09:40:19+09:00",
+      "origin": "자동"
+    },
+    {
+      "id": "76b02257f1c2791b",
+      "date": "2026-12-10",
+      "start_time": "13:36",
+      "end_time": "",
+      "time_text": "13:36",
+      "type": "기자회견",
+      "subtype": "",
+      "title": "美 국방수권법 제1236조 전작권 조항 규탄 기자회견",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "",
+      "host": "정혜경 의원(진보당)",
+      "attendees": [],
+      "url": "",
+      "attachments": [],
+      "related_committees": [
+        "기후에너지환경노동위원회",
+        "예산결산특별위원회",
+        "특별위원회"
+      ],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-11T07:35:02+09:00",
       "origin": "자동"
     },
     {
@@ -15812,6 +16003,32 @@
       "changes": [],
       "changed_at": "",
       "added_at": "2026-12-10T11:21:07+09:00",
+      "origin": "자동"
+    },
+    {
+      "id": "eb95c3447973727c",
+      "date": "2026-12-10",
+      "start_time": "15:40",
+      "end_time": "",
+      "time_text": "15:40",
+      "type": "기자회견",
+      "subtype": "",
+      "title": "지방재정 정상화 촉구 기자회견",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "",
+      "host": "염태영 의원(더불어민주당) 외",
+      "attendees": [],
+      "url": "",
+      "attachments": [],
+      "related_committees": [
+        "국토교통위원회"
+      ],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-11T07:35:02+09:00",
       "origin": "자동"
     },
     {
