@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T10:11:09+09:00",
+  "updated_at": "2026-12-11T11:01:21+09:00",
   "failed_sources": [],
   "holidays": [
     {
@@ -16178,6 +16178,33 @@
       "changes": [],
       "changed_at": "",
       "added_at": "",
+      "origin": "자동"
+    },
+    {
+      "id": "9b80b97132dba5d4",
+      "date": "2026-12-11",
+      "start_time": "00:00",
+      "end_time": "",
+      "time_text": "00:00",
+      "type": "위원회",
+      "subtype": "전체회의",
+      "title": "전체회의",
+      "committee": "행정안전위원회",
+      "special_committee": "",
+      "agenda": [
+        "[ZZ22180] 국무위원후보자(행정안전부장관 한준호) 인사청문요청안",
+        "국무위원후보자(행정안전부장관 한준호) 인사청문회"
+      ],
+      "location": "",
+      "host": "",
+      "attendees": [],
+      "url": "https://adminhom.na.go.kr/cmmit/schl/cmitSchl/view.do?menuNo=2000048&cmtCnclDivCd=001&cmtSchSn=10121652",
+      "attachments": [],
+      "related_committees": [],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-11T11:01:21+09:00",
       "origin": "자동"
     },
     {
