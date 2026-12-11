@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T11:01:21+09:00",
+  "updated_at": "2026-12-11T11:11:08+09:00",
   "failed_sources": [],
   "holidays": [
     {
@@ -16652,7 +16652,7 @@
       "attendees": [],
       "url": "https://ampos.nanet.go.kr:7443/seminarList.do#fromDate=20261211&endDate=20261211&searchGubun=search",
       "attachments": [
-        "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796879740577.jpg"
+        "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796951316915.jpg"
       ],
       "related_committees": [
         "과학기술정보방송통신위원회",
@@ -17250,6 +17250,35 @@
       "origin": "자동"
     },
     {
+      "id": "1f43322238d82b75",
+      "date": "2026-12-15",
+      "start_time": "08:00",
+      "end_time": "",
+      "time_text": "08:00",
+      "type": "세미나",
+      "subtype": "",
+      "title": "경제는 민주당 제64강 : AI 해킹의 시대",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "의원회관 제1소회의실",
+      "host": "김태년 의원실",
+      "attendees": [],
+      "url": "https://ampos.nanet.go.kr:7443/seminarList.do#fromDate=20261215&endDate=20261215&searchGubun=search",
+      "attachments": [
+        "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796951205093.png"
+      ],
+      "related_committees": [
+        "재정경제기획위원회",
+        "특별위원회"
+      ],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-11T11:11:08+09:00",
+      "origin": "자동"
+    },
+    {
       "id": "e097fbc4b854e72c",
       "date": "2026-12-15",
       "start_time": "10:00",
@@ -17754,6 +17783,38 @@
       "origin": "자동"
     },
     {
+      "id": "270a836856a1e891",
+      "date": "2026-12-16",
+      "start_time": "13:30",
+      "end_time": "16:30",
+      "time_text": "13:30~16:30",
+      "type": "세미나",
+      "subtype": "",
+      "title": "산림치유 2.0: 휴양에서 회복과 돌봄으로",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "의원회관 신관 제3세미나실",
+      "host": "임종득·김선교·백종헌 의원실",
+      "attendees": [],
+      "url": "https://ampos.nanet.go.kr:7443/seminarList.do#fromDate=20261216&endDate=20261216&searchGubun=search",
+      "attachments": [
+        "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796951422786.jpg"
+      ],
+      "related_committees": [
+        "국방위원회",
+        "성평등가족위원회",
+        "농림축산식품해양수산위원회",
+        "예산결산특별위원회",
+        "보건복지위원회"
+      ],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-11T11:11:08+09:00",
+      "origin": "자동"
+    },
+    {
       "id": "d6d1e46f43fefcfe",
       "date": "2026-12-16",
       "start_time": "14:00",
@@ -17854,7 +17915,9 @@
       "host": "김승원·권향엽·김원이·김종민·김준혁·박희승·백혜련·송재봉·염태영·오세희·임문영·장철민·전은수·차규근·허성무 의원실",
       "attendees": [],
       "url": "https://ampos.nanet.go.kr:7443/seminarList.do#fromDate=20261216&endDate=20261216&searchGubun=search",
-      "attachments": [],
+      "attachments": [
+        "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796951111532.png"
+      ],
       "related_committees": [
         "산업통상자원중소벤처기업위원회",
         "예산결산특별위원회",
