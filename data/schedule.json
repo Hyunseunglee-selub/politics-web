@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T09:14:09+09:00",
+  "updated_at": "2026-12-11T09:31:19+09:00",
   "failed_sources": [],
   "holidays": [
     {
@@ -16211,6 +16211,60 @@
       "origin": "자동"
     },
     {
+      "id": "b7a32826fff64619",
+      "date": "2026-12-11",
+      "start_time": "08:30",
+      "end_time": "",
+      "time_text": "08:30",
+      "type": "정당 주요일정",
+      "subtype": "국민의힘",
+      "title": "현장 의원총회",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "헌법재판소 앞(서울 종로구 북촌로 15)",
+      "host": "국민의힘",
+      "attendees": [
+        "당대표",
+        "원내대표"
+      ],
+      "url": "http://www.peoplepowerparty.kr/news/schedule_day",
+      "attachments": [],
+      "related_committees": [],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-11T09:31:19+09:00",
+      "origin": "자동"
+    },
+    {
+      "id": "f09b97518a758a59",
+      "date": "2026-12-11",
+      "start_time": "09:30",
+      "end_time": "",
+      "time_text": "09:30",
+      "type": "정당 주요일정",
+      "subtype": "더불어민주당",
+      "title": "제48차 최고위원회의",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "국회 본관 당대표회의실",
+      "host": "더불어민주당",
+      "attendees": [
+        "당대표",
+        "원내대표"
+      ],
+      "url": "https://theminjoo.kr/main/sub/news/schedule.php",
+      "attachments": [],
+      "related_committees": [],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-11T09:31:19+09:00",
+      "origin": "자동"
+    },
+    {
       "id": "758af203aff97110",
       "date": "2026-12-11",
       "start_time": "09:30",
@@ -16290,6 +16344,32 @@
       "changes": [],
       "changed_at": "",
       "added_at": "2026-12-08T11:08:32+09:00",
+      "origin": "자동"
+    },
+    {
+      "id": "015cd7237cc5b95d",
+      "date": "2026-12-11",
+      "start_time": "10:00",
+      "end_time": "",
+      "time_text": "10:00",
+      "type": "정당 주요일정",
+      "subtype": "국민의힘",
+      "title": "정보위원회 전체회의 - 강금실 국가정보원장 후보자 인사청문회",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "국회 본관 245호",
+      "host": "국민의힘",
+      "attendees": [
+        "원내대표"
+      ],
+      "url": "http://www.peoplepowerparty.kr/news/schedule_day",
+      "attachments": [],
+      "related_committees": [],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-11T09:31:19+09:00",
       "origin": "자동"
     },
     {
@@ -16503,6 +16583,32 @@
       "origin": "자동"
     },
     {
+      "id": "82a70127de3dd06a",
+      "date": "2026-12-11",
+      "start_time": "11:00",
+      "end_time": "",
+      "time_text": "11:00",
+      "type": "정당 주요일정",
+      "subtype": "더불어민주당",
+      "title": "자랑스러운 민추인의 상 시상식",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "국회도서관 지하 소강당",
+      "host": "더불어민주당",
+      "attendees": [
+        "원내대표"
+      ],
+      "url": "https://theminjoo.kr/main/sub/news/schedule.php",
+      "attachments": [],
+      "related_committees": [],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-11T09:31:19+09:00",
+      "origin": "자동"
+    },
+    {
       "id": "6616ccea5e8577b5",
       "date": "2026-12-11",
       "start_time": "13:30",
@@ -16534,6 +16640,33 @@
       "changes": [],
       "changed_at": "",
       "added_at": "2026-12-08T20:47:15+09:00",
+      "origin": "자동"
+    },
+    {
+      "id": "b7018cfbfafb51f0",
+      "date": "2026-12-11",
+      "start_time": "14:00",
+      "end_time": "",
+      "time_text": "14:00",
+      "type": "정당 주요일정",
+      "subtype": "국민의힘",
+      "title": "대법원장 탄핵 규탄 사법독립 수호 범국민대회",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "열린송현 녹지광장(서울 종로구 송현동 48-9)",
+      "host": "국민의힘",
+      "attendees": [
+        "당대표",
+        "원내대표"
+      ],
+      "url": "http://www.peoplepowerparty.kr/news/schedule_day",
+      "attachments": [],
+      "related_committees": [],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-11T09:31:19+09:00",
       "origin": "자동"
     },
     {
