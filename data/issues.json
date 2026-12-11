@@ -1,109 +1,91 @@
 {
-  "week": "2026-12-07 ~ 2026-12-13",
-  "generated_at": "2026-12-11T07:18:32+09:00",
+  "week": "2026-12-14 ~ 2026-12-20",
+  "generated_at": "2026-12-12T07:05:24+09:00",
   "label": "AI 예측",
   "issues": [
     {
       "rank": 1,
-      "title": "조희대 대법원장 탄핵심판 개시와 여야 공방",
-      "summary": "12/10 국회 본회의에서 조희대 대법원장 탄핵소추안이 가결됐고, 헌법재판소가 소추의결서를 접수해 탄핵심판이 시작됐다. 여당은 의결을 역사적 소명으로 평가하고 야당은 민주주의 훼손이라고 반발해, 공방의 초점이 표결에서 탄핵심판으로 옮겨갈 전망이다.",
-      "related_events": [
-        "2026-12-10 본회의"
-      ],
+      "title": "조희대 대법원장 탄핵심판 준비와 여야 대응",
+      "summary": "조희대 대법원장 탄핵소추안 가결 이후 민주당은 소추위원단 구성에 착수했고, 국민의힘은 탄핵에 반대해 현장 의원총회를 예고했다. 이번 주에는 본회의 표결을 둘러싼 공방이 국회의 심판 준비와 국민의힘의 장외 여론전으로 이어질 전망이다.",
+      "related_events": [],
       "sources": [
         {
-          "title": "조희대 탄핵안 본회의 가결…사상 초유 대법원장 탄핵심판 현실화(종합)",
-          "url": "https://www.newsis.com/view/NISX20261210_0003904460"
+          "title": "국힘, 내주 '조희대 탄핵 규탄' 현장 의총…의원 해외출장 금지령",
+          "url": "https://www.newsis.com/view/NISX20261211_0003906108"
         },
         {
-          "title": "헌재, 소추의결서 19시30분 접수…탄핵심판 개시[조희대 탄핵안 가결]",
-          "url": "https://www.newsis.com/view/NISX20261210_0003904456"
-        },
-        {
-          "title": "'조희대 탄핵안' 의결 공방…여 \"역사적 소명\" 야 \"韓 민주주의 끝나\"(종합)",
-          "url": "https://www.newsis.com/view/NISX20261210_0003904444"
+          "title": "민주당, ‘조희대 탄핵심판’ 소추위원단 구성 착수…“민생·탄핵 두마리 토끼 못잡아” 당내 우려는 여전",
+          "url": "https://www.khan.co.kr/article/202612111755001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=politic_news"
         }
       ]
     },
     {
       "rank": 2,
-      "title": "한준호 인사청문회 답변 정정과 검증 공방",
-      "summary": "한준호 후보자는 골수 기증이 아니라 헌혈이었다고 정정했고, 청문회 중 문자 관련 답변을 바꾼 뒤 부적절성 지적에 송구하다고 밝혔다. 여당에서도 후보자 신뢰가 떨어졌다는 지적이 나온 만큼, 답변 정정이 자질 판단에 어떤 영향을 미칠지가 쟁점이 될 전망이다.",
-      "related_events": [
-        "2026-12-10 행정안전위원회"
-      ],
+      "title": "한준호 행안부 장관 후보자 청문보고서 채택 공방",
+      "summary": "민주당은 한준호 후보자의 인사청문보고서 채택을 추진하지만 국민의힘은 반대하고, 조국혁신당과 진보당은 자진 사퇴를 요구했다. 조국혁신당이 한 후보자와 청와대 관계자 사이의 문자도 부적절하다고 지적한 만큼, 보고서 채택 논의에서 후보자의 소명을 둘러싼 공방이 이어질 전망이다.",
+      "related_events": [],
       "sources": [
         {
-          "title": "[속보]한준호 \"골수 기증 아닌 헌혈…기억 오류 죄송\"",
-          "url": "https://www.newsis.com/view/NISX20261210_0003904491"
+          "title": "조국혁신당도 \"한준호와 靑관계자 문자, 부적절\"",
+          "url": "https://www.pressian.com/pages/articles/2026121111480207616&ref=rss"
         },
         {
-          "title": "한준호 청문회 '거짓말' 공방…與서도 \"후보자 신뢰 하락\" 책임론",
-          "url": "https://www.pressian.com/pages/articles/2026121013244885164&ref=rss"
+          "title": "與, 14일 행안위서 한준호 인사청문 보고서 채택 추진…국힘 반대에 진통 예고",
+          "url": "https://www.newsis.com/view/NISX20261211_0003906054"
         },
         {
-          "title": "한준호, 청와대 문자 부인했다가 \"네\"…부적절성 지적엔 \"송구\"(종합2보)",
-          "url": "https://www.newsis.com/view/NISX20261210_0003904474"
+          "title": "혁신당·진보당 ‘한준호 자진사퇴’ 공식 촉구…민주당은 14일 청문보고서 채택할듯",
+          "url": "https://www.khan.co.kr/article/202612111612001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=politic_news"
         }
       ]
     },
     {
       "rank": 3,
-      "title": "강금실 국정원장 청문회, 이해충돌·대북 정보 쟁점",
-      "summary": "강금실 후보자는 이해충돌 논란이 제기된 대관업체를 폐업 처리했다고 밝혔다. 12/11 인사청문회에서는 폐업 경위와 함께, 중국의 비핵화 묵인 우려에 대응해 정보활동을 강화하겠다는 입장이 검증 쟁점이 될 전망이다.",
+      "title": "홍익표 통일부 장관 후보자 인사청문회",
+      "summary": "외교통일위원회가 홍익표 통일부 장관 후보자의 인사청문회를 연다. 북한 외무성이 한미 핵협의그룹 성명의 비핵화 기조에 반발한 가운데, 후보자의 비핵화와 남북 대화에 대한 입장이 질의 쟁점이 될 수 있다.",
       "related_events": [
-        "2026-12-11 정보위원회"
+        "2026-12-14 외교통일위원회"
       ],
       "sources": [
         {
-          "title": "강금실, 이해충돌 논란 일던 대관업체 “폐업 처리했다”",
-          "url": "https://www.khan.co.kr/article/202612092104005/?utm_source=khan_rss&utm_medium=rss&utm_campaign=politic_news"
+          "title": "북 외무성도 한·미 NCG 성명에 “비핵화는 우리의 적” 반발…G20 앞두고 핵보유국 고수 의지",
+          "url": "https://www.khan.co.kr/article/202612111716001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=politic_news"
         },
         {
-          "title": "강금실, ‘이해충돌’ 대관업체는 “폐업했다”…중국 ‘비핵화 묵인’ 우려엔 “정보활동 강화하겠다”",
-          "url": "https://www.khan.co.kr/article/202612091759001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=politic_news"
+          "title": "국회, 10~14일 외교·통일·국정원장 인사청문회",
+          "url": "http://www.tongilnews.com/news/articleView.html?idxno=218489"
         }
       ]
     },
     {
       "rank": 4,
-      "title": "이 대통령 G20 출국과 한미 정상회담 추진",
-      "summary": "이 대통령이 G20 정상회의 참석을 위해 12/13 출국할 예정이다. G20을 계기로 한미 정상회담이 추진되는 만큼, 회담 성사 여부에 관심이 모일 전망이다.",
+      "title": "G20 정상회의 계기 한미 정상회담 성사 여부",
+      "summary": "이 대통령은 12/13~12/19 미국 G20 정상회의 참석과 페루 순방에 나서며, G20을 계기로 트럼프와 양자 정상회담을 추진한다. 회담 개최가 확정됐다는 보도는 없어, 정상회의 기간 중 성사 여부가 외교 현안으로 주목받을 전망이다.",
       "related_events": [],
       "sources": [
         {
-          "title": "이 대통령, G20 정상회의 참석차 13일 출국",
-          "url": "http://www.tongilnews.com/news/articleView.html?idxno=218527"
+          "title": "李, 13~19일 美 G20회의 참석-페루 순방",
+          "url": "https://www.donga.com/news/Politics/article/all/20261211/135180975/2"
         },
         {
-          "title": "李대통령, 美 G20 참석차 13일 출국",
-          "url": "https://www.segye.com/newsView/20261210516335"
+          "title": "이 대통령, G20 무대서 트럼프와 양자 정상회담 추진",
+          "url": "https://www.khan.co.kr/article/202612102109005/?utm_source=khan_rss&utm_medium=rss&utm_campaign=politic_news"
         },
         {
-          "title": "이 대통령, 13~19일 G20·페루 순방…트럼프와 정상회담 추진(종합)",
-          "url": "https://www.newsis.com/view/NISX20261210_0003904084"
+          "title": "李대통령 13~15일 G20 참석차 방미",
+          "url": "https://www.chosun.com/politics/politics_general/2026/12/11/US2RFGL32VFETJXT5DRIK7IWUE/"
         }
       ]
     },
     {
       "rank": 5,
-      "title": "임웅순 외교장관 청문회와 대미외교 재정비",
-      "summary": "임웅순 외교장관 후보자 인사청문회에서 대미외교 재정비를 두고 논쟁이 벌어졌다. 임 후보자가 정상회담을 통한 한미관계 불안 해소와 대미투자 진전을 통한 핵잠 협의 노력을 언급한 만큼, 구체적인 협의 방안이 후속 검증의 쟁점이 될 전망이다.",
-      "related_events": [
-        "2026-12-10 외교통일위원회"
-      ],
+      "title": "여당 입당 거주지 증빙 강화 당규 개정 논의",
+      "summary": "여당이 입당 시 거주지 증빙 절차를 강화하는 당규 개정안을 당무위원회에 상정할 예정이다. 당무위 논의에서 증빙 요건을 어떻게 바꿀지가 쟁점이 될 전망이다.",
+      "related_events": [],
       "sources": [
         {
-          "title": "임웅순 외교장관 후보자 “한·미 관계 과도기, 정상회담 통해 불안감 해소 노력”",
-          "url": "https://www.khan.co.kr/article/202612101716001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=politic_news"
-        },
-        {
-          "title": "임웅순 \"대미투자 속도로 핵잠 협의 노력…북핵, 미북대화로 물꼬 트는 게 유일한 대안\"(종합)",
-          "url": "https://www.newsis.com/view/NISX20261210_0003904137"
-        },
-        {
-          "title": "임웅순 청문회서 '대미외교 재정비' 격론…'한준호 논란' 지적도",
-          "url": "https://www.segye.com/newsView/20261210509631"
+          "title": "與, 입당 시 거주지 증빙 절차 강화 추진…당규 개정안 14일 당무위 상정",
+          "url": "https://www.newsis.com/view/NISX20261211_0003905243"
         }
       ]
     }
