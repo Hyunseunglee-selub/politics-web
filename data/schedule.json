@@ -1,35 +1,6 @@
 {
-  "updated_at": "2026-12-12T07:24:29+09:00",
-  "failed_sources": [
-    {
-      "type": "본회의",
-      "last_success": "2026-12-12T07:01:14+09:00"
-    },
-    {
-      "type": "위원회",
-      "last_success": "2026-12-12T07:01:14+09:00"
-    },
-    {
-      "type": "국회의장",
-      "last_success": "2026-12-12T07:01:14+09:00"
-    },
-    {
-      "type": "국회부의장",
-      "last_success": "2026-12-12T07:01:14+09:00"
-    },
-    {
-      "type": "정당 주요일정",
-      "last_success": "2026-12-12T07:01:14+09:00"
-    },
-    {
-      "type": "기자회견",
-      "last_success": "2026-12-12T07:01:14+09:00"
-    },
-    {
-      "type": "세미나",
-      "last_success": "2026-12-12T07:01:14+09:00"
-    }
-  ],
+  "updated_at": "2026-12-12T07:26:37+09:00",
+  "failed_sources": [],
   "holidays": [
     {
       "date": "2026-01-01",
@@ -14885,6 +14856,32 @@
       "origin": "자동"
     },
     {
+      "id": "598618683154476a",
+      "date": "2026-12-10",
+      "start_time": "18:36",
+      "end_time": "",
+      "time_text": "18:36",
+      "type": "기자회견",
+      "subtype": "",
+      "title": "더불어민주당 박성준 의원(수석대변인) 브리핑",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "",
+      "host": "박성준 의원(더불어민주당)",
+      "attendees": [],
+      "url": "",
+      "attachments": [],
+      "related_committees": [
+        "외교통일위원회"
+      ],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-12T07:26:37+09:00",
+      "origin": "자동"
+    },
+    {
       "id": "7f45bfdb13309960",
       "date": "2026-12-10",
       "start_time": "",
@@ -15143,6 +15140,33 @@
       "changes": [],
       "changed_at": "",
       "added_at": "2026-12-08T20:47:15+09:00",
+      "origin": "자동"
+    },
+    {
+      "id": "a4654c6be0ee92d5",
+      "date": "2026-12-11",
+      "start_time": "09:39",
+      "end_time": "",
+      "time_text": "09:39",
+      "type": "기자회견",
+      "subtype": "",
+      "title": "국방수권법 관련 기자회견",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "",
+      "host": "김준형 의원(조국혁신당)",
+      "attendees": [],
+      "url": "",
+      "attachments": [],
+      "related_committees": [
+        "국회운영위원회",
+        "외교통일위원회"
+      ],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-12T07:26:37+09:00",
       "origin": "자동"
     },
     {
@@ -15436,6 +15460,32 @@
       "origin": "자동"
     },
     {
+      "id": "8abc56dbff268720",
+      "date": "2026-12-11",
+      "start_time": "10:38",
+      "end_time": "",
+      "time_text": "10:38",
+      "type": "기자회견",
+      "subtype": "",
+      "title": "독점규제 및 공정거래에 관한 법률 일부개정법률안 대표발의 기자회견",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "",
+      "host": "최혁진 의원(무소속)",
+      "attendees": [],
+      "url": "",
+      "attachments": [],
+      "related_committees": [
+        "과학기술정보방송통신위원회"
+      ],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-12T07:26:37+09:00",
+      "origin": "자동"
+    },
+    {
       "id": "82a70127de3dd06a",
       "date": "2026-12-11",
       "start_time": "11:00",
@@ -15459,6 +15509,166 @@
       "changes": [],
       "changed_at": "",
       "added_at": "2026-12-11T09:31:19+09:00",
+      "origin": "자동"
+    },
+    {
+      "id": "a0220602ec56fdab",
+      "date": "2026-12-11",
+      "start_time": "11:18",
+      "end_time": "",
+      "time_text": "11:18",
+      "type": "기자회견",
+      "subtype": "",
+      "title": "사법파괴 규탄, 시민사회단체 기자회견",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "",
+      "host": "진종오 의원(국민의힘) 외",
+      "attendees": [],
+      "url": "",
+      "attachments": [],
+      "related_committees": [
+        "행정안전위원회"
+      ],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-12T07:26:37+09:00",
+      "origin": "자동"
+    },
+    {
+      "id": "7b9333989a62e14b",
+      "date": "2026-12-11",
+      "start_time": "11:32",
+      "end_time": "",
+      "time_text": "11:32",
+      "type": "기자회견",
+      "subtype": "",
+      "title": "정치 현안 관련 기자회견",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "",
+      "host": "나경원 의원(국민의힘) 외",
+      "attendees": [],
+      "url": "",
+      "attachments": [],
+      "related_committees": [
+        "기후에너지환경노동위원회",
+        "예산결산특별위원회"
+      ],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-12T07:26:37+09:00",
+      "origin": "자동"
+    },
+    {
+      "id": "cd6d3b40cfcf9062",
+      "date": "2026-12-11",
+      "start_time": "11:44",
+      "end_time": "",
+      "time_text": "11:44",
+      "type": "기자회견",
+      "subtype": "",
+      "title": "더불어민주당 이주희 의원(원내대변인) 브리핑",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "",
+      "host": "이주희 의원(더불어민주당)",
+      "attendees": [],
+      "url": "",
+      "attachments": [],
+      "related_committees": [
+        "과학기술정보방송통신위원회",
+        "국회운영위원회",
+        "성평등가족위원회"
+      ],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-12T07:26:37+09:00",
+      "origin": "자동"
+    },
+    {
+      "id": "00b96c5d20d7af35",
+      "date": "2026-12-11",
+      "start_time": "11:49",
+      "end_time": "",
+      "time_text": "11:49",
+      "type": "기자회견",
+      "subtype": "",
+      "title": "국민의힘 박충권 의원(수석대변인) 브리핑",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "",
+      "host": "박충권 의원(국민의힘)",
+      "attendees": [],
+      "url": "",
+      "attachments": [],
+      "related_committees": [
+        "외교통일위원회"
+      ],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-12T07:26:37+09:00",
+      "origin": "자동"
+    },
+    {
+      "id": "5df5e534bf86381f",
+      "date": "2026-12-11",
+      "start_time": "12:50",
+      "end_time": "",
+      "time_text": "12:50",
+      "type": "기자회견",
+      "subtype": "",
+      "title": "한준호 행정안전부 장관 후보자 임명 철회 촉구 기자회견",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "",
+      "host": "강명구 의원(국민의힘), 주호영 의원(국민의힘), 김예지 의원(국민의힘), 주진우 의원(국민의힘)",
+      "attendees": [],
+      "url": "",
+      "attachments": [],
+      "related_committees": [
+        "행정안전위원회",
+        "특별위원회"
+      ],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-12T07:26:37+09:00",
+      "origin": "자동"
+    },
+    {
+      "id": "53e82c2f99394e71",
+      "date": "2026-12-11",
+      "start_time": "13:18",
+      "end_time": "",
+      "time_text": "13:18",
+      "type": "기자회견",
+      "subtype": "",
+      "title": "농산물 할인지원사업 제도 개선 촉구 기자회견",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "",
+      "host": "오세희 의원(더불어민주당) 외",
+      "attendees": [],
+      "url": "",
+      "attachments": [],
+      "related_committees": [
+        "산업통상자원중소벤처기업위원회"
+      ],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-12T07:26:37+09:00",
       "origin": "자동"
     },
     {
@@ -15675,6 +15885,32 @@
       "changes": [],
       "changed_at": "",
       "added_at": "",
+      "origin": "자동"
+    },
+    {
+      "id": "195997c0c53059e4",
+      "date": "2026-12-11",
+      "start_time": "17:47",
+      "end_time": "",
+      "time_text": "17:47",
+      "type": "기자회견",
+      "subtype": "",
+      "title": "배현진 의원 기자회견",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "",
+      "host": "배현진 의원(국민의힘)",
+      "attendees": [],
+      "url": "",
+      "attachments": [],
+      "related_committees": [
+        "문화체육관광위원회"
+      ],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-12T07:26:37+09:00",
       "origin": "자동"
     },
     {
