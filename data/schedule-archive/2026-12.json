@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T19:36:50+09:00",
+  "updated_at": "2026-12-13T00:04:48+09:00",
   "failed_sources": [],
   "events": [
     {
@@ -13292,6 +13292,34 @@
       "changes": [],
       "changed_at": "",
       "added_at": "",
+      "origin": "자동"
+    },
+    {
+      "id": "598eae20489e67ce",
+      "date": "2026-12-12",
+      "start_time": "14:00",
+      "end_time": "",
+      "time_text": "14:00",
+      "type": "세미나",
+      "subtype": "",
+      "title": "낫다, 부산: 부산의 미래를 위한 의료관광",
+      "committee": "",
+      "special_committee": "",
+      "agenda": [],
+      "location": "기타 : 부산유라시아플랫폼",
+      "host": "정연욱 의원실",
+      "attendees": [],
+      "url": "https://ampos.nanet.go.kr:7443/seminarList.do#fromDate=20261212&endDate=20261212&searchGubun=search",
+      "attachments": [
+        "https://ampos.nanet.go.kr:7443/repo-link/apos/COVER/2026/APOS_COVER1796866628773.jpg"
+      ],
+      "related_committees": [
+        "문화체육관광위원회"
+      ],
+      "status": "예정",
+      "changes": [],
+      "changed_at": "",
+      "added_at": "2026-12-10T11:11:07+09:00",
       "origin": "자동"
     }
   ]

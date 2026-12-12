@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T19:36:50+09:00",
+  "updated_at": "2026-12-13T00:04:48+09:00",
   "failed_sources": [],
   "holidays": [
     {
@@ -188,87 +188,6 @@
     }
   ],
   "events": [
-    {
-      "id": "931d6de978c02e45",
-      "date": "2026-11-28",
-      "start_time": "11:17",
-      "end_time": "",
-      "time_text": "11:17",
-      "type": "기자회견",
-      "subtype": "",
-      "title": "국민의힘 박성훈 의원(수석대변인) 브리핑",
-      "committee": "",
-      "special_committee": "",
-      "agenda": [],
-      "location": "",
-      "host": "박성훈 의원(국민의힘)",
-      "attendees": [],
-      "url": "",
-      "attachments": [],
-      "related_committees": [
-        "정무위원회",
-        "특별위원회"
-      ],
-      "status": "예정",
-      "changes": [],
-      "changed_at": "",
-      "added_at": "",
-      "origin": "자동"
-    },
-    {
-      "id": "971a030c088a6b0e",
-      "date": "2026-11-28",
-      "start_time": "11:41",
-      "end_time": "",
-      "time_text": "11:41",
-      "type": "기자회견",
-      "subtype": "",
-      "title": "윤상현 의원 기자회견",
-      "committee": "",
-      "special_committee": "",
-      "agenda": [],
-      "location": "",
-      "host": "윤상현 의원(국민의힘)",
-      "attendees": [],
-      "url": "",
-      "attachments": [],
-      "related_committees": [
-        "법제사법위원회"
-      ],
-      "status": "예정",
-      "changes": [],
-      "changed_at": "",
-      "added_at": "",
-      "origin": "자동"
-    },
-    {
-      "id": "01fc37d66bb75ed6",
-      "date": "2026-11-28",
-      "start_time": "13:58",
-      "end_time": "",
-      "time_text": "13:58",
-      "type": "기자회견",
-      "subtype": "",
-      "title": "국민의힘 최수진 의원(원내수석대변인) 브리핑",
-      "committee": "",
-      "special_committee": "",
-      "agenda": [],
-      "location": "",
-      "host": "최수진 의원(국민의힘)",
-      "attendees": [],
-      "url": "",
-      "attachments": [],
-      "related_committees": [
-        "국회운영위원회",
-        "산업통상자원중소벤처기업위원회",
-        "특별위원회"
-      ],
-      "status": "예정",
-      "changes": [],
-      "changed_at": "",
-      "added_at": "",
-      "origin": "자동"
-    },
     {
       "id": "d55d339d512d70e9",
       "date": "2026-11-29",
